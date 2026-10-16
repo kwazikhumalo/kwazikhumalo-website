@@ -1,0 +1,25 @@
+<!--{"title":"Client Sign In — Khumalo","desc":"Sign in to the Khumalo client portal.","path":"/signin","nav":"","scripts":["data","account"],"solidHeader":true,"noConcierge":true,"noindex":true}-->
+  <section class="tone-dark acc-page">
+    <div class="wrap acc-narrow">
+      <div class="stack"><p class="eyebrow">Client portal</p><h1 class="d-1">Sign <em>in</em></h1>
+      <p class="copy">For Khumalo clients. Enter the email address we invited, and we will send you a secure link to sign in. There is no password to remember.</p></div>
+
+      <form class="form mt-m" id="signinForm" novalidate>
+        <div class="field"><label for="sEmail">Email</label><input id="sEmail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="sEmailErr"><span class="err" id="sEmailErr" hidden>Please enter a valid email address.</span></div>
+        <button class="btn" type="submit">Email me a sign-in link</button>
+        <p class="label" id="signinStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="notice mt-m" id="signinSent" hidden>
+        <h2 class="d-3" tabindex="-1">Check your email</h2>
+        <p>If <strong id="sentTo"></strong> belongs to a Khumalo client account, a sign-in link is on its way. It works once and expires after an hour. Open it on this device.</p>
+      </div>
+
+      <div class="notice mt-m" id="signinOff" hidden>
+        <p>Client sign-in is being set up and opens with the first commissions. Until then, the team keeps you informed personally.</p>
+        <a class="link-arrow" style="width:max-content" href="enquire.html">Contact Khumalo</a>
+      </div>
+
+      <p class="copy mt-m" style="font-size:.9rem">Accounts are by invitation. Not a client yet? <a href="enquire.html#t-commission">Begin a conversation</a>. Signing in stores a session in your browser; see our <a href="cookies.html">Cookie Policy</a>.</p>
+    </div>
+  </section>

@@ -1,0 +1,13 @@
+{
+  "name": "khumalo-co",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Khumalo.co — digital atelier for Khumalo hypercars, private acquisition and client services",
+  "scripts": {
+    "build": "python3 build.py",
+    "preview": "python3 build.py --preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

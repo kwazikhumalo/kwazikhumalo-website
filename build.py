@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Khumalo site builder.
+
+Assembles every page in src/pages/ with the shared head, header, menu,
+concierge and footer from src/partials/, and writes the finished site to
+public/. No dependencies beyond Python 3.
+
+    python3 build.py            # build public/
+    python3 build.py --preview  # also build preview/ (single-file pages, assets inlined)
+
+Each page starts with a JSON comment, e.g.
+<!--{"title":"Project A28","desc":"...","path":"/a28","nav":"a28","scripts":["data","a28"]}-->
+"""
+import json, re, sys, base64, pathlib, html
+
+ROOT = pathlib.Path(__file__).parent
+SRC, PUB = ROOT / 'src', ROOT / 'public'
+SITE = 'https://khumalo.co'
+
+# Business details shown on the Terms page and in the footer.
+# Leave a value empty ('') until it is confirmed; empty rows are not published.
+BUSINESS = {
+    'Trading name': 'Khumalo',
+    'Registered name': 'Khumalo Automobiles Pty Ltd',
+    'Legal status': 'Private company, South Africa',
+    'Registration number': '',            # CIPC number, e.g. 2024/123456/07
+    'VAT number': '',                     # only if VAT-registered
+    'Directors': '',
+    'Physical address': '',               # street address in Cape Town
+    'Address for legal notices': '',      # usually the registered address
+    'Telephone': '',
+    'Email': 'khumaloautomobiles@outlook.com',
+    'Website': 'https://khumalo.co',
+    'Information Officer': 'Kwazi Khumalo, Founder and CEO',
+}
+UPDATED = '16 October 2026'
+
+NAV = [  # key, label, caption, href, menu image
+    ('a28', 'Project A28', 'The flagship', 'a28.html', 'assets/a28/a28-front.webp'),
+    ('engineering', 'Engineering', 'Mechanical purity', 'engineering.html', 'assets/a28/still-lights.jpg'),
+    ('atelier', 'The Atelier', 'Design your car', 'atelier.html', 'assets/a28/a28-side.webp'),
+    ('sourcing', 'Vehicle Sourcing', 'Imported vehicles', 'sourcing.html', 'assets/backgrounds/bg-wall.webp'),
+    ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html', 'assets/a28/still-crest.jpg'),
+    ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
+    ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
+    ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
+]
+
+def partial(name):
+    return (SRC / 'partials' / name).read_text()
+
+def render(page):
+    raw = page.read_text()
+    m = re.match(r'\s*<!--(\{.*?\})-->\s*', raw, re.S)
+    meta = json.loads(m.group(1)); body = raw[m.end():]
+    nav = meta.get('nav', '')
+    cur = lambda k: ' aria-current="page"' if k == nav else ''
+    menu_items = '\n'.join(
+        f'        <li><a href="{h}" data-key="{k}"{cur(k)}><strong>{l}</strong><span>{c}</span></a></li>'
+        for k, l, c, h, _ in NAV)
+    menu_figs = '\n'.join(
+        f'        <img src="{img}" alt="" data-key="{k}" loading="lazy"{" class=\"on\"" if i == 0 else ""}>'
+        for i, (k, _, _, _, img) in enumerate(NAV))
+    scripts = ''.join(f'<script src="js/{s}.js" defer></script>\n' for s in meta.get('scripts', []))
+    path = meta.get('path', '/')
+    out = partial('layout.html')
+    rep = {
+        '{{title}}': html.escape(meta['title']),
+        '{{desc}}': html.escape(meta['desc']),
+        '{{canonical}}': SITE + path,
+        '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/a28/a28-front.webp'),
+        '{{bodyclass}}': meta.get('bodyclass', ''),
+        '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
+        '{{menu_items}}': menu_items,
+        '{{menu_figs}}': menu_figs,
+        '{{nav_a28}}': cur('a28'), '{{nav_engineering}}': cur('engineering'), '{{nav_atelier}}': cur('atelier'),
+        '{{nav_sourcing}}': cur('sourcing'), '{{nav_enquire}}': cur('enquire'),
+        '{{concierge}}': '' if meta.get('noConcierge') else partial('concierge.html'),
+        '{{body}}': body,
+        '{{scripts}}': scripts,
+        '{{preload}}': meta.get('preload', ''),
+        '{{business_rows}}': '\n'.join(f'<tr><th scope="row">{html.escape(k)}</th><td>{html.escape(v)}</td></tr>' for k, v in BUSINESS.items() if v),
+        '{{updated}}': UPDATED,
+    }
+    for k, v in rep.items():
+        out = out.replace(k, v)
+    out = out.replace('{{business_rows}}', rep['{{business_rows}}']).replace('{{updated}}', UPDATED)
+    return out, meta
+
+def build():
+    pages = sorted((SRC / 'pages').glob('*.html'))
+    urls = []
+    for p in pages:
+        out, meta = render(p)
+        (PUB / p.name).write_text(out)
+        if not meta.get('noindex'):
+            urls.append(SITE + meta.get('path', '/'))
+        print('built', p.name)
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f'  <url><loc>{u}</loc></url>' for u in urls] + ['</urlset>']
+    (PUB / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
+    (PUB / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    return pages
+
+MIME = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'png': 'image/png', 'woff2': 'font/woff2'}
+
+def inline(pages, outdir):
+    """Single-file pages for previewing where relative files can't be loaded."""
+    outdir.mkdir(exist_ok=True)
+    cache = {}
+    def data_uri(rel):
+        if rel not in cache:
+            f = PUB / rel
+            cache[rel] = f'data:{MIME[f.suffix[1:]]};base64,' + base64.b64encode(f.read_bytes()).decode()
+        return cache[rel]
+    css = (PUB / 'css/khumalo.css').read_text()
+    css = re.sub(r'url\(\.\./([\w/.-]+\.(?:woff2|png|webp|jpg))\)', lambda m: f'url({data_uri(m.group(1))})', css)
+    for p in pages:
+        s = (PUB / p.name).read_text()
+        s = s.replace('<link rel="stylesheet" href="css/khumalo.css">', f'<style>{css}</style>')
+        s = re.sub(r'<link rel="preload"[^>]*>\n?', '', s)
+        def js(m):
+            name = m.group(1)
+            code = (PUB / f'js/{name}.js').read_text()
+            code = re.sub(r"'(assets/[\w/.-]+\.(?:webp|jpg|png))'", lambda mm: "'" + data_uri(mm.group(1)) + "'", code)
+            return f'<script>{code}</script>'
+        s = re.sub(r'<script src="js/([\w-]+)\.js" defer></script>', js, s)
+        s = re.sub(r'(?<![\w/])(assets/(?!film/)[\w/.-]+\.(?:webp|jpg|png))', lambda m: data_uri(m.group(1)), s)
+        (outdir / p.name).write_text(s)
+        print('preview', p.name, round(len(s) / 1e6, 2), 'MB')
+
+if __name__ == '__main__':
+    pages = build()
+    if '--preview' in sys.argv:
+        inline(pages, ROOT / 'preview')

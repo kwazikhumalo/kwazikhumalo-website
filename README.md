@@ -1,0 +1,134 @@
+# Khumalo.co
+
+The digital atelier for Khumalo: Project A28, the engineering, the configurator, private vehicle sourcing, client services and Khumalo eSports.
+
+Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
+
+---
+
+## Deploy
+
+The finished site is already built in `public/`. No build step runs on the host.
+
+**Vercel:** import this folder (or its Git repository). `vercel.json` serves `public/`, gives clean URLs (`/a28`) and runs `api/enquiry.js` as the enquiry function.
+
+**Netlify:** import this folder. `netlify.toml` publishes `public/` and runs `netlify/functions/enquiry.mjs` at `/api/enquiry`.
+
+### Turn on enquiry email (required for forms to deliver)
+
+Enquiries are emailed through [Resend](https://resend.com), which has a free plan. Until the key below is set, the form tells visitors plainly that nothing was sent and gives them your email address with their message ready to copy. It never pretends to deliver.
+
+1. Create a Resend account and verify the domain `khumalo.co` (Resend shows the DNS records to add).
+2. In Vercel or Netlify, open *Settings → Environment variables* and add:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | your Resend API key |
+| `ENQUIRY_FROM` | `Khumalo Website <enquiries@khumalo.co>` (an address on the verified domain) |
+| `ENQUIRY_TO` | `khumaloautomobiles@outlook.com` (default if unset) |
+
+3. Redeploy. The visitor's address is set as *reply-to*, so you can answer straight from your inbox.
+
+---
+
+## Update content
+
+| To change | Edit |
+|---|---|
+| Page text and layout | `src/pages/*.html`, then run `python3 build.py` |
+| Header, menu, footer, concierge | `src/partials/` |
+| Atelier paints, metals, leathers and pairings | `public/js/data.js` → `atelier` |
+| Colours, type, spacing | tokens at the top of `public/css/khumalo.css` |
+
+After editing anything in `src/`, run `python3 build.py` and deploy `public/`.
+
+### Add the 3D model
+
+1. Put the model at `public/assets/models/a28.glb`.
+2. In `public/js/data.js` set `model3d: 'assets/models/a28.glb'`.
+
+A **3D** mode then appears in the A28 studio (drag to rotate, pinch to zoom, reset, full screen), and a **View in 3D** button appears in the atelier. For live colour changes, name these materials in the model: `KH_Paint`, `KH_Accent`, `KH_Leather`, `KH_Carbon`. Keep the file under about 15 MB with compressed geometry and textures of 2048 px or less. The viewer is Google's open-source `model-viewer`, self-hosted in `public/vendor/` and loaded only when 3D is opened.
+
+---
+
+## What works today
+
+- **Home**: opening film (a lighter version on phones, paused when data-saver is on), the collection, a scroll-driven approach sequence, philosophy, engineering, a live atelier preview, vehicle sourcing, the founder and an invitation.
+- **Project A28**: a studio viewer with eight angles, hotspots on the profile, swipe and keyboard control, full screen, an "Approach" mode where you drag the camera through the studio film, a specification table with status labels, and a gallery with a lightbox.
+- **Engineering**: a systems explorer with status on every system, an interactive six-speed gated shifter (drag or tap), in-house versus partner components, and the production flow.
+- **The Atelier**: your real A28 render recoloured live in the concept palette (paint, accent metal on the pinstripes and wheels, visible leather), material samples, Khumalo's colour pairings, a build code (for example `KHA28-214000`), a shareable link, saving on this device, and "Send to Khumalo", which attaches the build to an enquiry.
+- **Vehicle Sourcing** (`/sourcing`; the old `/acquisition` address redirects): Khumalo finds cars on behalf of clients, locally or abroad. The process, South African import rules for cars found abroad, and a request form with fields for vehicle, years, specification, budget and timeline.
+- **Legal**: Privacy Policy (POPIA), Cookie Policy, Terms of Use (with business details, the Automotive Industry Code of Conduct and MIOSA disputes) and Refund Policy, linked in every footer. These are drafts: have a South African attorney review them before launch.
+- **Client Services**: presentations, commissions, restoration, the planned café, and the client portal.
+- **Client portal**: invitation-only accounts with emailed sign-in links, commission progress and updates, and saved builds.
+- **Khumalo eSports**: the team and the garage.
+- **Enquiry**: one form for every enquiry type, with validation, consent, spam protection (a hidden trap field, a minimum time on the page and a rate limit), honest success and failure states, and a reference number on delivery.
+- **Concierge**: a guided panel that routes visitors to the right page. It isn't an AI and makes no claims.
+- **Everywhere**: a full-screen menu, a header that follows the device's light or dark setting, scroll reveals, self-hosted fonts, reduced-motion support, keyboard access, page fades in supporting browsers, meta and social tags, Organization structured data, `sitemap.xml`, `robots.txt` and a not-found page.
+
+## Business details still needed
+
+Before launch, fill these in `BUSINESS` at the top of `build.py`, then run `python3 build.py`. The Electronic Communications and Transactions Act (section 43) expects them on the website. Empty values are simply not shown.
+
+- CIPC registration number
+- Directors' names
+- Physical address, and the address for legal notices
+- Telephone number
+- VAT number (only if registered)
+
+## Client accounts (Supabase)
+
+Built and connected to the Supabase project `tpftiiyswwlfqekqqrmm`. The project URL and publishable key are in `public/js/data.js` → `supabase`. The publishable key is meant to be public; the database's row-level security decides what each client can see. **Never put the secret (service_role) key in the website.**
+
+Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's commission, progress updates and saved builds), and "Save to my account" in the atelier, which only appears to someone signed in.
+
+### One-time setup in Supabase
+1. **SQL Editor:** run `supabase/schema.sql` once.
+2. **Authentication → Sign In / Providers:** keep Email on and turn **Allow new users to sign up** off. Clients join by invitation only.
+3. **Authentication → URL Configuration:**
+   - Site URL: `https://khumalo.co/portal`
+   - Redirect URLs: `https://khumalo.co/portal` and `https://www.khumalo.co/portal`
+4. **Authentication → Emails → SMTP Settings:** turn on custom SMTP. Supabase's built-in email only reaches your own team and is heavily rate-limited, so clients won't get links without this. Use Resend:
+   - Host `smtp.resend.com`, port `465`, username `resend`, password: a Resend API key
+   - Sender email `portal@khumalo.co`, sender name `Khumalo`
+5. **Authentication → Emails → Templates (optional):** reword "Invite user" and "Magic Link" in Khumalo's voice.
+
+### Day to day
+- **Invite a client:** Authentication → Users → *Invite user* → their email. They get a link that opens their portal.
+- **Their name:** Table Editor → `profiles` → set `full_name`.
+- **Make yourself staff:** sign in once, then run the `update ... is_staff = true` line at the end of `schema.sql` with your email.
+- **Create a commission:** Table Editor → `commissions` → add a row with the client's `client_id` (their id from `profiles`), a title such as "Project A28 · No. 01", the build code and the stage.
+- **Post an update:** Table Editor → `commission_updates` → add a row with the `commission_id`, an optional stage and the text. It appears in the client's portal straight away.
+- **Delete a client:** Authentication → Users → delete. Their builds and commissions are removed with them.
+
+## Waiting on you
+
+| Item | Status |
+|---|---|
+| Enquiry email | Code done and tested; needs `RESEND_API_KEY` and a verified domain |
+| 3D model | Viewer ready; needs `a28.glb` |
+| Performance figures | Hidden on purpose until verified |
+| Client accounts | Built and connected; finish the one-time Supabase setup above (SQL, sign-ups off, URLs, SMTP) |
+| AI concierge | Not built. It would need a server-side AI key and approved answers. The guided concierge covers routing for now. |
+
+## Tests
+
+```
+npm test                    # enquiry backend (9 tests)
+python3 tests/accounts.py   # client sign-in and portal (30 checks, uses a stand-in for Supabase)
+cd public && python3 -m http.server 8780 &
+python3 tests/e2e.py        # 110 browser checks, desktop and iPhone (needs Playwright)
+cd public && python3 -m http.server 8781 &
+python3 tests/audit.py 8781 # accessibility (axe, WCAG 2.1 AA), tracking, cookies, embeds
+```
+
+## Structure
+
+```
+public/            the site as deployed (pages, css, js, fonts, assets, vendor)
+src/pages/         page sources       src/partials/  shared head, header, menu, footer
+api/enquiry.js     Vercel function    netlify/functions/enquiry.mjs  Netlify function
+server/            shared enquiry logic (validation, spam checks, email)
+tests/             backend unit tests and browser tests
+build.py           assembles pages; --preview writes single-file pages to preview/
+```

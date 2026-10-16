@@ -1,0 +1,83 @@
+<!--{"title":"Private Enquiry — Khumalo","desc":"Register interest in Project A28, send an atelier build, request a private presentation, or ask Khumalo to search for a vehicle.","path":"/enquire","nav":"enquire","scripts":["data","atelier-codes","enquire"],"solidHeader":true,"noConcierge":true}-->
+  <section class="tone-dark" style="padding-block:calc(120px + env(safe-area-inset-top,0px)) var(--room)">
+    <div class="wrap enq">
+      <div class="enq-aside">
+        <div class="stack"><p class="eyebrow">Private enquiry</p><h1 class="d-1">Begin a <em>conversation</em></h1>
+        <p class="copy">Tell us what you have in mind. Every enquiry is read by the Khumalo team.</p></div>
+        <div class="contact-list">
+          <div><span class="label">Email</span><span class="val" id="cEmail">khumaloautomobiles@outlook.com</span><button class="copy-btn" type="button" data-copy="cEmail" aria-label="Copy email address">Copy</button></div>
+          <div><span class="label">Instagram</span><span class="val"><a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">@khumalo.co</a></span><span></span></div>
+          <div><span class="label">Based in</span><span class="val">Cape Town, South Africa</span><span></span></div>
+        </div>
+      </div>
+
+      <div>
+        <form class="form" id="enqForm" novalidate>
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend>What is your enquiry about?</legend>
+            <div class="chips-select mt-s" id="types">
+              <label><input type="radio" name="type" value="commission" checked><span>Project A28</span></label>
+              <label><input type="radio" name="type" value="configuration"><span>My atelier build</span></label>
+              <label><input type="radio" name="type" value="viewing"><span>Private presentation</span></label>
+              <label><input type="radio" name="type" value="sourcing"><span>Source a vehicle</span></label>
+              <label><input type="radio" name="type" value="restoration"><span>Restoration</span></label>
+              <label><input type="radio" name="type" value="general"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="build-card" id="buildCard" hidden>
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="label">Attached build</span><span class="num" id="buildCode" style="color:var(--accent)"></span></div>
+            <dl id="buildList"></dl>
+            <a class="link-arrow" id="buildEdit" style="width:max-content" href="atelier.html">Edit in the atelier</a>
+          </div>
+          <p class="notice" id="buildNone" hidden>No build attached. <a href="atelier.html">Design one in the atelier</a> and choose "Send to Khumalo".</p>
+
+          <div class="f-row">
+            <div class="field"><label for="fName">Full name <span style="text-transform:none;letter-spacing:0">(required)</span></label><input id="fName" name="name" autocomplete="name" required maxlength="120"><span class="err" id="eName" hidden>Please add your name.</span></div>
+            <div class="field"><label for="fEmail">Email <span style="text-transform:none;letter-spacing:0">(required)</span></label><input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="200"><span class="err" id="eEmail" hidden>Please add an email address we can reply to.</span></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label for="fPhone">Phone <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+            <div class="field"><label for="fCountry">Country <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fCountry" name="country" autocomplete="country-name" maxlength="80"></div>
+          </div>
+
+          <div id="acqFields" hidden class="form">
+            <div class="f-row">
+              <div class="field"><label for="fCar">Make and model</label><input id="fCar" name="vehicle" maxlength="160" placeholder="e.g. a specific model and variant"><span class="err" id="eCar" hidden>Tell us which car you're looking for.</span></div>
+              <div class="field"><label for="fYears">Years <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fYears" name="years" maxlength="60" placeholder="e.g. 2018 to 2021"></div>
+            </div>
+            <div class="field"><label for="fSpec">Specification, colour and history <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fSpec" name="specification" maxlength="400"></div>
+            <div class="f-row">
+              <div class="field"><label for="fBudget">Budget <span style="text-transform:none;letter-spacing:0">(optional)</span></label><select id="fBudget" name="budget"><option>Prefer to discuss</option><option>Under R2 million</option><option>R2–5 million</option><option>R5–10 million</option><option>Over R10 million</option></select></div>
+              <div class="field"><label for="fWhen">Timeline <span style="text-transform:none;letter-spacing:0">(optional)</span></label><select id="fWhen" name="timeline"><option>Flexible</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option></select></div>
+            </div>
+          </div>
+
+          <div class="field"><label for="fMsg">Message <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="fMsg" name="message" maxlength="4000" placeholder="Anything you would like us to know"></textarea></div>
+
+          <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" tabindex="-1" autocomplete="off"></div>
+
+          <label class="check"><input type="checkbox" id="fConsent" name="consent" required aria-describedby="consentNote"><span>I agree that Khumalo may use these details to reply to my enquiry, as explained in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab). <span class="sr-only">Required.</span></span></label>
+          <p class="label" id="consentNote" style="text-transform:none;letter-spacing:.02em">Only your name, email and this consent are required. We never ask for ID or payment details on this website. Enquiries are delivered by email providers that may process them outside South Africa.</p>
+          <span class="err" id="eConsent" hidden>Please confirm we may contact you.</span>
+
+          <div class="cta-row"><button class="btn bronze" type="submit" id="fSend">Send enquiry to Khumalo</button><span class="label" id="fStatus" role="status" aria-live="polite"></span></div>
+        </form>
+
+        <div class="result" id="resOk" hidden tabindex="-1">
+          <p class="eyebrow">Received</p>
+          <h2 class="d-2">Thank you. <em>We'll be in touch.</em></h2>
+          <p class="copy">Your enquiry has been delivered to the Khumalo team. Your reference is <strong class="num" id="resRef"></strong>.</p>
+          <a class="link-arrow" style="width:max-content" href="index.html">Return home</a>
+        </div>
+
+        <div class="result" id="resFail" hidden tabindex="-1">
+          <p class="eyebrow">Not sent</p>
+          <h2 class="d-3">We couldn't send this online right now.</h2>
+          <p class="copy">Nothing was delivered. Please email your enquiry to <strong>khumaloautomobiles@outlook.com</strong>. Your message is below, ready to copy.</p>
+          <div class="notice"><pre id="resText"></pre></div>
+          <div class="cta-row"><button class="btn" type="button" id="resCopy">Copy message</button><a class="btn ghost" id="resMail" href="mailto:khumaloautomobiles@outlook.com">Open email</a><button class="btn ghost" type="button" id="resBack">Back to the form</button></div>
+        </div>
+      </div>
+    </div>
+  </section>

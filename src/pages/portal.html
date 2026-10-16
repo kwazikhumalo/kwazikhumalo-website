@@ -1,0 +1,40 @@
+<!--{"title":"Client Portal — Khumalo","desc":"Your saved builds and commission updates.","path":"/portal","nav":"","scripts":["data","account"],"solidHeader":true,"noConcierge":true,"noindex":true}-->
+  <section class="tone-dark acc-page" id="portalApp">
+    <div class="wrap">
+      <p class="label" id="pLoading">Loading your portal…</p>
+
+      <div id="pOff" class="acc-narrow" hidden>
+        <div class="stack"><p class="eyebrow">Client portal</p><h1 class="d-1">Opening <em>soon</em></h1>
+        <p class="copy">The client portal opens with the first commissions. Until then, the team keeps you informed personally.</p></div>
+        <a class="btn mt-m" href="enquire.html">Contact Khumalo</a>
+      </div>
+
+      <div id="pOut" class="acc-narrow" hidden>
+        <div class="stack"><p class="eyebrow">Client portal</p><h1 class="d-1">Please sign <em>in</em></h1>
+        <p class="copy">Your session has ended or the link has expired.</p></div>
+        <a class="btn mt-m" href="signin.html">Sign in</a>
+      </div>
+
+      <div id="pIn" hidden>
+        <div class="acc-head">
+          <div class="stack"><p class="eyebrow">Client portal</p><h1 class="d-1">Welcome, <em id="pName"></em></h1></div>
+          <button class="btn ghost" type="button" id="pSignOut">Sign out</button>
+        </div>
+        <p class="label" id="pStatus" role="status" aria-live="polite"></p>
+
+        <div class="acc-grid">
+          <section aria-labelledby="pc-h">
+            <h2 class="label" id="pc-h">Your commission</h2>
+            <div id="pComms"></div>
+            <p class="copy" id="pCommsNone" hidden>When you commission a Khumalo, its progress and private updates from the atelier appear here.</p>
+          </section>
+          <section aria-labelledby="pb-h">
+            <h2 class="label" id="pb-h">Saved builds</h2>
+            <ul class="acc-list" id="pBuilds"></ul>
+            <p class="copy" id="pBuildsNone" hidden>No saved builds yet. <a href="atelier.html">Design one in the atelier</a> and choose "Save to my account".</p>
+          </section>
+        </div>
+        <p class="copy mt-l" style="font-size:.9rem">To correct or delete your account information, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
+      </div>
+    </div>
+  </section>
