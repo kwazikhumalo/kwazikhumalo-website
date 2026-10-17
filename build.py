@@ -42,6 +42,7 @@ NAV = [  # key, label, caption, href, menu image
     ('sourcing', 'Vehicle Sourcing', 'Imported vehicles', 'sourcing.html', 'assets/backgrounds/bg-wall.webp'),
     ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html', 'assets/a28/still-crest.jpg'),
     ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
+    ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
     ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
 ]

@@ -649,3 +649,30 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .acc-updates{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:1px solid var(--accent);display:grid;gap:18px}
 .acc-updates p{margin:0}
 .acc-updates li>p+p{margin-top:6px;white-space:pre-line}
+
+/* Journal newsletter + official channels (footer) */
+.foot-nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;padding-block:36px;border-top:1px solid rgba(233,228,218,.1)}
+.foot-nl p{color:#A29F97;font-size:.92rem;max-width:42ch}
+.nl-row{display:flex;gap:0}
+.nl-row input{flex:1;min-width:0;font:400 1rem/1.4 var(--sans);color:var(--ivory);background:#171816;border:1px solid rgba(233,228,218,.18);border-right:0;border-radius:0;padding:14px 15px;-webkit-appearance:none;appearance:none}
+.nl-row input:focus{outline:none;border-color:var(--bronze)}
+.nl-row input[aria-invalid="true"]{border-color:#c46a5a}
+.nl-check{margin-top:14px;font-size:.82rem;color:#A29F97}
+.nl-check a{font-size:inherit;text-decoration:underline}
+#nlMsg{margin-top:12px;font-size:.88rem}
+.foot-official{padding-block:0 28px}
+.foot-official p{font-size:.82rem;color:#8d8a83;max-width:96ch;line-height:1.6}
+.foot-official strong{color:#C9C4B9;font-weight:500}
+.foot-official a{font-size:inherit;text-decoration:underline}
+@media (max-width:760px){.foot-nl{grid-template-columns:1fr}.nl-row{flex-direction:column}.nl-row input{border-right:1px solid rgba(233,228,218,.18)}}
+/* Journal */
+.jr-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.jr-item{display:grid;grid-template-columns:minmax(0,12ch) minmax(0,1fr);gap:24px;padding-block:28px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.jr-item:hover h3{color:var(--accent)}
+.jr-item h3{font:400 var(--t-2)/1.1 var(--display);transition:color var(--t-fast)}
+.jr-item p{color:var(--muted);margin-top:8px;max-width:var(--measure)}
+@media (max-width:700px){.jr-item{grid-template-columns:1fr;gap:8px}}
+.article{max-width:68ch}
+.article p{color:var(--fg);opacity:.88;line-height:1.75}
+.article p+p{margin-top:1.1em}
+.article h2{font:400 var(--t-3, 1.6rem)/1.15 var(--display);margin-top:1.6em}
