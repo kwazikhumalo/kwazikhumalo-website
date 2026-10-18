@@ -66,7 +66,7 @@ def jsonld(meta):
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-512.png",
                     "description": "Khumalo designs hand-built South African hypercars, sources vehicles for clients and restores cars, in Cape Town.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
-                    "areaServed": "ZA", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
+                    "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
     if meta.get('crumbs'):
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
         for i, (label, href) in enumerate(meta['crumbs']):
@@ -107,7 +107,7 @@ def render(page):
         '{{concierge}}': '' if meta.get('noConcierge') else partial('concierge.html'),
         '{{body}}': body,
         '{{scripts}}': scripts,
-        '{{preload}}': meta.get('preload', ''),
+        '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),
         '{{business_rows}}': '\n'.join(f'<tr><th scope="row">{html.escape(k)}</th><td>{html.escape(v)}</td></tr>' for k, v in BUSINESS.items() if v),
         '{{updated}}': UPDATED,
         '{{crumbs}}': crumbs_html(meta),
@@ -130,7 +130,9 @@ def build():
             urls.append(SITE + meta.get('path', '/'))
         print('built', p.name)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'  <url><loc>{u}</loc></url>' for u in urls] + ['</urlset>']
+    import datetime
+    today = datetime.date.today().isoformat()
+    sm += [f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>' for u in urls] + ['</urlset>']
     (PUB / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (PUB / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     return pages
