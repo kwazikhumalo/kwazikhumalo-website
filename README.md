@@ -51,6 +51,28 @@ A **3D** mode then appears in the A28 studio (drag to rotate, pinch to zoom, res
 
 ---
 
+## The drawing-office redesign (October 2026)
+
+- **Short film** `assets/film/a28-film.mp4` (0:27, plus a phone version): cut from the concept film and renders. Loads only when someone presses play.
+- **3D walk-around** (home) and the 3D mode in the A28 studio appear automatically once `model3d` is set in `public/js/data.js`.
+- **The Journal** (`journal.html` + five articles) and **the Khumalo letter** sign-up. Run `supabase/newsletter.sql` once in Supabase so sign-ups are stored. Export subscribers from Table Editor → newsletter. Every letter you send must include an unsubscribe link and Khumalo's postal address (required by US CAN-SPAM and similar laws).
+- **Site-wide**: dark mode toggle (remembered per browser), scroll progress, back-to-top, a sticky Enquire button on phones, breadcrumbs, FAQ with structured data, thank-you page after an enquiry, accessibility statement, favicon set and app icons, social share image, `llms.txt`, print styles.
+
+## Installable app (iPhone and Android)
+
+khumalo.co installs as an app from the browser (a progressive web app): `site.webmanifest`, `sw.js` (offline support) and `/app` with install steps. On Android and desktop Chrome/Edge the install button appears on /app; on iPhone it is Share → Add to Home Screen. To publish a change to the cached files, bump `VERSION` in `public/sw.js`.
+
+## Getting found on Google (things only you can do)
+
+The site is technically ready. These off-site steps matter most for ranking and for AI search:
+1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /a28, /sourcing, /journal.
+2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobiles is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
+3. **Bing Webmaster Tools** (bing.com/webmasters): import from Google Search Console. Bing feeds ChatGPT search and Copilot.
+4. **LinkedIn company page** and **YouTube channel**: same name, crest and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
+5. **Wikidata** (wikidata.org): create an item "Khumalo Automobiles": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
+6. **Press**: pitch the A28 story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press. Links from them are the strongest signal you can earn.
+7. **Keep writing**: one Journal entry a month on things people search for.
+
 ## What works today
 
 - **Home**: opening film (a lighter version on phones, paused when data-saver is on), the collection, a scroll-driven approach sequence, philosophy, engineering, a live atelier preview, vehicle sourcing, the founder and an invitation.
@@ -116,6 +138,7 @@ Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's c
 ```
 npm test                    # enquiry backend (9 tests)
 python3 tests/accounts.py   # client sign-in and portal (30 checks, uses a stand-in for Supabase)
+python3 tests/redesign.py   # redesign features (45 checks)
 cd public && python3 -m http.server 8780 &
 python3 tests/e2e.py        # 110 browser checks, desktop and iPhone (needs Playwright)
 cd public && python3 -m http.server 8781 &

@@ -48,6 +48,8 @@
         if (e2 && (e2.status === 429 || /rate|seconds/i.test(e2.message || ''))) { status.textContent = 'Too many requests. Please wait a minute and try again.'; btn.disabled = false; return; }
         /* Same message whether or not the address has an account, so the form can't be used to find clients. */
         form.hidden = true; sent.hidden = false; document.getElementById('sentTo').textContent = email; status.textContent = '';
+        /* Throttle: no new link for 60 seconds. */
+        setTimeout(function () { btn.disabled = false; }, 60000);
         sent.querySelector('h2').focus();
       }).catch(function () { status.textContent = 'Sign-in is not available right now. Please try again later.'; btn.disabled = false; });
     });

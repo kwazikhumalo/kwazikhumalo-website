@@ -33,7 +33,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for dev in ['desk', 'phone']:
-            ctx = await b.new_context(**(p.devices['iPhone 13'] if dev == 'phone' else {'viewport': {'width': 1440, 'height': 900}}))
+            ctx = await b.new_context(**(p.devices['iPhone 13'] if dev == 'phone' else {'viewport': {'width': 1440, 'height': 900}}), service_workers='block')
             hosts = set()
             ctx.on('request', lambda r: hosts.add(r.url.split('/')[2]))
             await ctx.route('**/vendor/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript'))

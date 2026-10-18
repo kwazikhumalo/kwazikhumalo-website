@@ -1,4 +1,4 @@
-<!--{"title":"Khumalo Automobiles — South African Hypercar Maker, Cape Town","desc":"Khumalo Automobiles is developing Project A28, a hand-built South African hypercar concept, in Cape Town. Explore it, design yours in the atelier, or ask us to source a vehicle.","path":"/","nav":"","scripts":["data","frames","paint","approach","home"],"preload":"<link rel=\"preload\" as=\"image\" href=\"assets/a28/silhouette.webp\">\n"}-->
+<!--{"title":"Khumalo Automobiles — South African Hypercar Maker, Cape Town","desc":"Khumalo Automobiles is developing Project A28, a hand-built South African hypercar, in Cape Town. Explore it, design yours, or ask us to source a car.","path":"/","nav":"","scripts":["data","frames","paint","approach","home","fromhand"],"preload":"<link rel=\"preload\" as=\"image\" href=\"assets/a28/silhouette.webp\">\n"}-->
   <section class="film" id="film" aria-label="Introduction">
     <div class="film-media">
       <img src="assets/a28/a28-front.webp" alt="" fetchpriority="high">
@@ -9,7 +9,7 @@
       <div class="wrap film-grid">
         <div>
           <p class="eyebrow">Khumalo · Cape Town</p>
-          <h1 class="d-hero mt-s"><span>Emotion</span></h1>
+          <h1 class="d-hero mt-s"><span class="sr-only">Khumalo Automobiles, South African hypercar maker in Cape Town: </span><span>Emotion</span></h1>
         </div>
         <div class="film-side">
           <p class="lede">Project A28, the first Khumalo hypercar, in development in Cape Town.</p>
@@ -22,6 +22,11 @@
         </div>
       </div>
     </div>
+    <dl class="tblock" aria-label="About this film">
+      <div><dt>Project</dt><dd>A28</dd></div>
+      <div><dt>Status</dt><dd>Concept in development</dd></div>
+      <div><dt>Drawn in</dt><dd>Cape Town</dd></div>
+    </dl>
     <span class="scrollcue" aria-hidden="true"></span>
   </section>
 
@@ -31,6 +36,25 @@
       <span class="label">The Khumalo ethos</span>
     </div>
   </section>
+
+  <section class="tone-dark room cinema" aria-labelledby="cine-h">
+    <div class="wrap">
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 01</span>A short film</p><h2 class="d-1" id="cine-h">Project A28, <em>in the studio</em></h2></div>
+        <p class="copy" style="max-width:38ch">Twenty-seven seconds with the A28 concept under studio light, with an original score. Edited from Khumalo's concept film and renders.</p>
+      </div>
+      <div class="cine-frame">
+        <video id="cineVideo" playsinline preload="none" poster="assets/film/a28-film.jpg" data-src="assets/film/a28-film.mp4" data-src-small="assets/film/a28-film-m.mp4" aria-label="Short film: Project A28 in the studio"></video>
+        <button class="cine-play" type="button" id="cinePlay"><span class="cine-ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 1.5v11l9-5.5z"/></svg></span><span class="label">Play the film · 0:27</span></button>
+      </div>
+      <dl class="tblock tblock-inline mt-m" aria-label="About this film">
+        <div><dt>Title</dt><dd>A28, in the studio</dd></div>
+        <div><dt>Length</dt><dd>0:27</dd></div>
+        <div><dt>Subject</dt><dd>Project A28, concept</dd></div>
+      </dl>
+    </div>
+  </section>
+
 
   <section class="tone-dark room" aria-labelledby="col-h">
     <div class="wrap">
@@ -77,6 +101,17 @@
     </div>
   </section>
 
+
+  <section class="tone-dark walk" id="walk" aria-labelledby="walk-h" hidden>
+    <div class="wrap">
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 02</span>In three dimensions</p><h2 class="d-1" id="walk-h">Walk <em>around it</em></h2></div>
+        <p class="copy" style="max-width:38ch">Drag to turn the car, pinch or scroll to come closer.</p>
+      </div>
+    </div>
+    <div class="walk-stage" id="walkStage"><p class="label walk-msg">Loading the model…</p></div>
+    <div class="wrap walk-paints"><p class="label">An early digital model, generated from the concept renders. Proportions and details are approximate. <a href="atelier.html">Choose paint and materials in the atelier</a>.</p></div>
+  </section>
   <section class="tone-ivory room" aria-labelledby="phil-h">
     <div class="wrap">
       <div class="grid-2 align-end">
@@ -85,13 +120,13 @@
           <h2 class="d-1" id="phil-h">How will it become <em>when we do it?</em></h2>
         </div>
         <div class="copy">
-          <p>Khumalo is a hypercar, beauty and craftsmanship company. We design original, South African-styled cars with a pure African artistic feel, and we push past what a conventional car can be.</p>
+          <p>Khumalo Automobiles is a hypercar, beauty and craftsmanship company in Cape Town, South Africa, founded by Kwazi Khumalo in 2025. We design original cars inspired by nature, by mechanical beauty and purity, and by the cultures, heritages and traditions of the world, from African and Arabic to European and Mexican, and we push past what a conventional car can be.</p>
           <p>We favour the old-school engine over the modern electric one, and we take on difficult challenges to bring back the old feeling of exclusivity and comfort.</p>
         </div>
       </div>
       <div class="principles mt-l">
         <article class="rv"><span class="eyebrow">01</span><h3>Pride</h3><p>Every car carries the signature of the hands that made it.</p></article>
-        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Africanism</h3><p>African creativity and heritage in every surface, stitch and detail.</p></article>
+        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Heritage</h3><p>Craft and traditions from cultures around the world, in every surface, stitch and detail.</p></article>
         <article class="rv rv-d2"><span class="eyebrow">03</span><h3>Warmth</h3><p>Natural leather and wood, and a welcome that feels like family.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">04</span><h3>Beauty</h3><p>A car should be beautiful and functional, and worthy of existing as art.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">05</span><h3>Resilience</h3><p>Built to last for decades, by people who don't give up.</p></article>
@@ -99,6 +134,8 @@
     </div>
   </section>
 
+
+  <div class="marquee tone-paper" aria-hidden="true"><div class="marquee-in"><span>Pride</span><i>·</i><span>Heritage</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i><span>Pride</span><i>·</i><span>Heritage</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i></div></div>
   <section class="tone-dark room" aria-labelledby="eng-h">
     <div class="wrap">
       <div class="kicker-row">
@@ -173,6 +210,17 @@
     </div>
 </section>
 
+
+  <section class="tone-ivory room journal-teaser" aria-labelledby="jr-h">
+    <div class="wrap grid-2">
+      <div class="stack-lg">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 03</span>The Journal</p><h2 class="d-1" id="jr-h">Letters from <em>the drawing office</em></h2>
+        <p class="copy">Notes from the studio as they happen: the build of Project A28, events and Khumalo eSports. Read them here, or have them sent to you. New entries arrive rarely.</p></div>
+        <a class="link-arrow" style="width:max-content" href="journal.html">Read the Journal</a>
+      </div>
+      <div class="j-sub"><h3 class="d-3">The Khumalo Journal, by email</h3><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when Project A28 is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>
+    </div>
+  </section>
   <section class="tone-ivory room" aria-labelledby="inv-h">
     <div class="wrap center stack-lg" style="justify-items:center">
       <p class="eyebrow">A private invitation</p>

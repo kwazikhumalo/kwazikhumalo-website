@@ -23,9 +23,9 @@ BUSINESS = {
     'Trading name': 'Khumalo',
     'Registered name': 'Khumalo Automobiles Pty Ltd',
     'Legal status': 'Private company, South Africa',
-    'Registration number': '',            # CIPC number, e.g. 2024/123456/07
+    'Registration number': '2025/568081/07',
     'VAT number': '',                     # only if VAT-registered
-    'Directors': '',
+    'Directors': 'Sthembumusa Kwazi Khumalo',
     'Physical address': '',               # street address in Cape Town
     'Address for legal notices': '',      # usually the registered address
     'Telephone': '',
@@ -33,22 +33,63 @@ BUSINESS = {
     'Website': 'https://khumalo.co',
     'Information Officer': 'Kwazi Khumalo, Founder and CEO',
 }
-UPDATED = '16 October 2026'
+UPDATED = '18 October 2026'
 
 NAV = [  # key, label, caption, href, menu image
     ('a28', 'Project A28', 'The flagship', 'a28.html', 'assets/a28/a28-front.webp'),
     ('engineering', 'Engineering', 'Mechanical purity', 'engineering.html', 'assets/a28/still-lights.jpg'),
     ('atelier', 'The Atelier', 'Design your car', 'atelier.html', 'assets/a28/a28-side.webp'),
-    ('sourcing', 'Vehicle Sourcing', 'Imported vehicles', 'sourcing.html', 'assets/backgrounds/bg-wall.webp'),
+    ('sourcing', 'Vehicle Sourcing', 'Found for clients', 'sourcing.html', 'assets/backgrounds/bg-wall.webp'),
     ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html', 'assets/a28/still-crest.jpg'),
     ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
-    ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
     ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
+    ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
 ]
 
 def partial(name):
     return (SRC / 'partials' / name).read_text()
+
+def crumbs_html(meta):
+    c = meta.get('crumbs')
+    if not c: return ''
+    items = ['<li><a href="index.html">Home</a></li>']
+    for label, href in c:
+        items.append(f'<li><a href="{href}">{html.escape(label)}</a></li>' if href else f'<li aria-current="page">{html.escape(label)}</li>')
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(items) + '</ol></nav>'
+
+def faq_html(meta):
+    f = meta.get('faq')
+    if not f: return ''
+    items = ''.join(f'<details><summary>{html.escape(q)}</summary><div class="a"><p>{a}</p></div></details>' for q, a in f)
+    return ('<section class="tone-ivory room" aria-labelledby="pfaq-h"><div class="wrap grid-2">'
+            '<div class="stack"><p class="eyebrow chapter"><span>?</span>Questions</p><h2 class="d-1" id="pfaq-h">Good <em>to know</em></h2>'
+            '<p class="copy">Short answers to what people ask us most. More on the <a href="enquire.html#faq">enquiry page</a>.</p>'
+            + (f'<a class="link-arrow" style="width:max-content" href="{meta["related"][1]}">{html.escape(meta["related"][0])}</a>' if meta.get('related') else '') + '</div>'
+            f'<div class="faq">{items}</div></div></section>')
+
+def jsonld(meta):
+    out = list(meta.get('schema', []))
+    if meta.get('faq'):
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
+    url = SITE + meta.get('path', '/')
+    if meta.get('path', '/') == '/':
+        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo Automobiles", "legalName": "Khumalo Automobiles Pty Ltd",
+                    "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-512.png",
+                    "description": "Khumalo designs hand-built South African hypercars, sources vehicles for clients and restores cars, in Cape Town.",
+                    "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
+                    "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
+    if meta.get('crumbs'):
+        items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
+        for i, (label, href) in enumerate(meta['crumbs']):
+            items.append({"@type": "ListItem", "position": i + 2, "name": label, "item": (SITE + '/' + href.replace('.html', '')) if href else url})
+        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
+    if meta.get('article'):
+        out.append({"@context": "https://schema.org", "@type": "Article", "headline": meta['title'].split(' — ')[0], "description": meta['desc'],
+                    "image": SITE + '/' + meta.get('og', ''), "datePublished": "2026-10-18", "author": {"@type": "Organization", "name": "Khumalo"},
+                    "publisher": {"@type": "Organization", "name": "Khumalo", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/icon-512.png"}}, "mainEntityOfPage": url, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".j-head h1", ".j-head .lede"]}})
+    return ''.join(f'<script type="application/ld+json">{json.dumps(o, separators=(",", ":"))}</script>\n' for o in out)
 
 def render(page):
     raw = page.read_text()
@@ -69,7 +110,7 @@ def render(page):
         '{{title}}': html.escape(meta['title']),
         '{{desc}}': html.escape(meta['desc']),
         '{{canonical}}': SITE + path,
-        '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/a28/a28-front.webp'),
+        '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo.jpg'),
         '{{bodyclass}}': meta.get('bodyclass', ''),
         '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
         '{{menu_items}}': menu_items,
@@ -79,13 +120,18 @@ def render(page):
         '{{concierge}}': '' if meta.get('noConcierge') else partial('concierge.html'),
         '{{body}}': body,
         '{{scripts}}': scripts,
-        '{{preload}}': meta.get('preload', ''),
+        '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),
         '{{business_rows}}': '\n'.join(f'<tr><th scope="row">{html.escape(k)}</th><td>{html.escape(v)}</td></tr>' for k, v in BUSINESS.items() if v),
         '{{updated}}': UPDATED,
+        '{{crumbs}}': crumbs_html(meta),
+        '{{faq}}': faq_html(meta),
+        '{{jsonld}}': jsonld(meta),
     }
     for k, v in rep.items():
         out = out.replace(k, v)
     out = out.replace('{{business_rows}}', rep['{{business_rows}}']).replace('{{updated}}', UPDATED)
+    _n = iter(range(1, 99))
+    out = re.sub(r'\{\{partial:([\w.-]+)\}\}', lambda m: partial(m.group(1)).replace('{{nlid}}', str(next(_n))), out)
     return out, meta
 
 def build():
@@ -98,7 +144,9 @@ def build():
             urls.append(SITE + meta.get('path', '/'))
         print('built', p.name)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'  <url><loc>{u}</loc></url>' for u in urls] + ['</urlset>']
+    import datetime
+    today = datetime.date.today().isoformat()
+    sm += [f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>' for u in urls] + ['</urlset>']
     (PUB / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (PUB / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     return pages

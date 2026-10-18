@@ -1,0 +1,36 @@
+/* KHUMALO — service worker: makes khumalo.co installable and usable offline.
+   Pages: network first, falling back to the saved copy, then to the offline page.
+   Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
+   Never cached: the enquiry and sign-in services, films (streamed), and anything on another domain. */
+const VERSION = 'kh-v1';
+const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
+  '/fonts/bodoni-moda-latin-400-normal.woff2', '/fonts/bodoni-moda-latin-400-italic.woff2', '/fonts/montserrat-latin-400-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2',
+  '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/assets/brand/khumalo-crest.webp', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-192.png', '/assets/a28/a28-front.webp'];
+
+// A response that came through a redirect can't be replayed for a page load, so store a clean copy.
+const clean = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) =>
+    fetch(u, { cache: 'reload' }).then((r) => (r.ok ? clean(r).then((x) => c.put(u, x)) : null)).catch(() => {})
+  ))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/api/') || /\.(mp4|webm)$/i.test(url.pathname) || req.headers.has('range')) return;
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); clean(copy).then((x) => caches.open(VERSION).then((c) => c.put(req, x))); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('/offline.html'))));
+    return;
+  }
+  e.respondWith(caches.match(req).then((hit) => {
+    const net = fetch(req).then((res) => { if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
+    return hit || net;
+  }));
+});

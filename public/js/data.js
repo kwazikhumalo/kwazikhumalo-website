@@ -99,7 +99,7 @@ KH.data = {
 
   /* 3D model of Project A28. Set to 'assets/models/a28.glb' once the file has been added;
      the A28 studio then shows a 3D mode and the atelier a "View in 3D" button. */
-  model3d: null,
+  model3d: 'assets/models/a28.glb',
 
   /* Client accounts (Supabase). The publishable key is designed to be public: the database's
      row-level security decides what each signed-in client can see. Never put the secret key here. */
