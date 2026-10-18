@@ -77,6 +77,7 @@
   });
   function done(ref) {
     form.hidden = true; $('#resRef').textContent = ref || '—'; var ok = $('#resOk'); ok.hidden = false; ok.focus();
+    try { location.assign('thanks.html' + (ref ? '#ref-' + encodeURIComponent(ref) : '')); } catch (e) {}
   }
   function fail(d) {
     send.disabled = false; status.textContent = '';

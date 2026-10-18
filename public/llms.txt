@@ -1,0 +1,23 @@
+# Khumalo
+
+> Khumalo (Khumalo Automobiles Pty Ltd, registration 2025/568081/07) is a South African car company in Cape Town. It is developing Project A28, a hand-built hypercar concept designed by hand by founder Kwazi Khumalo, sources vehicles for clients in South Africa and abroad, restores clients' cars, and runs the Khumalo eSports sim-racing team. Project A28 is a concept in development: images are concept renders and specifications are planned, not final. Nothing is sold or paid for on the website.
+
+## Main pages
+- [Project A28](https://khumalo.co/a28): the concept hypercar, studio views and planned specification
+- [Engineering](https://khumalo.co/engineering): planned systems and their status
+- [The Atelier](https://khumalo.co/atelier): configure paint, metal, leather and more; produces a build code
+- [Vehicle Sourcing](https://khumalo.co/sourcing): finding cars for clients; South African import rules
+- [Client Services](https://khumalo.co/client-services): presentations, commissions, restoration
+- [The Marque](https://khumalo.co/marque): the company, its values and founder
+- [Khumalo eSports](https://khumalo.co/esports): the sim-racing team
+- [The Journal](https://khumalo.co/journal): news and the sketchbook
+- [Enquire and FAQ](https://khumalo.co/enquire): contact form and common questions
+
+## Legal
+- [Privacy Policy](https://khumalo.co/privacy)
+- [Terms of Use](https://khumalo.co/terms)
+- [Accessibility](https://khumalo.co/accessibility)
+
+## Contact
+- Email: khumaloautomobiles@outlook.com
+- Instagram: https://www.instagram.com/khumalo.co/

@@ -161,3 +161,34 @@
 
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* ---------- Drawing-office extras: progress, back to top, dark mode ---------- */
+(function () {
+  'use strict';
+  var KH = window.KH, bar = document.getElementById('progressBar'), top = document.getElementById('toTop'), mcta = document.getElementById('mcta');
+  var raf = 0;
+  var onScroll = function () {
+    raf = 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight, y = window.scrollY;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+    if (top) top.hidden = y < window.innerHeight * 1.2;
+    if (mcta) mcta.classList.toggle('tucked', window.innerWidth <= 700 && y < 260);
+  };
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  window.addEventListener('resize', onScroll); onScroll();
+  if (top) top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: KH.reduce ? 'auto' : 'smooth' });
+    var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
+  });
+  var btn = document.getElementById('themeBtn'), root = document.documentElement;
+  if (btn) {
+    var sync = function () { var dark = root.getAttribute('data-theme') === 'dark'; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); btn.setAttribute('aria-label', dark ? 'Dark mode on' : 'Dark mode'); };
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next); try { localStorage.setItem('kh.theme', next); } catch (e) {}
+      sync();
+    });
+    sync();
+  }
+  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();

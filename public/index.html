@@ -9,21 +9,29 @@
 <meta name="google-site-verification" content="F1681W27FCCR9fH-BcQjar99s64Ve0vXe_vczLGnv9k">
 <link rel="canonical" href="https://khumalo.co/">
 <meta name="theme-color" content="#101110">
+<script src="js/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khumalo Automobiles">
 <meta property="og:title" content="Khumalo Automobiles — South African Hypercar Maker, Cape Town">
 <meta property="og:description" content="Khumalo Automobiles is developing Project A28, a hand-built South African hypercar concept, in Cape Town. Explore it, design yours in the atelier, or ask us to source a vehicle.">
 <meta property="og:url" content="https://khumalo.co/">
-<meta property="og:image" content="https://khumalo.co/assets/a28/a28-front.webp">
+<meta property="og:image" content="https://khumalo.co/assets/brand/og-khumalo.jpg">
+<meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/brand/khumalo-crest.webp" type="image/webp">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/khumalo.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing Project A28, a hand-drawn, hand-built hypercar concept.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/khumalo-crest.webp","founder":{"@type":"Person","name":"Kwazi Khumalo"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","identifier":"2025/568081/07","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing Project A28, a hand-drawn, hand-built hypercar concept.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/icon-512.png","founder":{"@type":"Person","name":"Kwazi Khumalo"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutomotiveBusiness","@id":"https://khumalo.co/#business","name":"Khumalo Automobiles","legalName":"Khumalo Automobiles Pty Ltd","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","image":"https://khumalo.co/assets/brand/og-khumalo.jpg","logo":"https://khumalo.co/assets/brand/icon-512.png","description":"Khumalo designs hand-built South African hypercars, sources vehicles for clients and restores cars, in Cape Town.","address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressRegion":"Western Cape","addressCountry":"ZA"},"areaServed":"ZA","founder":{"@type":"Person","name":"Kwazi Khumalo"},"sameAs":["https://www.instagram.com/khumalo.co/"]}</script>
+
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
@@ -34,6 +42,7 @@
       <a class="hide-md" href="atelier.html">Atelier</a>
       <a class="hide-md" href="sourcing.html">Sourcing</a>
       <a class="hide-sm" href="enquire.html">Enquire</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
   </div>
@@ -50,11 +59,11 @@
         <li><a href="a28.html" data-key="a28"><strong>Project A28</strong><span>The flagship</span></a></li>
         <li><a href="engineering.html" data-key="engineering"><strong>Engineering</strong><span>Mechanical purity</span></a></li>
         <li><a href="atelier.html" data-key="atelier"><strong>The Atelier</strong><span>Design your car</span></a></li>
-        <li><a href="sourcing.html" data-key="sourcing"><strong>Vehicle Sourcing</strong><span>Imported vehicles</span></a></li>
+        <li><a href="sourcing.html" data-key="sourcing"><strong>Vehicle Sourcing</strong><span>Found for clients</span></a></li>
         <li><a href="client-services.html" data-key="client-services"><strong>Client Services</strong><span>Presentations · restoration</span></a></li>
         <li><a href="marque.html" data-key="marque"><strong>The Marque</strong><span>Who we are</span></a></li>
-        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>Notes from the studio</span></a></li>
         <li><a href="esports.html" data-key="esports"><strong>Khumalo eSports</strong><span>The team</span></a></li>
+        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>News and the sketchbook</span></a></li>
         <li><a href="enquire.html" data-key="enquire"><strong>Private Enquiry</strong><span>Begin a conversation</span></a></li>
       </ul>
     </nav>
@@ -65,8 +74,8 @@
         <img src="assets/backgrounds/bg-wall.webp" alt="" data-key="sourcing" loading="lazy">
         <img src="assets/a28/still-crest.jpg" alt="" data-key="client-services" loading="lazy">
         <img src="assets/brand/khumalo-crest.webp" alt="" data-key="marque" loading="lazy">
-        <img src="assets/a28/still-profile.jpg" alt="" data-key="journal" loading="lazy">
         <img src="assets/esports/kart.webp" alt="" data-key="esports" loading="lazy">
+        <img src="assets/sketches/sketch-02.webp" alt="" data-key="journal" loading="lazy">
         <img src="assets/a28/still-stance.jpg" alt="" data-key="enquire" loading="lazy">
     </figure>
   </div>
@@ -101,6 +110,11 @@
         </div>
       </div>
     </div>
+    <dl class="tblock" aria-label="About this film">
+      <div><dt>Project</dt><dd>A28</dd></div>
+      <div><dt>Status</dt><dd>Concept in development</dd></div>
+      <div><dt>Drawn in</dt><dd>Cape Town</dd></div>
+    </dl>
     <span class="scrollcue" aria-hidden="true"></span>
   </section>
 
@@ -108,6 +122,30 @@
     <div class="wrap">
       <blockquote class="rv">We don't build cars. We build beauty, together.</blockquote>
       <span class="label">The Khumalo ethos</span>
+    </div>
+  </section>
+
+  <section class="fh" id="fromHand" aria-labelledby="fh-h">
+    <div class="fh-stage">
+      <div class="fh-head wrap">
+        <p class="eyebrow chapter"><span>§ 01</span>From the hand</p>
+        <h2 class="d-1" id="fh-h">Every Khumalo begins <em>on paper</em></h2>
+      </div>
+      <figure class="fh-fig">
+        <div class="fh-canvas">
+          <img class="fh-sketch" src="assets/sketches/sketch-02.webp" alt="" loading="lazy" draggable="false">
+          <svg class="fh-lines" viewBox="0 0 2048 1036" aria-hidden="true" focusable="false"><path class="ln-silhouette" pathLength="1" d="M1958 759 L1945 729 L1947 689 L1945 669 L1937 641 L1922 627 L1912 600 L1919 578 L1918 567 L1913 560 L1904 554 L1854 547 L1769 547 L1691 526 L1636 514 L1628 514 L1614 519 L1602 518 L1418 457 L1390 454 L1357 443 L1337 429 L1315 425 L1292 413 L1269 408 L1223 407 L1144 400 L1079 400 L1025 404 L923 426 L895 421 L881 423 L781 466 L742 499 L675 533 L651 538 L632 537 L599 541 L548 540 L492 543 L415 556 L381 568 L377 573 L374 586 L369 590 L283 617 L215 645 L133 689 L116 703 L106 715 L104 725 L105 740 L110 747 L126 754 L128 784 L126 801 L105 867 L110 874 L126 878"/><path class="ln-silhouette" pathLength="1" d="M836 878 L927 869 L1133 837 L1143 841 L1175 873 L1187 878 L1472 878"/><path class="ln-silhouette" pathLength="1" d="M1913 878 L1937 871 L1946 863 L1952 836 L1957 829 L1959 818 L1959 803 L1953 781 L1958 759"/><path class="ln-wheels" pathLength="1" d="M510 830 A24 24 0 1 0 462 830 A24 24 0 1 0 510 830"/><path class="ln-wheels" pathLength="1" d="M591 830 A105 105 0 1 0 381 830 A105 105 0 1 0 591 830"/><path class="ln-wheels" pathLength="1" d="M628 830 A142 142 0 1 0 344 830 A142 142 0 1 0 628 830"/><path class="ln-wheels" pathLength="1" d="M1663 831 A25 25 0 1 0 1613 831 A25 25 0 1 0 1663 831"/><path class="ln-wheels" pathLength="1" d="M1747 831 A109 109 0 1 0 1529 831 A109 109 0 1 0 1747 831"/><path class="ln-wheels" pathLength="1" d="M1785 831 A147 147 0 1 0 1491 831 A147 147 0 1 0 1785 831"/><path class="ln-spokes" pathLength="1" d="M459.3 830.4 Q422.1 800.3 393.0 788.8"/><path class="ln-spokes" pathLength="1" d="M464.4 846.3 Q416.6 843.7 386.4 851.5"/><path class="ln-spokes" pathLength="1" d="M464.4 814.6 Q452.1 768.3 435.3 742.0"/><path class="ln-spokes" pathLength="1" d="M477.9 856.0 Q437.7 882.1 417.8 906.2"/><path class="ln-spokes" pathLength="1" d="M477.9 804.8 Q495.1 760.1 497.0 729.0"/><path class="ln-spokes" pathLength="1" d="M494.5 856.0 Q477.3 900.7 475.4 931.9"/><path class="ln-spokes" pathLength="1" d="M494.5 804.8 Q534.7 778.8 554.5 754.7"/><path class="ln-spokes" pathLength="1" d="M508.0 846.3 Q520.3 892.5 537.1 918.8"/><path class="ln-spokes" pathLength="1" d="M508.0 814.6 Q555.8 817.2 586.0 809.3"/><path class="ln-spokes" pathLength="1" d="M513.1 830.4 Q550.3 860.6 579.3 872.0"/><path class="ln-spokes" pathLength="1" d="M1610.0 830.8 Q1571.4 799.6 1541.3 787.7"/><path class="ln-spokes" pathLength="1" d="M1615.3 847.2 Q1565.7 844.6 1534.4 852.7"/><path class="ln-spokes" pathLength="1" d="M1615.3 814.4 Q1602.5 766.5 1585.1 739.2"/><path class="ln-spokes" pathLength="1" d="M1629.2 857.4 Q1587.6 884.4 1567.0 909.3"/><path class="ln-spokes" pathLength="1" d="M1629.2 804.3 Q1647.1 758.0 1649.0 725.7"/><path class="ln-spokes" pathLength="1" d="M1646.5 857.4 Q1628.6 903.7 1626.7 936.0"/><path class="ln-spokes" pathLength="1" d="M1646.5 804.3 Q1688.1 777.3 1708.7 752.3"/><path class="ln-spokes" pathLength="1" d="M1660.4 847.2 Q1673.2 895.2 1690.6 922.5"/><path class="ln-spokes" pathLength="1" d="M1660.4 814.4 Q1710.0 817.1 1741.3 809.0"/><path class="ln-spokes" pathLength="1" d="M1665.8 830.8 Q1704.3 862.1 1734.4 874.0"/><path class="ln-pinstripe" pathLength="1" d="M464 570 L456 570 L418 579 L345 597 L278 620 L252 630"/><path class="ln-pinstripe" pathLength="1" d="M708 887 L893 873"/><path class="ln-pinstripe" pathLength="1" d="M1001 847 L977 850 L939 850 L915 846 L889 838 L877 831 L863 821 L797 758 L760 728"/><path class="ln-pinstripe" pathLength="1" d="M772 579 L777 572 L795 555 L808 549 L830 533 L835 527 L864 510 L880 497 L892 492 L909 481"/><path class="ln-pinstripe" pathLength="1" d="M1198 436 L1167 438 L1144 434 L1091 436 L1074 439 L1062 435 L1048 433 L1015 439 L1003 443 L989 445 L974 454 L953 458 L921 476 L913 478 L911 476"/><path class="ln-pinstripe" pathLength="1" d="M1067 837 L1069 840 L1075 840 L1124 830"/><path class="ln-pinstripe" pathLength="1" d="M1126 825 L1127 827 L1130 828 L1147 823 L1169 815 L1192 804"/><path class="ln-pinstripe" pathLength="1" d="M1175 650 L1189 648 L1232 649 L1257 648"/><path class="ln-pinstripe" pathLength="1" d="M1254 554 L1313 539 L1353 527 L1381 515 L1388 511 L1392 504"/><path class="ln-detail" pathLength="1" d="M216 672 L308 624 L378 598"/><path class="ln-detail" pathLength="1" d="M728 585 L558 582 L464 587 L424 594 L381 605 L341 618 L306 633 L305 636"/><path class="ln-detail" pathLength="1" d="M321 841 L324 836 L324 823 L329 790 L338 763 L348 741 L373 709 L388 697"/><path class="ln-detail" pathLength="1" d="M650 757 L625 710 L610 691 L586 672 L565 659 L546 650 L520 643 L467 641 L431 649 L396 664 L352 696"/><path class="ln-detail" pathLength="1" d="M373 662 L390 650 L416 637 L447 628 L474 625 L510 626 L545 634 L570 643 L602 663 L612 666 L697 663 L701 660 L709 637"/><path class="ln-detail" pathLength="1" d="M560 652 L519 639 L466 638 L432 645 L409 653 L393 661"/><path class="ln-detail" pathLength="1" d="M558 586 L475 589 L404 602"/><path class="ln-detail" pathLength="1" d="M479 657 L528 668 L551 678 L578 696 L605 721 L609 728"/><path class="ln-detail" pathLength="1" d="M494 597 L573 591 L653 592 L737 599 L750 594"/><path class="ln-detail" pathLength="1" d="M902 657 L882 656 L788 661 L753 660 L712 664 L707 662 L706 659 L709 646"/><path class="ln-detail" pathLength="1" d="M792 633 L776 637 L766 635 L720 635 L711 642 L715 634 L726 619 L739 607 L754 597"/><path class="ln-detail" pathLength="1" d="M807 576 L861 575 L881 571 L814 574 L809 571 L806 563"/><path class="ln-detail" pathLength="1" d="M1135 529 L893 541 L849 555 L825 558"/><path class="ln-detail" pathLength="1" d="M1156 631 L1056 631 L1005 633 L990 632 L975 635 L894 633 L866 616 L835 616 L825 610"/><path class="ln-detail" pathLength="1" d="M840 613 L898 606 L988 602 L1014 598 L1038 599"/><path class="ln-detail" pathLength="1" d="M1133 526 L900 538 L889 537 L873 525 L857 527"/><path class="ln-detail" pathLength="1" d="M907 656 L931 653 L1165 645"/><path class="ln-detail" pathLength="1" d="M949 447 L978 435 L1013 425 L1052 420 L1106 417 L1168 420 L1233 428 L1269 436 L1313 449"/><path class="ln-detail" pathLength="1" d="M1340 443 L1253 423 L1197 416 L1134 412 L1063 413 L1016 419 L978 427 L999 420 L1036 413 L1074 410 L1138 410"/><path class="ln-detail" pathLength="1" d="M1059 595 L1283 590"/><path class="ln-detail" pathLength="1" d="M1153 833 L1290 806"/><path class="ln-detail" pathLength="1" d="M1298 630 L1296 625 L1292 624 L1196 628 L1174 631"/><path class="ln-detail" pathLength="1" d="M1281 802 L1220 814 L1316 798"/><path class="ln-detail" pathLength="1" d="M1522 523 L1529 531 L1516 535 L1347 562 L1275 569"/><path class="ln-detail" pathLength="1" d="M1693 571 L1674 565 L1647 559 L1585 557 L1510 562 L1373 589 L1315 592 L1295 590"/><path class="ln-detail" pathLength="1" d="M1306 642 L1426 641 L1492 644 L1520 650 L1569 625 L1598 617 L1631 614 L1650 614 L1677 619 L1705 627 L1724 636"/><path class="ln-detail" pathLength="1" d="M1355 574 L1394 572 L1499 555"/><path class="ln-detail" pathLength="1" d="M1390 462 L1508 498 L1551 513 L1575 527 L1572 531 L1559 536 L1498 542"/><path class="ln-detail" pathLength="1" d="M1456 870 L1454 821 L1462 775 L1474 744"/><path class="ln-detail" pathLength="1" d="M1719 641 L1708 643 L1668 632 L1634 630 L1602 634 L1569 643 L1533 664 L1512 682 L1491 708 L1475 739"/><path class="ln-detail" pathLength="1" d="M1537 554 L1607 547 L1659 549"/><path class="ln-detail" pathLength="1" d="M1563 554 L1639 551 L1698 558 L1809 585 L1815 588 L1814 593 L1804 597"/><path class="ln-detail" pathLength="1" d="M1621 657 L1639 655 L1665 657 L1703 672 L1728 687 L1745 701 L1759 717 L1767 734"/><path class="ln-detail" pathLength="1" d="M1768 727 L1771 743 L1782 766 L1790 803 L1791 840 L1784 870"/><path class="ln-detail" pathLength="1" d="M1777 637 L1845 627 L1874 618 L1900 604"/></svg>
+          <img class="fh-render" src="assets/a28/a28-side.webp" alt="Project A28 in side profile, concept render" loading="lazy" width="2000" height="1012">
+          <span class="fh-note n1" aria-hidden="true">Roofline · one unbroken curve</span>
+          <span class="fh-note n2" aria-hidden="true">Wheel arch · drawn as a circle first</span>
+          <span class="fh-note n3" aria-hidden="true">Pinstripe · follows the shoulder</span>
+        </div>
+      </figure>
+      <ol class="fh-steps wrap">
+        <li class="on"><span class="num">01</span><div><strong>Pencil on paper</strong><p>Kwazi designs every Khumalo by hand, from a blank page. This is an early side profile.</p></div></li>
+        <li><span class="num">02</span><div><strong>The line</strong><p>The drawing is redrawn as precise lines: the roof, the shoulders, the wheel arches, the gold pinstripe.</p></div></li>
+        <li><span class="num">03</span><div><strong>The car</strong><p>And the lines become Project A28, shown here as a concept render.</p></div></li>
+      </ol>
     </div>
   </section>
 
@@ -156,6 +194,35 @@
     </div>
   </section>
 
+
+  <section class="tone-dark room cinema" aria-labelledby="cine-h">
+    <div class="wrap">
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 02</span>A short film</p><h2 class="d-1" id="cine-h">From the hand, <em>to the light</em></h2></div>
+        <p class="copy" style="max-width:38ch">Thirty seconds, from a pencil line to the finished concept. Edited from Khumalo's concept film and renders.</p>
+      </div>
+      <div class="cine-frame">
+        <video id="cineVideo" playsinline preload="none" poster="assets/film/a28-from-the-hand.jpg" data-src="assets/film/a28-from-the-hand.mp4" data-src-small="assets/film/a28-from-the-hand-m.mp4" aria-label="Short film: Project A28, from the hand to the light"></video>
+        <button class="cine-play" type="button" id="cinePlay"><span class="cine-ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 1.5v11l9-5.5z"/></svg></span><span class="label">Play the film · 0:33</span></button>
+      </div>
+      <dl class="tblock tblock-inline mt-m" aria-label="About this film">
+        <div><dt>Title</dt><dd>From the hand</dd></div>
+        <div><dt>Length</dt><dd>0:33</dd></div>
+        <div><dt>Subject</dt><dd>Project A28, concept</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="tone-dark walk" id="walk" aria-labelledby="walk-h" hidden>
+    <div class="wrap">
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 03</span>In three dimensions</p><h2 class="d-1" id="walk-h">Walk <em>around it</em></h2></div>
+        <p class="copy" style="max-width:38ch">Drag to turn the car, pinch or scroll to come closer. An early digital model of the concept, made from the renders.</p>
+      </div>
+    </div>
+    <div class="walk-stage" id="walkStage"><p class="label walk-msg">Loading the model…</p></div>
+    <div class="wrap walk-paints"><span class="label">Paint</span><div class="chips-select" id="walkPaints" role="radiogroup" aria-label="Paint for the 3D model"></div></div>
+  </section>
   <section class="tone-ivory room" aria-labelledby="phil-h">
     <div class="wrap">
       <div class="grid-2 align-end">
@@ -178,6 +245,8 @@
     </div>
   </section>
 
+
+  <div class="marquee tone-paper" aria-hidden="true"><div class="marquee-in"><span>Pride</span><i>·</i><span>Africanism</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i><span>Pride</span><i>·</i><span>Africanism</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i></div></div>
   <section class="tone-dark room" aria-labelledby="eng-h">
     <div class="wrap">
       <div class="kicker-row">
@@ -215,6 +284,26 @@
     </div>
   </section>
 
+
+  <section class="tone-paper room sketchbook" aria-labelledby="skb-h">
+    <div class="wrap rail-head">
+      <div class="stack"><p class="eyebrow chapter"><span>§ 04</span>The sketchbook</p><h2 class="d-1" id="skb-h">Pencil, paper, <em>patience</em></h2></div>
+      <div class="cta-row"><button class="icon-btn" type="button" data-rail-prev="skb" aria-label="Previous sketch"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1 3.5 7l6 6 1-1-5-5 5-5z"/></svg></button><button class="icon-btn" type="button" data-rail-next="skb" aria-label="Next sketch"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1 3.5 2l5 5-5 5 1 1 6-6z"/></svg></button></div>
+    </div>
+    <div class="rail rail-sketch" id="skb" data-rail>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-02.webp" alt="Pencil sketch: side profile. An early side profile, wheels first, then the roofline." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Side profile</span><span class="label">01 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-01.webp" alt="Pencil sketch: form study. The body pulled tight over the wheel arches." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Form study</span><span class="label">02 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-08.webp" alt="Pencil sketch: three-quarter study. Light lines testing the stance from above." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Three-quarter study</span><span class="label">03 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-09.webp" alt="Pencil sketch: profile and tail. A study of the tail and the wheel openings." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Profile and tail</span><span class="label">04 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-07.webp" alt="Pencil sketch: detail studies. Front graphics and wheel-arch shapes, sketched in the margin." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Detail studies</span><span class="label">05 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-10.webp" alt="Pencil sketch: cockpit. The dashboard and a row of analogue dials." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Cockpit</span><span class="label">06 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-05.webp" alt="Pencil sketch: steering wheel. Three spokes, a thick rim and nothing else." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Steering wheel</span><span class="label">07 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-06.webp" alt="Pencil sketch: wheel. A star-shaped wheel around the K centre cap." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Wheel</span><span class="label">08 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-04.webp" alt="Pencil sketch: packaging plan. The car seen from above: front boot, cabin, engine bay and rear boot." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Packaging plan</span><span class="label">09 / 10</span></figcaption></figure>
+      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-03.webp" alt="Pencil sketch: interior layout. Seats, controls and console laid out by hand, with notes." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Interior layout</span><span class="label">10 / 10</span></figcaption></figure>
+    </div>
+    <div class="wrap mt-m"><p class="copy">Pages from Kwazi Khumalo's sketchbook: profiles, a wheel, the steering wheel, the cockpit and the packaging plan. Tap a page to see it larger.</p></div>
+  </section>
   <section class="tone-paper room" aria-labelledby="acq-h">
     <div class="wrap grid-2">
       <div class="stack-lg">
@@ -252,6 +341,17 @@
     </div>
 </section>
 
+
+  <section class="tone-ivory room journal-teaser" aria-labelledby="jr-h">
+    <div class="wrap grid-2">
+      <div class="stack-lg">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 05</span>The Journal</p><h2 class="d-1" id="jr-h">Letters from <em>the drawing office</em></h2>
+        <p class="copy">Notes from the studio as they happen: the sketchbook, the build of Project A28, events and Khumalo eSports. Read them here, or have them sent to you. New entries arrive rarely.</p></div>
+        <a class="link-arrow" style="width:max-content" href="journal.html">Read the Journal</a>
+      </div>
+      <div class="j-sub"><h3 class="d-3">The Khumalo Journal, by email</h3><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when Project A28 is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>
+    </div>
+  </section>
   <section class="tone-ivory room" aria-labelledby="inv-h">
     <div class="wrap center stack-lg" style="justify-items:center">
       <p class="eyebrow">A private invitation</p>
@@ -262,6 +362,7 @@
   </section>
 
 </main>
+<button class="totop" id="toTop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5 1.5 8l1 1L6.3 5.2V12h1.4V5.2L11.5 9l1-1z"/></svg></button>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -275,7 +376,7 @@
     </div>
     <div>
       <h2>Services</h2>
-      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="signin.html">Client sign in</a></li></ul>
+      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li><a href="signin.html">Client sign in</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -301,7 +402,7 @@
   <div class="wrap foot-official">
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
-  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
+  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
   <div class="focus footrows" aria-hidden="true">
     <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
     <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">
@@ -313,6 +414,7 @@
   <div class="lb-bar"><span class="label" id="lbCap"></span><button class="icon-btn" type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 1 2l5 5-5 5 1 1 5-5 5 5 1-1-5-5 5-5-1-1-5 5z"/></svg></button></div>
 </dialog>
 
+<nav class="mcta-nav" aria-label="Quick enquiry"><a class="mcta" id="mcta" href="enquire.html">Enquire</a></nav>
 <button class="concierge-btn" id="conciergeBtn" type="button" aria-expanded="false" aria-controls="concierge"><i aria-hidden="true"></i>Concierge</button>
 <section class="concierge" id="concierge" hidden aria-label="Concierge">
   <div class="cg-head">
@@ -338,5 +440,6 @@
 <script src="js/paint.js" defer></script>
 <script src="js/approach.js" defer></script>
 <script src="js/home.js" defer></script>
+<script src="js/fromhand.js" defer></script>
 </body>
 </html>

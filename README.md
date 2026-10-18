@@ -51,6 +51,15 @@ A **3D** mode then appears in the A28 studio (drag to rotate, pinch to zoom, res
 
 ---
 
+## The drawing-office redesign (October 2026)
+
+- **From the hand** (home): an early pencil profile from the sketchbook is traced into precise lines as you scroll, then becomes the A28 render. The lines live in `src/partials/a28-lines.svg` (traced from the render's masks).
+- **Short film** `assets/film/a28-from-the-hand.mp4` (0:33, plus a phone version): cut from the concept film and renders. Loads only when someone presses play.
+- **3D walk-around** (home) and the 3D mode in the A28 studio appear automatically once `model3d` is set in `public/js/data.js`.
+- **The sketchbook**: ten real pages in `assets/sketches/`, on the home page and in the Journal.
+- **The Journal** (`journal.html` + five articles) and **the Khumalo letter** sign-up. Run `supabase/newsletter.sql` once in Supabase so sign-ups are stored. Export subscribers from Table Editor → newsletter. Every letter you send must include an unsubscribe link and Khumalo's postal address (required by US CAN-SPAM and similar laws).
+- **Site-wide**: dark mode toggle (remembered per browser), scroll progress, back-to-top, a sticky Enquire button on phones, breadcrumbs, FAQ with structured data, thank-you page after an enquiry, accessibility statement, favicon set and app icons, social share image, `llms.txt`, print styles.
+
 ## What works today
 
 - **Home**: opening film (a lighter version on phones, paused when data-saver is on), the collection, a scroll-driven approach sequence, philosophy, engineering, a live atelier preview, vehicle sourcing, the founder and an invitation.
@@ -116,6 +125,7 @@ Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's c
 ```
 npm test                    # enquiry backend (9 tests)
 python3 tests/accounts.py   # client sign-in and portal (30 checks, uses a stand-in for Supabase)
+python3 tests/redesign.py   # redesign features (45 checks)
 cd public && python3 -m http.server 8780 &
 python3 tests/e2e.py        # 110 browser checks, desktop and iPhone (needs Playwright)
 cd public && python3 -m http.server 8781 &

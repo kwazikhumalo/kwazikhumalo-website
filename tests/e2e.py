@@ -104,7 +104,8 @@ async def run(p, phone):
     # backend delivers -> success with reference
     await pg.route('**/api/enquiry', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps({'delivered': True, 'ref': 'KH-TEST-1234'})))
     await pg.click('#resBack'); await pg.click('#fSend'); await pg.wait_for_timeout(800)
-    check(f'{tag} delivered state shows reference', 'KH-TEST-1234' in await pg.inner_text('#resOk'))
+    check(f'{tag} delivered goes to thank-you page with reference', 'thanks' in pg.url and 'KH-TEST-1234' in await pg.inner_text('#thanksRef'))
+    await pg.goto(BASE + 'enquire.html'); await pg.wait_for_timeout(300)
     await pg.unroute('**/api/enquiry')
 
     # sourcing type requires a vehicle
@@ -122,12 +123,12 @@ async def run(p, phone):
     check(f'{tag} consent reachable by keyboard', await pg.is_checked('#fConsent'))
     await pg.route('**/api/enquiry', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps({'delivered': True, 'ref': 'KH-KB'})))
     await pg.wait_for_timeout(2100); await pg.focus('#fSend'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(800)
-    check(f'{tag} form submits by keyboard', await pg.is_visible('#resOk'))
+    check(f'{tag} form submits by keyboard', 'thanks' in pg.url)
     await pg.unroute('**/api/enquiry')
 
     # legal links in footer
     links = await pg.evaluate("[...document.querySelectorAll('.foot-legal a')].map(a=>a.getAttribute('href'))")
-    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html'], str(links))
+    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html'], str(links))
 
     # esports garage
     await pg.goto(BASE + 'esports.html'); await pg.wait_for_timeout(400)

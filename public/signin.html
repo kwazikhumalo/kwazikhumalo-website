@@ -8,21 +8,28 @@
 <meta name="google-site-verification" content="F1681W27FCCR9fH-BcQjar99s64Ve0vXe_vczLGnv9k">
 <link rel="canonical" href="https://khumalo.co/signin">
 <meta name="theme-color" content="#101110">
+<script src="js/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khumalo Automobiles">
 <meta property="og:title" content="Client Sign In — Khumalo Automobiles">
 <meta property="og:description" content="Sign in to the Khumalo client portal.">
 <meta property="og:url" content="https://khumalo.co/signin">
-<meta property="og:image" content="https://khumalo.co/assets/a28/a28-front.webp">
+<meta property="og:image" content="https://khumalo.co/assets/brand/og-khumalo.jpg">
+<meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/brand/khumalo-crest.webp" type="image/webp">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/khumalo.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing Project A28, a hand-drawn, hand-built hypercar concept.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/khumalo-crest.webp","founder":{"@type":"Person","name":"Kwazi Khumalo"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","identifier":"2025/568081/07","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing Project A28, a hand-drawn, hand-built hypercar concept.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/icon-512.png","founder":{"@type":"Person","name":"Kwazi Khumalo"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="hdr always" id="hdr">
   <div class="wrap hdr-in">
@@ -33,6 +40,7 @@
       <a class="hide-md" href="atelier.html">Atelier</a>
       <a class="hide-md" href="sourcing.html">Sourcing</a>
       <a class="hide-sm" href="enquire.html">Enquire</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
   </div>
@@ -49,11 +57,11 @@
         <li><a href="a28.html" data-key="a28"><strong>Project A28</strong><span>The flagship</span></a></li>
         <li><a href="engineering.html" data-key="engineering"><strong>Engineering</strong><span>Mechanical purity</span></a></li>
         <li><a href="atelier.html" data-key="atelier"><strong>The Atelier</strong><span>Design your car</span></a></li>
-        <li><a href="sourcing.html" data-key="sourcing"><strong>Vehicle Sourcing</strong><span>Imported vehicles</span></a></li>
+        <li><a href="sourcing.html" data-key="sourcing"><strong>Vehicle Sourcing</strong><span>Found for clients</span></a></li>
         <li><a href="client-services.html" data-key="client-services"><strong>Client Services</strong><span>Presentations · restoration</span></a></li>
         <li><a href="marque.html" data-key="marque"><strong>The Marque</strong><span>Who we are</span></a></li>
-        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>Notes from the studio</span></a></li>
         <li><a href="esports.html" data-key="esports"><strong>Khumalo eSports</strong><span>The team</span></a></li>
+        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>News and the sketchbook</span></a></li>
         <li><a href="enquire.html" data-key="enquire"><strong>Private Enquiry</strong><span>Begin a conversation</span></a></li>
       </ul>
     </nav>
@@ -64,8 +72,8 @@
         <img src="assets/backgrounds/bg-wall.webp" alt="" data-key="sourcing" loading="lazy">
         <img src="assets/a28/still-crest.jpg" alt="" data-key="client-services" loading="lazy">
         <img src="assets/brand/khumalo-crest.webp" alt="" data-key="marque" loading="lazy">
-        <img src="assets/a28/still-profile.jpg" alt="" data-key="journal" loading="lazy">
         <img src="assets/esports/kart.webp" alt="" data-key="esports" loading="lazy">
+        <img src="assets/sketches/sketch-02.webp" alt="" data-key="journal" loading="lazy">
         <img src="assets/a28/still-stance.jpg" alt="" data-key="enquire" loading="lazy">
     </figure>
   </div>
@@ -103,6 +111,7 @@
   </section>
 
 </main>
+<button class="totop" id="toTop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5 1.5 8l1 1L6.3 5.2V12h1.4V5.2L11.5 9l1-1z"/></svg></button>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -116,7 +125,7 @@
     </div>
     <div>
       <h2>Services</h2>
-      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="signin.html">Client sign in</a></li></ul>
+      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li><a href="signin.html">Client sign in</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -142,7 +151,7 @@
   <div class="wrap foot-official">
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
-  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
+  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
   <div class="focus footrows" aria-hidden="true">
     <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
     <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">
