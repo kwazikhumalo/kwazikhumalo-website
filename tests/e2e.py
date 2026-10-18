@@ -12,7 +12,7 @@ def check(name, ok, detail=''):
 async def run(p, phone):
     tag = 'phone' if phone else 'desk'
     ctx = await p.chromium.launch()
-    c = await ctx.new_context(**(p.devices['iPhone 13'] if phone else {'viewport': {'width': 1440, 'height': 900}}), color_scheme='dark')
+    c = await ctx.new_context(**(p.devices['iPhone 13'] if phone else {'viewport': {'width': 1440, 'height': 900}}), color_scheme='dark', service_workers='block')
     pg = await c.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
 
@@ -54,7 +54,7 @@ async def run(p, phone):
     painted = await pg.evaluate("(()=>{const c=document.getElementById('stCanvas');const d=c.getContext('2d').getImageData(c.width/2|0,c.height/2|0,1,1).data;return c.width>0 && (d[0]+d[1]+d[2])>=0 && !c.hidden})()")
     check(f'{tag} approach mode draws', painted)
     await pg.screenshot(path=SHOTS + f'e2e-{tag}-approach.png')
-    check(f'{tag} 3D hidden without a model', await pg.evaluate("document.querySelector('.st-mode[data-mode=three]').hidden"))
+    check(f'{tag} 3D mode offered now the model exists', await pg.evaluate("!document.querySelector('.st-mode[data-mode=three]').hidden"))
 
     # engineering gate + tabs
     await pg.goto(BASE + 'engineering.html'); await pg.wait_for_timeout(500)

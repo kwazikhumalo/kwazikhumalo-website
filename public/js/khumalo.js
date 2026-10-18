@@ -192,3 +192,19 @@
   }
   var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* ---------- Installable app: service worker and install prompt ---------- */
+(function () {
+  'use strict';
+  var KH = window.KH;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); KH.installPrompt = e;
+    document.dispatchEvent(new CustomEvent('kh:installable', { detail: e }));
+  });
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+    document.documentElement.classList.add('is-app');
+  }
+})();

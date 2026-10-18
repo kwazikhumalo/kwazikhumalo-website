@@ -33,6 +33,21 @@ No website can be guaranteed free of legal risk. What follows is what applies to
 
 Done on the website: HTTPS only (HSTS), a strict Content Security Policy, no third-party scripts, clickjacking protection, `security.txt`, server-side validation and spam protection on forms, row-level security in the database (visitors can only add, never read), secret keys kept out of the code.
 
+## Abuse protection and cost controls
+
+| Control | Where | What it does |
+|---|---|---|
+| **Rate limiting (edge)** | Netlify rule on `/api/enquiry` and `/api/challenge` | At most 20 requests a minute per visitor; Netlify returns 429 before the function runs. Available on all Netlify plans. |
+| **Rate limiting (app)** | `server/guard.mjs` | 5 enquiries per 10 minutes per visitor, 3 an hour per email address. |
+| **Usage quota / cost ceiling** | `ENQUIRY_DAILY_CAP` (default 50) | Hard limit on enquiry emails sent per day, below Resend's free 100/day, so a flood can never cost money. |
+| **CAPTCHA** | Invisible proof-of-work (ALTCHA-style) | Every enquiry must solve a signed puzzle (about 0.2–0.6 s in a browser). Free, no third party, no cookies, nothing for visitors to click. Plus a hidden honeypot field and a minimum time on the page. |
+| **Origin check** | `server/guard.mjs` | Only pages on khumalo.co (and Netlify/Vercel previews) can call the functions. |
+| **Request throttling (browser)** | Newsletter, sign-in, enquiry | Buttons lock while sending; newsletter allows one try every 20 s and 3 per visit; sign-in links at most once a minute. |
+| **Database limits** | `supabase/guard.sql` (run once) | Newsletter: at most 30 sign-ups per 10 minutes and 300 a day; saved builds: 50 per client, 20 an hour. Applies even if someone calls the database directly. |
+| **Sign-in limits** | Supabase → Authentication → Rate Limits | Set "emails sent per hour" to about 30 and keep the default OTP limits. Sign-ups are off (invitation only). |
+| **Spend caps** | Your accounts | Netlify free and Supabase free plans pause instead of billing; Resend free has hard daily/monthly caps. If you upgrade, keep Supabase's "Spend cap" on and set Netlify usage alerts. Turn on two-factor sign-in everywhere. |
+| **Bandwidth** | Site | Films load only when played (the home film is desktop-only and skipped on data saver); images compressed; the installed app caches files so repeat visits use less data. |
+
 ## SOC 2, AICPA SOC and ISO 27001
 
 These are **certifications of a whole organisation**, not features of a website. They cannot be "added" to a site, and the site must never claim them until an audit has actually been passed (claiming them falsely is misleading advertising).

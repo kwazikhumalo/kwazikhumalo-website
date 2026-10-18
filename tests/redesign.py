@@ -15,19 +15,13 @@ async def main():
             await ctx.route('**/vendor/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript'))
             pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto(BASE + 'index.html'); await pg.wait_for_timeout(800)
-            # from the hand: lines draw with scroll
-            top = await pg.evaluate("document.getElementById('fromHand').offsetTop"); h = await pg.evaluate("document.getElementById('fromHand').offsetHeight-innerHeight")
-            await pg.evaluate(f"scrollTo(0,{top})"); await pg.wait_for_timeout(300)
-            o0 = await pg.evaluate("+getComputedStyle(document.querySelector('.ln-silhouette')).strokeDashoffset.replace('px','')")
-            await pg.evaluate(f"scrollTo(0,{top}+{h}*0.5)"); await pg.wait_for_timeout(300)
-            o1 = await pg.evaluate("+getComputedStyle(document.querySelector('.ln-silhouette')).strokeDashoffset.replace('px','')")
-            check(f'{dev} lines draw as you scroll', o0 > 0.9 and o1 < 0.05, f'{o0}->{o1}')
-            await pg.evaluate(f"scrollTo(0,{top}+{h}*0.98)"); await pg.wait_for_timeout(300)
-            check(f'{dev} render appears at the end', float(await pg.evaluate("getComputedStyle(document.querySelector('.fh-render')).opacity")) > 0.95)
             # film loads only on request
             check(f'{dev} film not loaded until asked', await pg.evaluate("!document.getElementById('cineVideo').getAttribute('src')"))
             await pg.evaluate("document.getElementById('cinePlay').scrollIntoView()"); await pg.click('#cinePlay'); await pg.wait_for_timeout(600)
             check(f'{dev} film starts with controls', await pg.evaluate("!!document.getElementById('cineVideo').src && document.getElementById('cineVideo').controls"))
+            check(f'{dev} no pencil sketches or tracing left', await pg.evaluate("!document.querySelector('#fromHand,.fh,.rail-sketch,img[src*=sketch]')"))
+            check(f'{dev} 3D walk-around shown', await pg.evaluate("!document.getElementById('walk').hidden"))
+            check(f'{dev} values are global', await pg.evaluate("!/Africanism/.test(document.body.innerText) && /Heritage/.test(document.body.innerText)"))
             # newsletter (footer form, every page)
             await ctx.route('**/rest/v1/subscribers', lambda r: (pg.evaluate("1"), r.fulfill(status=201, body=''))[1] if False else r.fulfill(status=201, body=''))
             sent = []
@@ -70,8 +64,15 @@ async def main():
         icons = await pg.evaluate("[...document.querySelectorAll('link[rel*=icon],link[rel=manifest]')].map(l=>l.getAttribute('href'))")
         for i in icons:
             r = await pg.request.get(BASE + i); check(f'icon {i} served', r.ok)
-        for u in ['robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest', 'assets/brand/og-khumalo.jpg']:
+        for u in ['robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest', 'assets/brand/og-khumalo.jpg', 'sw.js', 'offline.html', 'app.html', '.well-known/security.txt', 'assets/models/a28.glb']:
             r = await pg.request.get(BASE + u); check(f'{u} served', r.ok)
+        cdp = await pg.context.new_cdp_session(pg)
+        await pg.wait_for_timeout(2500)
+        inst = await cdp.send('Page.getInstallabilityErrors')
+        check('installable as an app (Android/Chrome)', not inst['installabilityErrors'], str(inst))
+        check('service worker active', await pg.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!(r&&r.active))"))
+        ios = await pg.evaluate("[...document.querySelectorAll('meta[name^=apple-mobile-web-app],link[rel=apple-touch-icon]')].length")
+        check('iPhone home-screen tags present', ios >= 4, str(ios))
         await b.close()
     print(f'\n{sum(res)}/{len(res)} redesign checks passed')
 asyncio.run(main())

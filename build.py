@@ -43,7 +43,7 @@ NAV = [  # key, label, caption, href, menu image
     ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html', 'assets/a28/still-crest.jpg'),
     ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
     ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
-    ('journal', 'The Journal', 'News and the sketchbook', 'journal.html', 'assets/sketches/sketch-02.webp'),
+    ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
 ]
 
@@ -58,8 +58,21 @@ def crumbs_html(meta):
         items.append(f'<li><a href="{href}">{html.escape(label)}</a></li>' if href else f'<li aria-current="page">{html.escape(label)}</li>')
     return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(items) + '</ol></nav>'
 
+def faq_html(meta):
+    f = meta.get('faq')
+    if not f: return ''
+    items = ''.join(f'<details><summary>{html.escape(q)}</summary><div class="a"><p>{a}</p></div></details>' for q, a in f)
+    return ('<section class="tone-ivory room" aria-labelledby="pfaq-h"><div class="wrap grid-2">'
+            '<div class="stack"><p class="eyebrow chapter"><span>?</span>Questions</p><h2 class="d-1" id="pfaq-h">Good <em>to know</em></h2>'
+            '<p class="copy">Short answers to what people ask us most. More on the <a href="enquire.html#faq">enquiry page</a>.</p>'
+            + (f'<a class="link-arrow" style="width:max-content" href="{meta["related"][1]}">{html.escape(meta["related"][0])}</a>' if meta.get('related') else '') + '</div>'
+            f'<div class="faq">{items}</div></div></section>')
+
 def jsonld(meta):
-    out = []
+    out = list(meta.get('schema', []))
+    if meta.get('faq'):
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo Automobiles", "legalName": "Khumalo Automobiles Pty Ltd",
@@ -75,7 +88,7 @@ def jsonld(meta):
     if meta.get('article'):
         out.append({"@context": "https://schema.org", "@type": "Article", "headline": meta['title'].split(' — ')[0], "description": meta['desc'],
                     "image": SITE + '/' + meta.get('og', ''), "datePublished": "2026-10-18", "author": {"@type": "Organization", "name": "Khumalo"},
-                    "publisher": {"@type": "Organization", "name": "Khumalo", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/icon-512.png"}}, "mainEntityOfPage": url})
+                    "publisher": {"@type": "Organization", "name": "Khumalo", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/icon-512.png"}}, "mainEntityOfPage": url, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".j-head h1", ".j-head .lede"]}})
     return ''.join(f'<script type="application/ld+json">{json.dumps(o, separators=(",", ":"))}</script>\n' for o in out)
 
 def render(page):
@@ -111,6 +124,7 @@ def render(page):
         '{{business_rows}}': '\n'.join(f'<tr><th scope="row">{html.escape(k)}</th><td>{html.escape(v)}</td></tr>' for k, v in BUSINESS.items() if v),
         '{{updated}}': UPDATED,
         '{{crumbs}}': crumbs_html(meta),
+        '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
     }
     for k, v in rep.items():

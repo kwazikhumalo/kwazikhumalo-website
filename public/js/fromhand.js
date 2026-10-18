@@ -1,53 +1,7 @@
-/* KHUMALO — home: "From the hand" (sketch → line → car), the short film, and the 3D walk-around. */
+/* KHUMALO — home: the short film and the 3D walk-around. */
 (function () {
   'use strict';
   var KH = window.KH;
-  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
-  var mix = function (a, b, t) { return a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }); };
-
-  /* ---------- From the hand ---------- */
-  var sec = document.getElementById('fromHand');
-  if (sec) {
-    var stage = sec.querySelector('.fh-stage'), sketch = sec.querySelector('.fh-sketch'), render = sec.querySelector('.fh-render');
-    var svg = sec.querySelector('.fh-lines'), notes = KH.$$('.fh-note', sec), steps = KH.$$('.fh-steps li', sec);
-    var groups = [['silhouette', .10, .30], ['wheels', .16, .32], ['spokes', .22, .38], ['pinstripe', .28, .44], ['detail', .30, .52]];
-    var paths = [];
-    groups.forEach(function (g) {
-      var list = svg ? KH.$$('.ln-' + g[0], svg) : [];
-      list.forEach(function (el, i) {
-        var span = (g[2] - g[1]), st = g[1] + span * 0.55 * (i / Math.max(1, list.length));
-        paths.push({ el: el, a: st, b: st + span * 0.45 });
-      });
-    });
-    var paper = [241, 237, 228], night = [16, 17, 16], ink = [21, 22, 20], ivory = [233, 228, 218];
-    var last = -1;
-    var draw = function (p) {
-      if (Math.abs(p - last) < 0.0015) return; last = p;
-      var dark = seg(p, .54, .62), flip = dark > .45;
-      stage.style.setProperty('--fh-bg', 'rgb(' + mix(paper, night, dark) + ')');
-      stage.style.setProperty('--fh-fg', 'rgb(' + (flip ? ivory : ink) + ')');
-      stage.style.setProperty('--fh-ln', 'rgb(' + (flip ? ivory : ink) + ')');
-      stage.classList.toggle('is-dark', flip);
-      sketch.style.opacity = 1 - seg(p, .16, .40);
-      paths.forEach(function (q) { q.el.style.strokeDashoffset = 1 - seg(p, q.a, q.b); });
-      svg.style.opacity = 1 - seg(p, .84, .96) * .85;
-      render.style.opacity = seg(p, .64, .84);
-      notes.forEach(function (n, i) { n.classList.toggle('on', p > .30 + i * .05 && p < .62); });
-      var k = p < .30 ? 0 : p < .64 ? 1 : 2;
-      steps.forEach(function (s, i) { s.classList.toggle('on', i === k); });
-    };
-    if (KH.reduce) { sec.classList.add('static'); draw(1); }
-    else {
-      var tick = function () {
-        var r = sec.getBoundingClientRect(), total = sec.offsetHeight - window.innerHeight;
-        draw(clamp(-r.top / Math.max(1, total)));
-      };
-      var raf = 0;
-      window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; tick(); }); }, { passive: true });
-      window.addEventListener('resize', tick); tick();
-    }
-  }
 
   /* ---------- Short film: loads only when asked for ---------- */
   var cv = document.getElementById('cineVideo'), cp = document.getElementById('cinePlay');

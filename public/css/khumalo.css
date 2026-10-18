@@ -673,55 +673,8 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 @media (max-width:760px){.film .tblock{display:none}.tblock{grid-template-columns:1fr}.tblock>div{border-left:0;border-top:1px solid color-mix(in srgb,var(--fg) 26%,transparent)}.tblock>div:first-child{border-top:0}}
 .tblock-inline{width:max-content;max-width:100%}
 
-/* ---------- From the hand ---------- */
-.fh{position:relative;height:440vh;background:#F1EDE4}
-.fh-stage{--fh-bg:rgb(241,237,228);--fh-fg:#151614;--fh-ln:#151614;position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(8px,2vh,24px);padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:clamp(20px,4vh,40px);background:var(--fh-bg) var(--grain);color:var(--fh-fg)}
-.fh-stage .eyebrow{color:#7A6236}
-.fh-stage.is-dark .eyebrow{color:var(--bronze)}
-.fh-stage .d-1 em{color:#8A6E3A}
-.fh-stage.is-dark .d-1 em{color:var(--bronze)}
-.fh-stage .chapter span{color:inherit}
-.fh-stage{--fh-muted:#5d594f}
-.fh-stage.is-dark{--fh-muted:#A29F97}
-.fh-fig{margin:0;display:grid;place-items:center;min-height:0;padding-inline:var(--gutter)}
-.fh-canvas{position:relative;width:min(100%,calc((100svh - 330px) * 1.977),1400px);aspect-ratio:2048/1036;overflow:hidden}
-.fh-sketch{position:absolute;left:-6.91%;top:39.07%;width:147.5%;max-width:none;mix-blend-mode:multiply;transition:none}
-.fh-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fh-lines path{fill:none;stroke:var(--fh-ln);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.fh-lines .ln-silhouette,.fh-lines .ln-wheels{stroke-width:2}
-.fh-lines .ln-detail{opacity:.65}
-.fh-lines .ln-pinstripe,.fh-lines .ln-spokes{stroke:var(--gold-ink)}
-.fh-stage.is-dark .ln-pinstripe,.fh-stage.is-dark .ln-spokes{stroke:#C9A86A}
-.fh-render{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.fh-note{position:absolute;font:500 .6rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:var(--fh-fg);opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.fh-note::before{content:"";position:absolute;left:0;top:100%;width:1px;height:28px;background:currentColor;opacity:.6}
-.fh-note.on{opacity:.85;transform:none}
-.fh-note.n1{left:40%;top:14%}
-.fh-note.n2{left:12%;top:30%}
-.fh-note.n3{left:58%;top:22%}
-.fh-steps{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px)}
-.fh-steps li{display:flex;gap:14px;color:var(--fh-muted);transition:color .6s var(--ease);border-top:1px solid transparent;padding-top:10px}
-.fh-steps li.on{color:var(--fh-fg);border-top-color:currentColor}
-.fh-steps .num{font-size:.7rem;color:inherit;padding-top:3px}
-
-.fh-steps strong{display:block;font:400 1.15rem/1.2 var(--display);margin-bottom:4px}
-.fh-steps p{font-size:.86rem;line-height:1.55;max-width:34ch}
-@media (max-width:760px){
-  .fh{height:400vh}
-  .fh-canvas{width:100%}
-  .fh-steps{grid-template-columns:1fr;position:relative;min-height:6.5em}
-  .fh-steps li{position:absolute;top:0;left:var(--gutter);right:var(--gutter);opacity:0}
-  .fh-stage{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  .fh-steps li.on{opacity:1}
-  .fh-note{display:none}
-}
-.fh.static{height:auto}
-.fh.static .fh-stage{position:relative;height:auto;padding-block:var(--room)}
-.fh.static .fh-steps li{position:static;opacity:1}
-.fh.static .fh-steps{min-height:0}
-
 /* ---------- The short film ---------- */
-.cine-frame{position:relative;aspect-ratio:16/9;background:#000 url(../assets/film/a28-from-the-hand.jpg) center/cover;border:1px solid var(--line)}
+.cine-frame{position:relative;aspect-ratio:16/9;background:#000 url(../assets/film/a28-film.jpg) center/cover;border:1px solid var(--line)}
 .cine-frame video{position:absolute;inset:0;width:100%;height:100%;background:transparent}
 .cine-play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;border:0;background:linear-gradient(0deg,rgba(16,17,16,.55),rgba(16,17,16,.15));color:var(--ivory);cursor:pointer}
 .cine-play[hidden]{display:none}
@@ -744,12 +697,6 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .marquee-in span:nth-of-type(5n+2){color:var(--fg);-webkit-text-stroke:0}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-in{animation:none}}
-
-/* ---------- Sketchbook rail ---------- */
-.rail-sketch{grid-auto-columns:min(78vw,560px)}
-.rail-sketch img{aspect-ratio:4/3;object-fit:contain;background:#F1EDE4;padding:14px}
-.rail-sketch .shot{border-color:var(--line);background:#F1EDE4}
-.rail-sketch .caption{display:flex;justify-content:space-between}
 
 /* ---------- Newsletter ---------- */
 .nl-form{align-self:start;border:1px solid var(--line);padding:clamp(22px,3vw,36px);background:color-mix(in srgb,var(--surface) 70%,transparent)}
@@ -813,19 +760,15 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 /* ---------- Dark mode: the light rooms turn dark ---------- */
 :root[data-theme="dark"]{--hdr-fg:#F4F1EB;--hdr-muted:#B7B2A8;--hdr-accent:var(--bronze);--hdr-bg:#101110;--hdr-line:rgba(233,228,218,.12)}
 :root[data-theme="dark"] .tone-ivory,:root[data-theme="dark"] .tone-paper{--bg:#1b1c1a;--fg:var(--ivory);--muted:#AAA69D;--line:rgba(233,228,218,.14);--accent:var(--bronze);--surface:#232421;color-scheme:dark;background-image:none}
-:root[data-theme="dark"] .fh{background:#101110}
-:root[data-theme="dark"] .rail-sketch img,:root[data-theme="dark"] .j-fig img{filter:invert(.9) sepia(.15)}
-:root[data-theme="dark"] .rail-sketch .shot{background:#1f1f1c}
-:root[data-theme="dark"] .rail-sketch img{background:#0f0f0e}
 
 /* ---------- Print ---------- */
 @media print{
-  .hdr,.menu,.concierge,.concierge-btn,.mcta,.totop,.progress,.skip,.focus,.film-media,.film-sil,.scrollcue,.marquee,.cine-frame,.walk,.nl-form,.foot-grid,.lightbox,video,canvas,.fh-steps{display:none!important}
+  .hdr,.menu,.concierge,.concierge-btn,.mcta,.totop,.progress,.skip,.focus,.film-media,.film-sil,.scrollcue,.marquee,.cine-frame,.walk,.foot-grid,.lightbox,video,canvas{display:none!important}
   *,[class*="tone-"]{background:#fff!important;color:#000!important;-webkit-text-stroke:0!important;box-shadow:none!important}
   body{font-size:11pt}
   .room,.room-sm{padding-block:16pt}
-  .fh,.approach{height:auto!important}
-  .fh-stage,.approach-stage{position:static!important;height:auto!important}
+  .approach{height:auto!important}
+  .approach-stage{position:static!important;height:auto!important}
   .prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt}
   .rv.pre{opacity:1!important;transform:none!important}
   img{max-height:60vh;break-inside:avoid}
@@ -853,3 +796,19 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .j-sub{align-self:start;display:grid;gap:14px;border:1px solid var(--line);padding:clamp(22px,3vw,36px);background:color-mix(in srgb,var(--surface) 70%,transparent);margin-top:40px}
 .j-sub .btn{width:max-content}
 .grid-2>.j-sub{margin-top:0}
+
+/* ---------- The Khumalo app (installable website) ---------- */
+.app-page{padding-block:calc(130px + env(safe-area-inset-top,0px)) var(--room)}
+.app-shot{justify-self:center}
+.app-shot img{width:min(300px,70vw);border-radius:36px;border:8px solid #151614;box-shadow:0 40px 80px rgba(16,17,16,.28)}
+.app-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
+.app-steps h3{margin-bottom:18px}
+.app-steps h4{font:500 1rem/1.3 var(--sans)}
+@media (max-width:860px){.app-steps{grid-template-columns:1fr}}
+.is-app .app-link{display:none}
+/* installed app: room for the status bar and the home indicator */
+.is-app .hdr{padding-top:env(safe-area-inset-top,0px)}
+.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin:18px 0 0;border-top:1px solid var(--line)}
+.glance>div{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
+.glance dt{font:500 .62rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.glance dd{margin:6px 0 0;font-size:.98rem}

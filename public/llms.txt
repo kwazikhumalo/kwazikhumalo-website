@@ -10,7 +10,7 @@
 - [Client Services](https://khumalo.co/client-services): presentations, commissions, restoration
 - [The Marque](https://khumalo.co/marque): the company, its values and founder
 - [Khumalo eSports](https://khumalo.co/esports): the sim-racing team
-- [The Journal](https://khumalo.co/journal): news and the sketchbook
+- [The Journal](https://khumalo.co/journal): news from the studio
 - [Enquire and FAQ](https://khumalo.co/enquire): contact form and common questions
 
 ## Legal

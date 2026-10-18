@@ -2,15 +2,14 @@ import json, html
 import pathlib; P=str(pathlib.Path(__file__).parent / 'src' / 'pages') + '/'
 DATE='October 2026'
 POSTS=[
- dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · The sketchbook', img='assets/sketches/sketch-02.webp', alt='Pencil side profile of an early Khumalo design', dek='Project A28 was drawn by hand, line by line, before a single render existed. On pencil, patience and why the first line matters most.',
+ dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · Design', img='assets/a28/still-profile.jpg', alt='Project A28 concept render in profile', dek='Project A28 was drawn by hand, line by line, before a single render existed. On pencil, patience and why the first line matters most.',
   body='''<p>Project A28 did not begin on a screen. It began as pencil on paper: the first profile line, then the stance, then the cockpit and the chassis layout. Every line was drawn by hand, erased, and drawn again until it was right. Only then was the car rendered.</p>
 <p>We work this way on purpose. A computer will happily give you a thousand curves in an afternoon. A pencil gives you one at a time, and makes you decide whether it deserves to stay. That slowness is the point. It forces every surface to earn its place.</p>
-<figure class="j-fig"><img src="assets/sketches/sketch-06.webp" alt="Pencil sketch of a star-shaped wheel around a K centre cap" loading="lazy"><figcaption class="label">The wheel, from the sketchbook</figcaption></figure>
 <h2>Mechanical purity starts with the hand</h2>
 <p>Khumalo builds around mechanical purity: an engine you can hear, a gearbox you shift yourself, materials you can touch. It would make little sense to design a car like that any other way. The hand that draws the car should be the same kind of hand that will one day build it and drive it.</p>
 <p>Much of what we draw comes from outside the studio: the shapes of nature, the light on the Cape, the craft of people who make things properly. A car, for us, is not designed around how many will sell. It is a work of art that deserves to exist for its own sake.</p>
 <h2>What comes next</h2>
-<p>Project A28 is still in development. When there is something worth showing, Journal subscribers will hear first. Until then, the drawings continue. Browse more pages from the sketchbook on the <a href="index.html#skb-h">home page</a>, or watch one of them become the A28 in the short film.</p>'''),
+<p>Project A28 is still in development. When there is something worth showing, Journal subscribers will hear first. Until then, the drawings continue. Meanwhile, watch the A28 in the <a href="index.html#cine-h">short film</a> or design your own in the <a href="atelier.html">atelier</a>.</p>'''),
  dict(slug='journal-a28', title='Project A28: where it stands', kicker='Entry 02 · Project A28', img='assets/a28/a28-front.webp', alt='Project A28 concept render in black with gold pinstripes', dek='Project A28, the South African hypercar concept from Khumalo in Cape Town: what it is today, what is planned for the engine, gearbox and chassis, and what is still open.',
   body='''<p>Project A28 is the first Khumalo hypercar. It is a concept in development in Cape Town. The images you see on this website are concept renders, not photographs of a finished car.</p>
 <h2>What is planned</h2>
@@ -30,10 +29,10 @@ POSTS=[
 <p>The team's aim is to find and develop the next motorsport champions through sim racing, and to give drivers who could never afford a seat a way into the sport.</p>
 <ul><li><strong>Talent first.</strong> Drivers are picked on lap times, not on budget.</li><li><strong>Sim to circuit.</strong> A path from the simulator to real-world racing.</li><li><strong>Open access.</strong> Motorsport opened up to more people.</li></ul>
 <p>See the team and the garage on the <a href="esports.html">Khumalo eSports</a> page.</p>'''),
- dict(slug='journal-new-site', title='A new home for Khumalo', kicker='Entry 05 · Notes', img='assets/film/a28-from-the-hand.jpg', alt='Line drawing over the A28 side profile, a frame from the short film', dek='Why the new khumalo.co looks like a drawing office: the sketch-to-car sequence, a short film, the sketchbook and the Journal, and a website that does not track you.',
-  body='''<p>This website is where Khumalo will share its work first: the sketchbook, the progress of Project A28, events and Khumalo eSports. We designed it to feel like the room the cars come from, a drawing office: paper with a little tooth, pencil lines, title blocks and annotations.</p>
+ dict(slug='journal-new-site', title='A new home for Khumalo', kicker='Entry 05 · Notes', img='assets/film/a28-film.jpg', alt='Project A28 in the studio, a frame from the short film', dek='What is new on khumalo.co: a short film of Project A28, the Journal, a 3D view of the car on the way, and a website that respects your privacy and does not track you.',
+  body='''<p>This website is where Khumalo will share its work first: the progress of Project A28, events and Khumalo eSports. We designed it to feel like the room the cars come from, a drawing office: paper with a little tooth, drafting rules and title blocks.</p>
 <h2>What is new</h2>
-<ul><li><strong>From the hand.</strong> Scroll down the home page to watch an early pencil profile become Project A28.</li><li><strong>A short film.</strong> Thirty seconds, from a pencil line to the finished concept.</li><li><strong>The sketchbook.</strong> Real pages, scanned as they are.</li><li><strong>The Journal.</strong> News here, and by email if you subscribe.</li></ul>
+<ul><li><strong>A short film.</strong> The A28 concept under studio light, on the home page.</li><li><strong>The Journal.</strong> News here, and by email if you subscribe.</li><li><strong>Dark mode.</strong> One button in the header, remembered on your device.</li></ul>
 <h2>What it does not do</h2>
 <p>The website does not track you. There is no advertising, no analytics that follow you, and no cookies. Read more in our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookie Policy</a>.</p>'''),
 ]
@@ -66,7 +65,7 @@ for i,p in enumerate(POSTS):
           <a href="{p['slug']}.html"><img src="{p['img']}" alt="" loading="lazy"><span class="label"><time datetime="2026-10">{DATE}</time> · {p['kicker']}</span><h2 class="d-3">{html.escape(p['title'])}</h2><p class="copy">{html.escape(p['dek'])}</p><span class="link-arrow" style="width:max-content">Read</span></a>
         </article>
 '''
-idx=f'''<!--{json.dumps(dict(title='The Journal — News from Khumalo Automobiles, Cape Town', desc='Notes from the Khumalo studio in Cape Town: the sketchbook, how a South African hypercar is drawn and built by hand, vehicle sourcing and Khumalo eSports.', path='/journal', nav='journal', scripts=[], solidHeader=True, og='assets/sketches/sketch-02.webp', crumbs=[['Journal',None]]), ensure_ascii=False)}-->
+idx=f'''<!--{json.dumps(dict(title='The Journal — News from Khumalo Automobiles, Cape Town', desc='Notes from the Khumalo studio in Cape Town: how Project A28 is designed and built by hand, vehicle sourcing for clients, events and Khumalo eSports.', path='/journal', nav='journal', scripts=[], solidHeader=True, og='assets/a28/still-profile.jpg', crumbs=[['Journal',None]]), ensure_ascii=False)}-->
   <section class="tone-paper journal-index">
     <div class="wrap">
       {{{{crumbs}}}}

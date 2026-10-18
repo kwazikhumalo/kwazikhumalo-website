@@ -21,10 +21,17 @@
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khumalo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Khumalo">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/khumalo.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","identifier":"2025/568081/07","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing Project A28, a hand-drawn, hand-built hypercar concept.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/icon-512.png","foundingDate":"2025","founder":{"@type":"Person","name":"Kwazi Khumalo","jobTitle":"Founder and CEO"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","url":"https://khumalo.co/marque","about":{"@id":"https://khumalo.co/#org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://khumalo.co/#founder","name":"Kwazi Khumalo","alternateName":"Sthembumusa Kwazi Khumalo","jobTitle":"Founder and CEO","worksFor":{"@id":"https://khumalo.co/#org"},"knowsAbout":["Automotive design","Hypercars","Vehicle sourcing"]}</script>
 
 </head>
 <body class="">
@@ -61,7 +68,7 @@
         <li><a href="client-services.html" data-key="client-services"><strong>Client Services</strong><span>Presentations · restoration</span></a></li>
         <li><a href="marque.html" data-key="marque" aria-current="page"><strong>The Marque</strong><span>Who we are</span></a></li>
         <li><a href="esports.html" data-key="esports"><strong>Khumalo eSports</strong><span>The team</span></a></li>
-        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>News and the sketchbook</span></a></li>
+        <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>Notes from the studio</span></a></li>
         <li><a href="enquire.html" data-key="enquire"><strong>Private Enquiry</strong><span>Begin a conversation</span></a></li>
       </ul>
     </nav>
@@ -73,7 +80,7 @@
         <img src="assets/a28/still-crest.jpg" alt="" data-key="client-services" loading="lazy">
         <img src="assets/brand/khumalo-crest.webp" alt="" data-key="marque" loading="lazy">
         <img src="assets/esports/kart.webp" alt="" data-key="esports" loading="lazy">
-        <img src="assets/sketches/sketch-02.webp" alt="" data-key="journal" loading="lazy">
+        <img src="assets/a28/still-profile.jpg" alt="" data-key="journal" loading="lazy">
         <img src="assets/a28/still-stance.jpg" alt="" data-key="enquire" loading="lazy">
     </figure>
   </div>
@@ -81,6 +88,7 @@
     <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>
     <span class="label">Cape Town · South Africa</span>
     <a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a>
+    <a class="app-link" href="app.html">Get the Khumalo app</a>
   </div>
 </div>
 
@@ -90,12 +98,28 @@
       <p class="eyebrow">The marque</p>
       <h1 class="d-hero mt-s" style="max-width:12ch">How will it become <em>when we do it?</em></h1>
       <div class="grid-2 mt-l">
-        <p class="lede" style="color:var(--fg)">Khumalo Automobiles is a South African hypercar, beauty and craftsmanship company, based in Cape Town. We design original, South African-styled cars with a pure African artistic feel, and we push past what a conventional car can be.</p>
+        <p class="lede" style="color:var(--fg)">Khumalo Automobiles is a South African hypercar, beauty and craftsmanship company, based in Cape Town. We design original cars inspired by nature, by mechanical beauty and purity, and by the cultures, heritages and traditions of the world, from African and Arabic to European and Mexican, and we push past what a conventional car can be.</p>
         <div class="copy">
           <p>We favour the old-school engine build over the modern electric one. We take on difficult challenges because our mission is to shift the market and bring back the old feeling of exclusivity and comfort.</p>
-          <p>We honour the old masters and the Italian spirit of passion and patience, and we write our own story in the language of African creativity.</p>
+          <p>We honour the old masters and the Italian spirit of passion and patience, and we write our own story in a language drawn from cultures, crafts and traditions all over the world.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="tone-ivory" aria-labelledby="gl-h">
+    <div class="wrap">
+      <h2 class="label" id="gl-h">Khumalo at a glance</h2>
+      <dl class="glance">
+        <div><dt>Company</dt><dd>Khumalo Automobiles Pty Ltd</dd></div>
+        <div><dt>Founded</dt><dd>2025, registration 2025/568081/07</dd></div>
+        <div><dt>Founder and CEO</dt><dd>Kwazi Khumalo</dd></div>
+        <div><dt>Based in</dt><dd>Cape Town, South Africa</dd></div>
+        <div><dt>Flagship</dt><dd><a href="a28.html">Project A28</a>, a hypercar concept in development</dd></div>
+        <div><dt>Services</dt><dd><a href="sourcing.html">Vehicle sourcing</a>, <a href="client-services.html">restoration and commissions</a></dd></div>
+        <div><dt>Also</dt><dd><a href="esports.html">Khumalo eSports</a>, a sim-racing team</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -104,7 +128,7 @@
       <h2 class="sr-only" id="pr-h">Our principles</h2>
       <div class="principles">
         <article class="rv"><span class="eyebrow">01</span><h3>Pride</h3><p>Every surface, fibre and bolt is a signature, the trace of human pride.</p></article>
-        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Africanism</h3><p>African creativity and heritage in every surface, stitch and detail.</p></article>
+        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Heritage</h3><p>Craft and traditions from cultures around the world, in every surface, stitch and detail.</p></article>
         <article class="rv rv-d2"><span class="eyebrow">03</span><h3>Warmth</h3><p>Natural leather and wood, and a welcome that feels like family.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">04</span><h3>Beauty</h3><p>A car should be beautiful and functional, and worthy of existing as art.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">05</span><h3>Resilience</h3><p>Built to last for decades, by people who don't give up.</p></article>
@@ -142,9 +166,9 @@
 
   <section class="tone-ivory room" aria-labelledby="sk-h">
     <div class="wrap grid-2">
-      <div class="stack"><p class="eyebrow">The sketchbook</p><h2 class="d-1" id="sk-h">Drawn by hand <em>first</em></h2></div>
+      <div class="stack"><p class="eyebrow">How we design</p><h2 class="d-1" id="sk-h">Drawn by hand <em>first</em></h2></div>
       <div class="copy"><p>Every Khumalo starts as pencil on paper, from the first profile lines to the cockpit and the chassis layout. The A28 was drawn by hand before it was rendered.</p>
-      <div class="cta-row mt-m"><a class="btn" href="journal-drawn-by-hand.html">Open the sketchbook</a><a class="btn ghost" href="a28.html">See Project A28</a></div></div>
+      <div class="cta-row mt-m"><a class="btn" href="journal-drawn-by-hand.html">Read: why we begin on paper</a><a class="btn ghost" href="a28.html">See Project A28</a></div></div>
     </div>
   </section>
 
@@ -163,7 +187,7 @@
     </div>
     <div>
       <h2>Services</h2>
-      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li><a href="signin.html">Client sign in</a></li></ul>
+      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li class="app-link"><a href="app.html">The Khumalo app</a></li><li><a href="signin.html">Client sign in</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>

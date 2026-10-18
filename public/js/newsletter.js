@@ -21,6 +21,10 @@
     email.removeAttribute('aria-invalid');
     if (!consent.checked) { say('Please tick the box so we may email you.', true); consent.focus(); return; }
     if (trap.value || Date.now() - opened < 2000) { say('Thank you. You are on the list for the Khumalo Journal.'); form.reset(); return; }
+    /* Throttle: one attempt every 20 seconds and at most 3 per visit. */
+    var since = Date.now() - (form._last || 0); form._tries = (form._tries || 0) + 1;
+    if (since < 20000 || form._tries > 3) { say('Please wait a moment before trying again.', true); return; }
+    form._last = Date.now();
     btn.disabled = true; say('Adding you…');
     fetch(cfg.url + '/rest/v1/subscribers', {
       method: 'POST',

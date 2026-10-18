@@ -69,12 +69,37 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (!validate()) return;
     var d = payload(); send.disabled = true; status.textContent = 'Sending…';
-    var ctrl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-    fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl && ctrl.signal })
+    var ctrl = 'AbortController' in window ? new AbortController() : null, timer;
+    proof().then(function (pow) {
+      if (pow) d.pow = pow;
+      timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      return fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl && ctrl.signal });
+    })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) { clearTimeout(timer); if (res.ok && res.j && res.j.delivered) done(res.j.ref); else fail(d); })
       .catch(function () { clearTimeout(timer); fail(d); });
   });
+  /* Invisible CAPTCHA: fetch a small puzzle from our server and solve it in the browser
+     (SHA-256 proof of work, usually well under a second). Nothing is shown to the visitor,
+     and nothing is sent to anyone but Khumalo. */
+  function proof() {
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
+    return fetch('/api/challenge', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!c || !c.challenge) return null;
+      var enc = new TextEncoder(), n = 0;
+      var hex = function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
+      var step = function () {
+        var batch = [];
+        for (var i = 0; i < 400 && n <= c.maxnumber; i++, n++) batch.push(n);
+        return Promise.all(batch.map(function (k) { return crypto.subtle.digest('SHA-256', enc.encode(c.salt + k)).then(function (h) { return hex(h) === c.challenge ? k : -1; }); }))
+          .then(function (res) {
+            for (var j = 0; j < res.length; j++) if (res[j] >= 0) return { salt: c.salt, number: res[j], challenge: c.challenge, signature: c.signature };
+            return n > c.maxnumber ? null : step();
+          });
+      };
+      return step();
+    }).catch(function () { return null; });
+  }
   function done(ref) {
     form.hidden = true; $('#resRef').textContent = ref || '—'; var ok = $('#resOk'); ok.hidden = false; ok.focus();
     try { location.assign('thanks.html' + (ref ? '#ref-' + encodeURIComponent(ref) : '')); } catch (e) {}

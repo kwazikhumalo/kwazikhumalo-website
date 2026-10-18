@@ -1,1 +1,101 @@
-{"name":"Khumalo","short_name":"Khumalo","start_url":"/","display":"standalone","background_color":"#101110","theme_color":"#101110","icons":[{"src":"/assets/brand/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/brand/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/assets/brand/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "id": "/",
+ "name": "Khumalo Automobiles",
+ "short_name": "Khumalo",
+ "description": "Project A28, the atelier, vehicle sourcing, the Journal and the client portal from Khumalo Automobiles, Cape Town.",
+ "lang": "en-ZA",
+ "dir": "ltr",
+ "start_url": "/?source=app",
+ "scope": "/",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#101110",
+ "theme_color": "#101110",
+ "categories": [
+  "lifestyle",
+  "shopping",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "/assets/brand/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/brand/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/assets/app/screen-narrow.png",
+   "sizes": "1170x1992",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Khumalo home screen on a phone"
+  },
+  {
+   "src": "/assets/app/screen-wide.png",
+   "sizes": "1440x900",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Khumalo on a computer"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Project A28",
+   "url": "/a28",
+   "icons": [
+    {
+     "src": "/assets/brand/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "The Atelier",
+   "url": "/atelier",
+   "icons": [
+    {
+     "src": "/assets/brand/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Enquire",
+   "url": "/enquire",
+   "icons": [
+    {
+     "src": "/assets/brand/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Client portal",
+   "url": "/portal",
+   "icons": [
+    {
+     "src": "/assets/brand/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

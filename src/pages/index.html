@@ -37,29 +37,24 @@
     </div>
   </section>
 
-  <section class="fh" id="fromHand" aria-labelledby="fh-h">
-    <div class="fh-stage">
-      <div class="fh-head wrap">
-        <p class="eyebrow chapter"><span>§ 01</span>From the hand</p>
-        <h2 class="d-1" id="fh-h">Every Khumalo begins <em>on paper</em></h2>
+  <section class="tone-dark room cinema" aria-labelledby="cine-h">
+    <div class="wrap">
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§ 01</span>A short film</p><h2 class="d-1" id="cine-h">Project A28, <em>in the studio</em></h2></div>
+        <p class="copy" style="max-width:38ch">Twenty-seven seconds with the A28 concept under studio light, with an original score. Edited from Khumalo's concept film and renders.</p>
       </div>
-      <figure class="fh-fig">
-        <div class="fh-canvas">
-          <img class="fh-sketch" src="assets/sketches/sketch-02.webp" alt="" loading="lazy" draggable="false">
-          {{partial:a28-lines.svg}}
-          <img class="fh-render" src="assets/a28/a28-side.webp" alt="Project A28 in side profile, concept render" loading="lazy" width="2000" height="1012">
-          <span class="fh-note n1" aria-hidden="true">Roofline · one unbroken curve</span>
-          <span class="fh-note n2" aria-hidden="true">Wheel arch · drawn as a circle first</span>
-          <span class="fh-note n3" aria-hidden="true">Pinstripe · follows the shoulder</span>
-        </div>
-      </figure>
-      <ol class="fh-steps wrap">
-        <li class="on"><span class="num">01</span><div><strong>Pencil on paper</strong><p>Kwazi designs every Khumalo by hand, from a blank page. This is an early side profile.</p></div></li>
-        <li><span class="num">02</span><div><strong>The line</strong><p>The drawing is redrawn as precise lines: the roof, the shoulders, the wheel arches, the gold pinstripe.</p></div></li>
-        <li><span class="num">03</span><div><strong>The car</strong><p>And the lines become Project A28, shown here as a concept render.</p></div></li>
-      </ol>
+      <div class="cine-frame">
+        <video id="cineVideo" playsinline preload="none" poster="assets/film/a28-film.jpg" data-src="assets/film/a28-film.mp4" data-src-small="assets/film/a28-film-m.mp4" aria-label="Short film: Project A28 in the studio"></video>
+        <button class="cine-play" type="button" id="cinePlay"><span class="cine-ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 1.5v11l9-5.5z"/></svg></span><span class="label">Play the film · 0:27</span></button>
+      </div>
+      <dl class="tblock tblock-inline mt-m" aria-label="About this film">
+        <div><dt>Title</dt><dd>A28, in the studio</dd></div>
+        <div><dt>Length</dt><dd>0:27</dd></div>
+        <div><dt>Subject</dt><dd>Project A28, concept</dd></div>
+      </dl>
     </div>
   </section>
+
 
   <section class="tone-dark room" aria-labelledby="col-h">
     <div class="wrap">
@@ -107,33 +102,15 @@
   </section>
 
 
-  <section class="tone-dark room cinema" aria-labelledby="cine-h">
-    <div class="wrap">
-      <div class="kicker-row">
-        <div class="stack"><p class="eyebrow chapter"><span>§ 02</span>A short film</p><h2 class="d-1" id="cine-h">From the hand, <em>to the light</em></h2></div>
-        <p class="copy" style="max-width:38ch">Thirty seconds, from a pencil line to the finished concept. Edited from Khumalo's concept film and renders.</p>
-      </div>
-      <div class="cine-frame">
-        <video id="cineVideo" playsinline preload="none" poster="assets/film/a28-from-the-hand.jpg" data-src="assets/film/a28-from-the-hand.mp4" data-src-small="assets/film/a28-from-the-hand-m.mp4" aria-label="Short film: Project A28, from the hand to the light"></video>
-        <button class="cine-play" type="button" id="cinePlay"><span class="cine-ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 1.5v11l9-5.5z"/></svg></span><span class="label">Play the film · 0:33</span></button>
-      </div>
-      <dl class="tblock tblock-inline mt-m" aria-label="About this film">
-        <div><dt>Title</dt><dd>From the hand</dd></div>
-        <div><dt>Length</dt><dd>0:33</dd></div>
-        <div><dt>Subject</dt><dd>Project A28, concept</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="tone-dark walk" id="walk" aria-labelledby="walk-h" hidden>
     <div class="wrap">
       <div class="kicker-row">
-        <div class="stack"><p class="eyebrow chapter"><span>§ 03</span>In three dimensions</p><h2 class="d-1" id="walk-h">Walk <em>around it</em></h2></div>
-        <p class="copy" style="max-width:38ch">Drag to turn the car, pinch or scroll to come closer. An early digital model of the concept, made from the renders.</p>
+        <div class="stack"><p class="eyebrow chapter"><span>§ 02</span>In three dimensions</p><h2 class="d-1" id="walk-h">Walk <em>around it</em></h2></div>
+        <p class="copy" style="max-width:38ch">Drag to turn the car, pinch or scroll to come closer.</p>
       </div>
     </div>
     <div class="walk-stage" id="walkStage"><p class="label walk-msg">Loading the model…</p></div>
-    <div class="wrap walk-paints"><span class="label">Paint</span><div class="chips-select" id="walkPaints" role="radiogroup" aria-label="Paint for the 3D model"></div></div>
+    <div class="wrap walk-paints"><p class="label">An early digital model, generated from the concept renders. Proportions and details are approximate. <a href="atelier.html">Choose paint and materials in the atelier</a>.</p></div>
   </section>
   <section class="tone-ivory room" aria-labelledby="phil-h">
     <div class="wrap">
@@ -143,13 +120,13 @@
           <h2 class="d-1" id="phil-h">How will it become <em>when we do it?</em></h2>
         </div>
         <div class="copy">
-          <p>Khumalo is a hypercar, beauty and craftsmanship company. We design original, South African-styled cars with a pure African artistic feel, and we push past what a conventional car can be.</p>
+          <p>Khumalo Automobiles is a hypercar, beauty and craftsmanship company in Cape Town, South Africa, founded by Kwazi Khumalo in 2025. We design original cars inspired by nature, by mechanical beauty and purity, and by the cultures, heritages and traditions of the world, from African and Arabic to European and Mexican, and we push past what a conventional car can be.</p>
           <p>We favour the old-school engine over the modern electric one, and we take on difficult challenges to bring back the old feeling of exclusivity and comfort.</p>
         </div>
       </div>
       <div class="principles mt-l">
         <article class="rv"><span class="eyebrow">01</span><h3>Pride</h3><p>Every car carries the signature of the hands that made it.</p></article>
-        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Africanism</h3><p>African creativity and heritage in every surface, stitch and detail.</p></article>
+        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Heritage</h3><p>Craft and traditions from cultures around the world, in every surface, stitch and detail.</p></article>
         <article class="rv rv-d2"><span class="eyebrow">03</span><h3>Warmth</h3><p>Natural leather and wood, and a welcome that feels like family.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">04</span><h3>Beauty</h3><p>A car should be beautiful and functional, and worthy of existing as art.</p></article>
         <article class="rv rv-d3"><span class="eyebrow">05</span><h3>Resilience</h3><p>Built to last for decades, by people who don't give up.</p></article>
@@ -158,7 +135,7 @@
   </section>
 
 
-  <div class="marquee tone-paper" aria-hidden="true"><div class="marquee-in"><span>Pride</span><i>·</i><span>Africanism</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i><span>Pride</span><i>·</i><span>Africanism</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i></div></div>
+  <div class="marquee tone-paper" aria-hidden="true"><div class="marquee-in"><span>Pride</span><i>·</i><span>Heritage</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i><span>Pride</span><i>·</i><span>Heritage</span><i>·</i><span>Warmth</span><i>·</i><span>Beauty</span><i>·</i><span>Resilience</span><i>·</i></div></div>
   <section class="tone-dark room" aria-labelledby="eng-h">
     <div class="wrap">
       <div class="kicker-row">
@@ -196,26 +173,6 @@
     </div>
   </section>
 
-
-  <section class="tone-paper room sketchbook" aria-labelledby="skb-h">
-    <div class="wrap rail-head">
-      <div class="stack"><p class="eyebrow chapter"><span>§ 04</span>The sketchbook</p><h2 class="d-1" id="skb-h">Pencil, paper, <em>patience</em></h2></div>
-      <div class="cta-row"><button class="icon-btn" type="button" data-rail-prev="skb" aria-label="Previous sketch"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1 3.5 7l6 6 1-1-5-5 5-5z"/></svg></button><button class="icon-btn" type="button" data-rail-next="skb" aria-label="Next sketch"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1 3.5 2l5 5-5 5 1 1 6-6z"/></svg></button></div>
-    </div>
-    <div class="rail rail-sketch" id="skb" data-rail>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-02.webp" alt="Pencil sketch: side profile. An early side profile, wheels first, then the roofline." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Side profile</span><span class="label">01 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-01.webp" alt="Pencil sketch: form study. The body pulled tight over the wheel arches." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Form study</span><span class="label">02 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-08.webp" alt="Pencil sketch: three-quarter study. Light lines testing the stance from above." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Three-quarter study</span><span class="label">03 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-09.webp" alt="Pencil sketch: profile and tail. A study of the tail and the wheel openings." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Profile and tail</span><span class="label">04 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-07.webp" alt="Pencil sketch: detail studies. Front graphics and wheel-arch shapes, sketched in the margin." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Detail studies</span><span class="label">05 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-10.webp" alt="Pencil sketch: cockpit. The dashboard and a row of analogue dials." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Cockpit</span><span class="label">06 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-05.webp" alt="Pencil sketch: steering wheel. Three spokes, a thick rim and nothing else." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Steering wheel</span><span class="label">07 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-06.webp" alt="Pencil sketch: wheel. A star-shaped wheel around the K centre cap." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Wheel</span><span class="label">08 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-04.webp" alt="Pencil sketch: packaging plan. The car seen from above: front boot, cabin, engine bay and rear boot." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Packaging plan</span><span class="label">09 / 10</span></figcaption></figure>
-      <figure><button class="shot" type="button"><img src="assets/sketches/sketch-03.webp" alt="Pencil sketch: interior layout. Seats, controls and console laid out by hand, with notes." loading="lazy" draggable="false"></button><figcaption class="caption"><span class="label">Interior layout</span><span class="label">10 / 10</span></figcaption></figure>
-    </div>
-    <div class="wrap mt-m"><p class="copy">Pages from Kwazi Khumalo's sketchbook: profiles, a wheel, the steering wheel, the cockpit and the packaging plan. Tap a page to see it larger.</p></div>
-  </section>
   <section class="tone-paper room" aria-labelledby="acq-h">
     <div class="wrap grid-2">
       <div class="stack-lg">
@@ -257,8 +214,8 @@
   <section class="tone-ivory room journal-teaser" aria-labelledby="jr-h">
     <div class="wrap grid-2">
       <div class="stack-lg">
-        <div class="stack"><p class="eyebrow chapter"><span>§ 05</span>The Journal</p><h2 class="d-1" id="jr-h">Letters from <em>the drawing office</em></h2>
-        <p class="copy">Notes from the studio as they happen: the sketchbook, the build of Project A28, events and Khumalo eSports. Read them here, or have them sent to you. New entries arrive rarely.</p></div>
+        <div class="stack"><p class="eyebrow chapter"><span>§ 03</span>The Journal</p><h2 class="d-1" id="jr-h">Letters from <em>the drawing office</em></h2>
+        <p class="copy">Notes from the studio as they happen: the build of Project A28, events and Khumalo eSports. Read them here, or have them sent to you. New entries arrive rarely.</p></div>
         <a class="link-arrow" style="width:max-content" href="journal.html">Read the Journal</a>
       </div>
       <div class="j-sub"><h3 class="d-3">The Khumalo Journal, by email</h3><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when Project A28 is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>

@@ -5,6 +5,9 @@
 //                   tells the visitor plainly that nothing was sent.
 //   ENQUIRY_TO      inbox that receives enquiries (default khumaloautomobiles@outlook.com)
 //   ENQUIRY_FROM    verified sender, e.g. "Khumalo Website <enquiries@khumalo.co>"
+//   ENQUIRY_DAILY_CAP  most enquiry emails sent per day (default 50): a hard cost ceiling
+//   POW_SECRET      optional secret for the invisible CAPTCHA (derived from RESEND_API_KEY if unset)
+import { verifySolution, allow, takeDailyQuota, originAllowed } from './guard.mjs';
 
 const TYPES = {
   commission: 'Project A28', configuration: 'Atelier build', viewing: 'Private presentation',
@@ -12,7 +15,6 @@ const TYPES = {
 };
 const LIMITS = { name: 120, email: 200, phone: 40, country: 80, vehicle: 160, years: 60, specification: 400, budget: 40, timeline: 40, message: 4000, build: 20, buildSummary: 600, listing: 80, page: 80 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const hits = new Map(); // best-effort rate limit per function instance
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,17 +51,19 @@ export function compose(d, reference) {
 }
 
 /** Handle one enquiry. Returns { status, body }. */
-export async function handleEnquiry(input, { env = process.env, ip = 'unknown', fetchImpl = fetch } = {}) {
-  const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  if (recent.length >= 5) return { status: 429, body: { delivered: false, error: 'rate_limited' } };
-  hits.set(ip, [...recent, now]);
+export async function handleEnquiry(input, { env = process.env, ip = 'unknown', origin = '', fetchImpl = fetch } = {}) {
+  if (!originAllowed(origin, env)) return { status: 403, body: { delivered: false, error: 'forbidden' } };
+  if (!allow('ip:' + ip, 5, 10 * 60 * 1000)) return { status: 429, body: { delivered: false, error: 'rate_limited' } };
 
   if (isBot(input)) return { status: 200, body: { delivered: true, ref: ref() } }; // silently drop spam
+  if (!verifySolution(input && input.pow, env)) return { status: 400, body: { delivered: false, error: 'challenge_failed' } };
 
   const v = validate(input);
   if (v.error) return { status: 400, body: { delivered: false, error: v.error, fields: v.fields } };
+  if (!allow('email:' + v.data.email.toLowerCase(), 3, 60 * 60 * 1000)) return { status: 429, body: { delivered: false, error: 'rate_limited' } };
 
   if (!env.RESEND_API_KEY) return { status: 503, body: { delivered: false, error: 'not_configured' } };
+  if (!takeDailyQuota(env)) return { status: 429, body: { delivered: false, error: 'daily_limit' } };
 
   const reference = ref(), mail = compose(v.data, reference);
   try {
