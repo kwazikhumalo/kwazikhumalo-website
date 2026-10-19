@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the iPhone/iPad home-screen icon: a glowing white crest on a dark frosted-glass tile
+"""Make the iPhone/iPad home-screen icon: the crest, in its own colours, glowing on a dark frosted-glass tile
 (iOS 26 Liquid Glass style).
 
 Only the apple-touch-icon uses this; Android and browsers keep the flat crest
@@ -50,31 +50,26 @@ def edge_light(img):
     return Image.alpha_composite(img, rgba((255, 255, 255), Image.fromarray(sheen.astype(np.uint8), 'L')))
 
 
-def crest_mask():
-    """The crest as one white shape, with the shield's dark markings cut out (like the bite in an apple)."""
+def crest_layer():
+    """The crest in its own colours, placed in the middle of the tile."""
     c = Image.open(BRAND / 'khumalo-crest.webp').convert('RGBA')
-    h = int(S * .64); w = round(c.width * h / c.height)
+    h = int(S * .66); w = round(c.width * h / c.height)
     c = c.resize((w, h), Image.LANCZOS)
-    a = np.asarray(c, np.float32)
-    lum = a[..., :3] @ np.array([.299, .587, .114], np.float32)
-    keep = np.clip((lum - 45) / 30, 0, 1)          # dark markings become holes
-    alpha = a[..., 3] * keep
-    m = Image.new('L', (S, S), 0)
-    m.paste(Image.fromarray(alpha.astype(np.uint8), 'L'), ((S - w) // 2, (S - h) // 2))
-    return m
+    layer = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    layer.paste(c, ((S - w) // 2, (S - h) // 2), c)
+    return layer
 
 
 def crest(img):
-    m = crest_mask()
-    # layered glow, wide to tight
-    for blur, strength in [(80, .5), (30, .6), (8, .45)]:
+    layer = crest_layer()
+    m = layer.split()[3]
+    # a soft halo of light around the crest (the crest itself keeps its real colours)
+    for blur, strength in [(90, .55), (40, .6), (14, .45)]:
         img = Image.alpha_composite(img, rgba(GLOW, m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v, s=strength: v * s)))
-    # the crest itself: white, cooling slightly towards the bottom
-    y = np.linspace(0, 1, S, dtype=np.float32)[:, None, None]
-    col = np.array((255, 255, 255), np.float32) * (1 - y) + np.array((232, 228, 255), np.float32) * y
-    body = Image.fromarray(np.broadcast_to(col, (S, S, 3)).astype(np.uint8), 'RGB').convert('RGBA')
-    body.putalpha(m)
-    return Image.alpha_composite(img, body)
+    # a thin bright rim so the crest reads as sitting in the glass
+    rim = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
+    img = Image.alpha_composite(img, rgba((255, 255, 255), rim.point(lambda v: v * .5)))
+    return Image.alpha_composite(img, layer)
 
 
 def main():
