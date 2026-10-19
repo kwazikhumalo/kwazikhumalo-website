@@ -812,3 +812,27 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .glance>div{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
 .glance dt{font:500 .62rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .glance dd{margin:6px 0 0;font-size:.98rem}
+
+/* ---------- Welcome screen (installed app, once per launch) ----------
+   Crest rises, the wordmark is revealed, a gold rule draws, "Welcome to Khumalo",
+   then the whole screen lifts away. Pure CSS, so it also clears itself if scripts fail. */
+.splash{display:none}
+.app-launch .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:1000;background:#101110;color:#E9E4DA;
+  padding:env(safe-area-inset-top,0px) 24px env(safe-area-inset-bottom,0px);animation:splash-out .9s cubic-bezier(.65,0,.35,1) 2.9s forwards}
+.app-launch body{overflow:hidden}
+.splash-in{display:grid;justify-items:center;gap:22px;text-align:center}
+.splash-crest{width:54px;height:auto;opacity:0;transform:translateY(14px) scale(.94);animation:splash-rise 1.1s cubic-bezier(.22,.7,.12,1) .15s forwards}
+.splash-mark{width:min(240px,62vw);color:#E9E4DA;clip-path:inset(0 100% 0 0);animation:splash-wipe 1.1s cubic-bezier(.65,0,.35,1) .7s forwards}
+.splash-rule{display:block;width:0;height:1px;background:#B9A78B;animation:splash-rule .9s cubic-bezier(.22,.7,.12,1) 1.35s forwards}
+.splash-hello{margin:0;font:400 clamp(1.3rem,5vw,1.7rem)/1.2 "Bodoni Moda",Didot,serif;letter-spacing:.01em;opacity:0;transform:translateY(8px);animation:splash-rise .9s cubic-bezier(.22,.7,.12,1) 1.65s forwards}
+.splash-hello em{font-style:italic;color:#B9A78B}
+.splash.done{display:none}
+@keyframes splash-rise{to{opacity:1;transform:none}}
+@keyframes splash-wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes splash-rule{to{width:120px}}
+@keyframes splash-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){
+  .app-launch .splash{animation:splash-out .4s ease 1.6s forwards}
+  .splash-crest,.splash-mark,.splash-rule,.splash-hello{animation:none;opacity:1;transform:none;clip-path:none}
+  .splash-rule{width:120px}
+}
