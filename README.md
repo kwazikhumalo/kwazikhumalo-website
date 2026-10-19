@@ -164,4 +164,5 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - **By hand:** staff can send a notification from the client portal (signed in, `is_staff`), at most 10 a day (`PUSH_DAILY_CAP`).
 - **Commission updates:** a Supabase database webhook on `commission_updates` INSERT calls `/api/push` with header `x-webhook-secret`.
 - **Setup:** run `supabase/push.sql`; set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `PUSH_WEBHOOK_SECRET` in Netlify.
-- **iPhone icon:** `tools/glass_icon.py` makes the glass-style `apple-touch-icon*.png` (iPhone and iPad only). Android and browsers use the flat crest from `site.webmanifest`.
+- **iPhone icon:** `tools/glass_icon.py` makes the glass-style `ios-icon-*.png` home-screen icons (iPhone and iPad only; rename the files whenever the design changes, because iPhones cache icons by file name). Android and browsers use the flat crest from `site.webmanifest`.
+- **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, Project A28, Atelier, Events, Menu) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.

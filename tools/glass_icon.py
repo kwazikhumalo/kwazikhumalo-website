@@ -5,7 +5,8 @@
 Only the apple-touch-icon uses this; Android and browsers keep the flat crest
 (icon-192/512 and the maskable icon in site.webmanifest).
 
-    python3 tools/glass_icon.py      # writes public/assets/brand/apple-touch-icon*.png
+    python3 tools/glass_icon.py      # writes public/assets/brand/ios-icon-*.png
+                                     # (if you change the design, rename the files again: iPhones cache icons by file name)
 """
 import pathlib
 import numpy as np
@@ -74,8 +75,8 @@ def crest(img):
 
 def main():
     img = crest(edge_light(tile())).convert('RGB')  # opaque square: iOS rounds the corners itself
-    for size, path in [(180, BRAND / 'apple-touch-icon.png'), (167, BRAND / 'apple-touch-icon-167.png'),
-                       (152, BRAND / 'apple-touch-icon-152.png'), (1024, ROOT / 'tools' / 'apple-touch-icon-1024.png')]:
+    for size, path in [(180, BRAND / 'ios-icon-180.png'), (167, BRAND / 'ios-icon-167.png'),
+                       (152, BRAND / 'ios-icon-152.png'), (1024, ROOT / 'tools' / 'apple-touch-icon-1024.png')]:
         img.resize((size, size), Image.LANCZOS).save(path, optimize=True)
         print('wrote', path.relative_to(ROOT))
 
