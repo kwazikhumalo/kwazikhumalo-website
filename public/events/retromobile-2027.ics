@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:retromobile-2027@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270208
+SUMMARY:Rétromobile
+LOCATION:Paris Expo Porte de Versailles\, Paris
+DESCRIPTION:Paris in February: the great collectors' show of the European winter\, with dealers\, clubs\, manufacturers and a major auction. https://www.retromobile.com/
+URL:https://www.retromobile.com/
+END:VEVENT
+END:VCALENDAR

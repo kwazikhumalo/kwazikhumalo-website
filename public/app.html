@@ -19,7 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="assets/brand/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="assets/brand/apple-touch-icon-152.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,6 +78,7 @@
         <li><a href="marque.html" data-key="marque"><strong>The Marque</strong><span>Who we are</span></a></li>
         <li><a href="esports.html" data-key="esports"><strong>Khumalo eSports</strong><span>The team</span></a></li>
         <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>Notes from the studio</span></a></li>
+        <li><a href="events.html" data-key="events"><strong>Events</strong><span>Concours, runs, racing</span></a></li>
         <li><a href="enquire.html" data-key="enquire"><strong>Private Enquiry</strong><span>Begin a conversation</span></a></li>
       </ul>
     </nav>
@@ -88,6 +91,7 @@
         <img src="assets/brand/khumalo-crest.webp" alt="" data-key="marque" loading="lazy">
         <img src="assets/esports/kart.webp" alt="" data-key="esports" loading="lazy">
         <img src="assets/a28/still-profile.jpg" alt="" data-key="journal" loading="lazy">
+        <img src="assets/a28/still-flank.jpg" alt="" data-key="events" loading="lazy">
         <img src="assets/a28/still-stance.jpg" alt="" data-key="enquire" loading="lazy">
     </figure>
   </div>
@@ -96,6 +100,7 @@
     <span class="label">Cape Town · South Africa</span>
     <a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a>
     <a class="app-link" href="app.html">Get the Khumalo app</a>
+    <a class="app-only" href="app.html#notify">Notifications</a>
   </div>
 </div>
 
@@ -143,8 +148,30 @@
         <details><summary>Is it a real app?</summary><div class="a"><p>It is the Khumalo website installed as an app (a progressive web app). It opens full screen from your home screen, keeps pages you've visited for when you're offline, and always shows the latest version, without app store downloads or updates.</p></div></details>
         <details><summary>Does it cost anything or need an account?</summary><div class="a"><p>No. It is free and needs no account. Clients can sign in to their portal inside the app, just like on the website.</p></div></details>
         <details><summary>What does it store on my phone?</summary><div class="a"><p>A copy of pages and images you've opened, so they load quickly and work offline. Nothing is tracked and nothing is shared. You can remove it at any time by deleting the app from your home screen. See the <a href="cookies.html">Cookie Policy</a>.</p></div></details>
-        <details><summary>Does it send notifications?</summary><div class="a"><p>No. The app never sends notifications.</p></div></details>
+        <details><summary>Does it send notifications?</summary><div class="a"><p>Only if you turn them on, below, and only about what you choose: international car events, events in South Africa, local motorsport, Khumalo news, or (for clients) your commission. See the <a href="events.html">events calendar</a>. On iPhone and iPad, notifications work in the installed app on iOS 16.4 or later.</p></div></details>
       </div>
+    </div>
+  </section>
+
+  <section class="tone-dark room" id="notify" aria-labelledby="nt-h">
+    <div class="wrap grid-2">
+      <div class="stack"><p class="eyebrow chapter"><span>§</span>Notifications</p><h2 class="d-1" id="nt-h">Events and news, <em>on your phone</em></h2>
+        <p class="copy">Choose what you'd like to hear about: we'll tell you when a new event is on the <a href="events.html">calendar</a> and remind you the week before. Notifications are rare, never advertising, and you can turn them off here or in your phone's settings at any time. Clients can also get updates on their commission from the <a href="portal.html">client portal</a>.</p></div>
+      <div class="notify-box" id="notifyBox">
+        <p class="label" id="notifyState" role="status"></p>
+        <div class="notify-controls stack">
+          <fieldset class="notify-topics">
+            <legend class="label">Send me</legend>
+            <label class="switch"><input type="checkbox" name="notifyTopic" value="intl" checked><span class="sw" aria-hidden="true"></span><span><strong>International events</strong><small>Concours, auctions and festivals: St. Moritz, Villa d'Este, Goodwood, Monterey Car Week</small></span></label>
+            <label class="switch"><input type="checkbox" name="notifyTopic" value="local" checked><span class="sw" aria-hidden="true"></span><span><strong>Events in South Africa</strong><small>Supercar and breakfast runs, meets, charity drives and shows, Cape Town first</small></span></label>
+            <label class="switch"><input type="checkbox" name="notifyTopic" value="motorsport"><span class="sw" aria-hidden="true"></span><span><strong>Local motorsport</strong><small>Killarney, Kyalami, Zwartkops and the Simola Hillclimb</small></span></label>
+            <label class="switch"><input type="checkbox" name="notifyTopic" value="news" checked><span class="sw" aria-hidden="true"></span><span><strong>Khumalo news</strong><small>Journal entries and the Project A28 reveal</small></span></label>
+          </fieldset>
+          <div class="cta-row"><button class="btn" type="button" id="notifyOn">Turn on notifications</button><button class="btn ghost" type="button" id="notifyOff" hidden>Turn off</button></div>
+        </div>
+        <p class="label" id="notifyMsg" role="status" aria-live="polite" style="text-transform:none;letter-spacing:.02em"></p>
+      </div>
+
     </div>
   </section>
 
@@ -159,7 +186,7 @@
     </div>
     <div>
       <h2>The marque</h2>
-      <ul><li><a href="a28.html">Project A28</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="atelier.html">The Atelier</a></li><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li></ul>
+      <ul><li><a href="a28.html">Project A28</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="atelier.html">The Atelier</a></li><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li><li><a href="events.html">Events</a></li></ul>
     </div>
     <div>
       <h2>Services</h2>
@@ -222,6 +249,8 @@
 
 <script src="js/khumalo.js" defer></script>
 <script src="js/newsletter.js" defer></script>
+<script src="js/data.js" defer></script>
 <script src="js/install.js" defer></script>
+<script src="js/notify.js" defer></script>
 </body>
 </html>

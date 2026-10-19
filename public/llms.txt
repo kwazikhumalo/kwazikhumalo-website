@@ -11,6 +11,7 @@
 - [The Marque](https://khumalo.co/marque): the company, its values and founder
 - [Khumalo eSports](https://khumalo.co/esports): the sim-racing team
 - [The Journal](https://khumalo.co/journal): news from the studio
+- [Events](https://khumalo.co/events): calendar of international concours and car weeks, South African car events and local motorsport, with app notifications ([events.json](https://khumalo.co/events.json))
 - [Enquire and FAQ](https://khumalo.co/enquire): contact form and common questions
 
 ## Legal

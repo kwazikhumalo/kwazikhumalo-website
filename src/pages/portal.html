@@ -1,4 +1,4 @@
-<!--{"title":"Client Portal — Khumalo Automobiles","desc":"Your saved builds and commission updates.","path":"/portal","nav":"","scripts":["data","account"],"solidHeader":true,"noConcierge":true,"noindex":true}-->
+<!--{"title":"Client Portal — Khumalo Automobiles","desc":"Your saved builds and commission updates.","path":"/portal","nav":"","scripts":["data","account","notify"],"solidHeader":true,"noConcierge":true,"noindex":true}-->
   <section class="tone-dark acc-page" id="portalApp">
     <div class="wrap">
       <p class="label" id="pLoading">Loading your portal…</p>
@@ -32,6 +32,27 @@
             <h2 class="label" id="pb-h">Saved builds</h2>
             <ul class="acc-list" id="pBuilds"></ul>
             <p class="copy" id="pBuildsNone" hidden>No saved builds yet. <a href="atelier.html">Design one in the atelier</a> and choose "Save to my account".</p>
+          </section>
+        </div>
+        <div class="acc-grid">
+          <section class="notice" id="pNotify" hidden aria-labelledby="pn-h">
+            <h2 class="label" id="pn-h">Notifications</h2>
+            <p>Get a notification on this device whenever we post an update on your commission.</p>
+            <button class="btn ghost" type="button" id="pNotifyBtn" style="width:max-content">Notify me about my commission</button>
+            <p class="label" id="pNotifyMsg" role="status" aria-live="polite"></p>
+          </section>
+          <section class="notice" id="pSend" hidden aria-labelledby="ps-h">
+            <h2 class="label" id="ps-h">Staff · send a notification</h2>
+            <form class="form" id="sendForm" novalidate>
+              <div class="field"><label for="nTitle">Title</label><input id="nTitle" name="ntitle" maxlength="60" required></div>
+              <div class="field"><label for="nMsg">Message</label><textarea id="nMsg" name="nmessage" maxlength="160" required style="min-height:90px"></textarea></div>
+              <div class="f-row">
+                <div class="field"><label for="nLink">Opens page</label><input id="nLink" name="nlink" maxlength="200" placeholder="/journal"></div>
+                <div class="field"><label for="nAud">Send to</label><select id="nAud" name="naudience"><option value="news">Khumalo news</option><option value="intl">International events</option><option value="local">Events in South Africa</option><option value="motorsport">Local motorsport</option><option value="all">Everyone with notifications on</option></select></div>
+              </div>
+              <button class="btn" type="submit" style="width:max-content">Send notification</button>
+              <p class="label" id="sendMsg" role="status" aria-live="polite"></p>
+            </form>
           </section>
         </div>
         <p class="copy mt-l" style="font-size:.9rem">To correct or delete your account information, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>

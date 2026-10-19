@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:cape-1000-2027@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270326
+SUMMARY:The Cape 1000
+LOCATION:Cape Town and the Western Cape
+DESCRIPTION:A six-day rally of classic and modern high-performance cars over the Cape's mountain passes and coast roads. It opens with a public Show and Shine in Cape Town. https://cape1000.com/
+URL:https://cape1000.com/
+END:VEVENT
+END:VCALENDAR

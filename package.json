@@ -3,11 +3,16 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Khumalo.co — digital atelier for Khumalo hypercars, private acquisition and client services",
+  "description": "khumalo.co \u2014 Khumalo Automobiles website and app",
   "scripts": {
     "build": "python3 build.py",
     "preview": "python3 build.py --preview",
     "test": "node --test tests/*.test.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
 }

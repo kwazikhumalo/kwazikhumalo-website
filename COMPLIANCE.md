@@ -12,6 +12,7 @@ No website can be guaranteed free of legal risk. What follows is what applies to
 | **GDPR** (EU/EEA) and **UK GDPR** | When EU/UK residents use the site or subscribe | Legal bases, all data-subject rights, international transfer safeguards (SCCs/DPF), complaint to local authority, no tracking, no cookies. An EU/UK *representative* (GDPR art. 27) is generally not required while EU/UK use is occasional; revisit if you start marketing to Europe. |
 | **California CCPA/CPRA** and other US state laws | Only above their thresholds (for California, roughly US$26 million in annual revenue, or large volumes of personal data); voluntary today | Policy states we do not sell or share data, honours Global Privacy Control, lists rights. The "US$25,000 / €20m per violation" style fines are for businesses that collect and misuse data; the site collects almost nothing and tracks nobody. |
 | **ePrivacy / cookie rules** (EU, UK PECR, POPIA) | Yes | No cookies, no analytics, no third-party scripts. Local storage only for features the visitor uses (saved builds, dark mode, client sign-in), which are exempt. **No cookie banner is needed.** If you ever add analytics, use a cookie-free tool or add consent first. |
+| **Push notifications** (POPIA, GDPR/PECR, ePrivacy) | Yes, for app users who opt in | Permission asked by the phone, topics chosen by the user, no advertising, off at any time; Privacy Policy explains the push subscription and push services. |
 | **Email marketing**: POPIA s69, GDPR/PECR, US CAN-SPAM, Canada CASL | Yes, for the Journal newsletter | Opt-in with an unticked box, consent recorded, purpose stated. **Every email you send must:** identify Khumalo, include a working unsubscribe method, and include a postal address (CAN-SPAM). |
 
 ## Consumer and e-commerce law
@@ -46,6 +47,7 @@ Done on the website: HTTPS only (HSTS), a strict Content Security Policy, no thi
 | **Database limits** | `supabase/guard.sql` (run once) | Newsletter: at most 30 sign-ups per 10 minutes and 300 a day; saved builds: 50 per client, 20 an hour. Applies even if someone calls the database directly. |
 | **Sign-in limits** | Supabase → Authentication → Rate Limits | Set "emails sent per hour" to about 30 and keep the default OTP limits. Sign-ups are off (invitation only). |
 | **Spend caps** | Your accounts | Netlify free and Supabase free plans pause instead of billing; Resend free has hard daily/monthly caps. If you upgrade, keep Supabase's "Spend cap" on and set Netlify usage alerts. Turn on two-factor sign-in everywhere. |
+| **App notifications** | `server/push-core.mjs`, `server/events-core.mjs` | Opt-in only, per topic; 10 sign-ups per 10 minutes per visitor; staff sends capped at 10 a day; automatic event notices capped at 8 a day and never repeated; only real browser push services accepted; expired subscriptions deleted. Web Push itself is free. |
 | **Bandwidth** | Site | Films load only when played (the home film is desktop-only and skipped on data saver); images compressed; the installed app caches files so repeat visits use less data. |
 
 ## SOC 2, AICPA SOC and ISO 27001

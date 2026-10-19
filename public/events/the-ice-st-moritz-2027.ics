@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:the-ice-st-moritz-2027@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270131
+SUMMARY:The I.C.E. St. Moritz
+LOCATION:Lake St. Moritz\, Switzerland
+DESCRIPTION:The International Concours of Elegance on the frozen lake: rare cars from every era\, driven on the ice under the Engadin sky. https://www.stmoritz.com/en/directory/events/the-ice-st-moritz-2027
+URL:https://www.stmoritz.com/en/directory/events/the-ice-st-moritz-2027
+END:VEVENT
+END:VCALENDAR
