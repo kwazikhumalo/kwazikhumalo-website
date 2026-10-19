@@ -155,3 +155,13 @@ server/            shared enquiry logic (validation, spam checks, email)
 tests/             backend unit tests and browser tests
 build.py           assembles pages; --preview writes single-file pages to preview/
 ```
+
+## App notifications and the events calendar
+
+- **Calendar data:** `data/events.json`. Add an event, set `added` to today, run `python3 build.py`, and push. The build makes `/events`, `/events.json` and an add-to-calendar `.ics` file per event, and drops events once they have finished. Use `"tbc": true` with the first day of the month when only the month is known.
+- **Notifications:** visitors choose International events, Events in South Africa, Local motorsport and Khumalo news on `/events` or `/app`. Clients can also turn on commission updates in the portal.
+- **Automatic sends** (`netlify/functions/event-notices.mjs`, daily 08:00 Cape Town): "new on the calendar" within two days of `added`, a reminder seven days before, and the day before for South African events and local motorsport. Each notice is sent once (recorded in `event_notices`), at most 8 a day.
+- **By hand:** staff can send a notification from the client portal (signed in, `is_staff`), at most 10 a day (`PUSH_DAILY_CAP`).
+- **Commission updates:** a Supabase database webhook on `commission_updates` INSERT calls `/api/push` with header `x-webhook-secret`.
+- **Setup:** run `supabase/push.sql`; set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `PUSH_WEBHOOK_SECRET` in Netlify.
+- **iPhone icon:** `tools/glass_icon.py` makes the glass-style `apple-touch-icon*.png` (iPhone and iPad only). Android and browsers use the flat crest from `site.webmanifest`.

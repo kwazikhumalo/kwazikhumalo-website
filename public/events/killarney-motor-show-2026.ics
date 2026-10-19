@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:killarney-motor-show-2026@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Killarney Motor Show
+LOCATION:Killarney International Raceway\, Cape Town
+DESCRIPTION:Cape Town's big family motoring day: classic and custom car displays\, the Cobra Club National Concours\, drift and passenger rides\, and laps of the circuit. https://www.capetownmagazine.com/motor-show
+URL:https://www.capetownmagazine.com/motor-show
+END:VEVENT
+END:VCALENDAR

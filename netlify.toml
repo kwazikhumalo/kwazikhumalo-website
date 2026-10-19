@@ -42,3 +42,8 @@
   from = "/acquisition.html"
   to = "/sourcing"
   status = 301
+
+[[headers]]
+  for = "/events/*"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"

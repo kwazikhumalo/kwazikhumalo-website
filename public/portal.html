@@ -20,7 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="assets/brand/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="assets/brand/apple-touch-icon-152.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,6 +78,7 @@
         <li><a href="marque.html" data-key="marque"><strong>The Marque</strong><span>Who we are</span></a></li>
         <li><a href="esports.html" data-key="esports"><strong>Khumalo eSports</strong><span>The team</span></a></li>
         <li><a href="journal.html" data-key="journal"><strong>The Journal</strong><span>Notes from the studio</span></a></li>
+        <li><a href="events.html" data-key="events"><strong>Events</strong><span>Concours, runs, racing</span></a></li>
         <li><a href="enquire.html" data-key="enquire"><strong>Private Enquiry</strong><span>Begin a conversation</span></a></li>
       </ul>
     </nav>
@@ -88,6 +91,7 @@
         <img src="assets/brand/khumalo-crest.webp" alt="" data-key="marque" loading="lazy">
         <img src="assets/esports/kart.webp" alt="" data-key="esports" loading="lazy">
         <img src="assets/a28/still-profile.jpg" alt="" data-key="journal" loading="lazy">
+        <img src="assets/a28/still-flank.jpg" alt="" data-key="events" loading="lazy">
         <img src="assets/a28/still-stance.jpg" alt="" data-key="enquire" loading="lazy">
     </figure>
   </div>
@@ -96,6 +100,7 @@
     <span class="label">Cape Town · South Africa</span>
     <a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a>
     <a class="app-link" href="app.html">Get the Khumalo app</a>
+    <a class="app-only" href="app.html#notify">Notifications</a>
   </div>
 </div>
 
@@ -135,6 +140,27 @@
             <p class="copy" id="pBuildsNone" hidden>No saved builds yet. <a href="atelier.html">Design one in the atelier</a> and choose "Save to my account".</p>
           </section>
         </div>
+        <div class="acc-grid">
+          <section class="notice" id="pNotify" hidden aria-labelledby="pn-h">
+            <h2 class="label" id="pn-h">Notifications</h2>
+            <p>Get a notification on this device whenever we post an update on your commission.</p>
+            <button class="btn ghost" type="button" id="pNotifyBtn" style="width:max-content">Notify me about my commission</button>
+            <p class="label" id="pNotifyMsg" role="status" aria-live="polite"></p>
+          </section>
+          <section class="notice" id="pSend" hidden aria-labelledby="ps-h">
+            <h2 class="label" id="ps-h">Staff · send a notification</h2>
+            <form class="form" id="sendForm" novalidate>
+              <div class="field"><label for="nTitle">Title</label><input id="nTitle" name="ntitle" maxlength="60" required></div>
+              <div class="field"><label for="nMsg">Message</label><textarea id="nMsg" name="nmessage" maxlength="160" required style="min-height:90px"></textarea></div>
+              <div class="f-row">
+                <div class="field"><label for="nLink">Opens page</label><input id="nLink" name="nlink" maxlength="200" placeholder="/journal"></div>
+                <div class="field"><label for="nAud">Send to</label><select id="nAud" name="naudience"><option value="news">Khumalo news</option><option value="intl">International events</option><option value="local">Events in South Africa</option><option value="motorsport">Local motorsport</option><option value="all">Everyone with notifications on</option></select></div>
+              </div>
+              <button class="btn" type="submit" style="width:max-content">Send notification</button>
+              <p class="label" id="sendMsg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
         <p class="copy mt-l" style="font-size:.9rem">To correct or delete your account information, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
       </div>
     </div>
@@ -151,7 +177,7 @@
     </div>
     <div>
       <h2>The marque</h2>
-      <ul><li><a href="a28.html">Project A28</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="atelier.html">The Atelier</a></li><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li></ul>
+      <ul><li><a href="a28.html">Project A28</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="atelier.html">The Atelier</a></li><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li><li><a href="events.html">Events</a></li></ul>
     </div>
     <div>
       <h2>Services</h2>
@@ -197,5 +223,6 @@
 <script src="js/newsletter.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/account.js" defer></script>
+<script src="js/notify.js" defer></script>
 </body>
 </html>

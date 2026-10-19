@@ -18,7 +18,7 @@
     return clientP;
   }
   function session() {
-    return client().then(function (sb) { return sb ? sb.auth.getSession().then(function (r) { return { sb: sb, user: r.data.session && r.data.session.user }; }) : { sb: null, user: null }; });
+    return client().then(function (sb) { return sb ? sb.auth.getSession().then(function (r) { return { sb: sb, user: r.data.session && r.data.session.user, token: r.data.session && r.data.session.access_token }; }) : { sb: null, user: null }; });
   }
   /* "portal" on hosts with clean URLs, "portal.html" when served as plain files */
   function pageUrl(name) { return new URL(/\.html$/.test(location.pathname) ? name + '.html' : name, location.href).href; }
@@ -95,6 +95,7 @@
         var prof = r[0].data || {}, builds = r[1].data || [], comms = r[2].data || [];
         document.getElementById('pName').textContent = prof.full_name || user.email;
         renderBuilds(sb, builds); renderComms(comms); show('pIn');
+        document.dispatchEvent(new CustomEvent('kh:portal', { detail: { token: s.token, staff: !!prof.is_staff } }));
       }).catch(function () { show('pOut'); });
     });
   }

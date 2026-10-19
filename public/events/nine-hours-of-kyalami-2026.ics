@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:nine-hours-of-kyalami-2026@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261115
+SUMMARY:Nine Hours of Kyalami
+LOCATION:Kyalami Grand Prix Circuit\, Midrand
+DESCRIPTION:The season finale of the Southern African Endurance Series: GT cars and prototypes racing into the night at South Africa's grand prix circuit. https://www.kyalamigrandprixcircuit.com/event/nine-hours-of-kyalami/
+URL:https://www.kyalamigrandprixcircuit.com/event/nine-hours-of-kyalami/
+END:VEVENT
+END:VCALENDAR

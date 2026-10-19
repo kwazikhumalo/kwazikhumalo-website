@@ -2,7 +2,7 @@
    Pages: network first, falling back to the saved copy, then to the offline page.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, films (streamed), and anything on another domain. */
-const VERSION = 'kh-v2';
+const VERSION = 'kh-v4';
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
   '/fonts/bodoni-moda-latin-400-normal.woff2', '/fonts/bodoni-moda-latin-400-italic.woff2', '/fonts/montserrat-latin-400-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2',
   '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/assets/brand/khumalo-crest.webp', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-192.png', '/assets/a28/a28-front.webp'];
@@ -32,5 +32,26 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(req).then((hit) => {
     const net = fetch(req).then((res) => { if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
     return hit || net;
+  }));
+});
+
+/* ---------- App notifications ---------- */
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
+  const title = d.title || 'Khumalo';
+  e.waitUntil(self.registration.showNotification(title, {
+    body: d.body || '', tag: d.tag || 'khumalo', renotify: false,
+    icon: '/assets/brand/icon-192.png', badge: '/assets/brand/badge-96.png',
+    data: { url: d.url || '/' }
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin);
+  if (target.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) if ('focus' in c) { c.navigate(target.href).catch(() => {}); return c.focus(); }
+    return self.clients.openWindow(target.href);
   }));
 });

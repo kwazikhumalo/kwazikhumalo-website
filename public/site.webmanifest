@@ -68,6 +68,18 @@
    ]
   },
   {
+   "name": "Events",
+   "short_name": "Events",
+   "description": "Car events and reminders",
+   "url": "/events",
+   "icons": [
+    {
+     "src": "/assets/brand/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "The Atelier",
    "url": "/atelier",
    "icons": [
@@ -80,16 +92,6 @@
   {
    "name": "Enquire",
    "url": "/enquire",
-   "icons": [
-    {
-     "src": "/assets/brand/icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "Client portal",
-   "url": "/portal",
    "icons": [
     {
      "src": "/assets/brand/icon-192.png",

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:pebble-beach-2027@khumalo.co
+DTSTAMP:20261019T100302Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Pebble Beach Concours d'Elegance
+LOCATION:Pebble Beach\, California
+DESCRIPTION:The finale of Monterey Car Week on the 18th fairway\, after a week of auctions (RM Sotheby's\, Gooding\, Bonhams)\, tours and gatherings. https://www.pebblebeachconcours.net/
+URL:https://www.pebblebeachconcours.net/
+END:VEVENT
+END:VCALENDAR

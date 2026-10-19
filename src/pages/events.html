@@ -1,0 +1,32 @@
+<!--{"title":"Car Events 2026–2027 — Concours, Supercar Runs and Motorsport | Khumalo","desc":"The Khumalo events calendar: the great international concours and car weeks, supercar runs, meets and shows in South Africa, and local motorsport. Get a notification when an event is added and a reminder the week before.","path":"/events","nav":"events","scripts":["data","events","notify"],"solidHeader":true,"events":true,"crumbs":[["Events",null]],"related":["Install the Khumalo app","app.html"],"faq":[["How do I get event notifications?","Install the Khumalo app on your phone, open this page in the app and turn on notifications, choosing International events, Events in South Africa and Local motorsport as you like. On Android and computers it also works in the browser. On iPhone and iPad it needs the installed app on iOS 16.4 or later."],["How often will I be notified?","When a new event is added to the calendar in a category you chose, and once more the week before it starts (for South African events and local motorsport, also the day before). Nothing else, and never advertising."],["Does Khumalo organise these events?","No, unless we say so. This is a calendar of events we think are worth your time, from the great international concours to runs and meets at home. Tickets, entries and details are always with the organiser, so check their page before you travel."],["How can I get an event listed?","Send it to us through the <a href=\"enquire.html\">enquiry page</a> or a message on Instagram, with the organiser's link. We list car events that are open to the public or to owners, in South Africa and abroad."]]}-->
+  <section class="tone-paper events-page">
+    <div class="wrap">
+      {{crumbs}}
+      <div class="kicker-row">
+        <div class="stack"><p class="eyebrow chapter"><span>§</span>The calendar</p><h1 class="d-hero">Car <em>events</em></h1></div>
+        <p class="copy" style="max-width:44ch">The great concours and car weeks of the world, and the runs, meets, shows and race days at home in South Africa. Choose what you care about and the Khumalo app will tell you when something is added, then remind you the week before.</p>
+      </div>
+      <div class="ev-bar">
+        <div class="ev-filter" role="group" aria-label="Show events">
+          <button type="button" class="ev-f" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="ev-f" data-f="intl" aria-pressed="false">International</button>
+          <button type="button" class="ev-f" data-f="local" aria-pressed="false">South Africa</button>
+          <button type="button" class="ev-f" data-f="motorsport" aria-pressed="false">Local motorsport</button>
+        </div>
+        <a class="link-arrow" href="#notify">Get notifications</a>
+      </div>
+      <p class="label" id="evCount" role="status" aria-live="polite"></p>
+      {{events}}
+      <p class="copy ev-none" id="evNone" hidden>No upcoming events in this category yet. Turn on notifications below and we'll tell you when one is added.</p>
+      <p class="label mt-l" style="text-transform:none;letter-spacing:.02em">Dates come from the organisers and can change. Always check the organiser’s page before you travel. Listing an event does not mean Khumalo organises or endorses it.</p>
+    </div>
+  </section>
+
+  <section class="tone-dark room" id="notify" aria-labelledby="nt-h">
+    <div class="wrap grid-2">
+      <div class="stack"><p class="eyebrow chapter"><span>§</span>Notifications</p><h2 class="d-1" id="nt-h">Never miss <em>the next one</em></h2>
+        <p class="copy">Switch on the kinds of events you'd like to hear about. You'll get one notification when an event is added and a reminder the week before. On iPhone and iPad, <a href="app.html">install the Khumalo app</a> first, then turn them on from inside the app.</p></div>
+      {{partial:notify-box.html}}
+    </div>
+  </section>
+{{faq}}
