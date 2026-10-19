@@ -208,3 +208,14 @@
     document.documentElement.classList.add('is-app');
   }
 })();
+
+/* ---------- Installed app: welcome screen ---------- */
+(function () {
+  'use strict';
+  var root = document.documentElement, s = document.getElementById('splash');
+  if (!s || !root.classList.contains('app-launch')) return;
+  var finish = function () { s.classList.add('done'); root.classList.remove('app-launch'); };
+  s.addEventListener('animationend', function (e) { if (e.target === s) finish(); });
+  s.addEventListener('click', finish);           /* a tap skips it */
+  setTimeout(finish, 4500);                      /* safety net */
+})();

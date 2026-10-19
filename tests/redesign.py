@@ -66,6 +66,13 @@ async def main():
             r = await pg.request.get(BASE + i); check(f'icon {i} served', r.ok)
         for u in ['robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest', 'assets/brand/og-khumalo.jpg', 'sw.js', 'offline.html', 'app.html', '.well-known/security.txt', 'assets/models/a28.glb']:
             r = await pg.request.get(BASE + u); check(f'{u} served', r.ok)
+        sp = await (await b.new_context(service_workers='block')).new_page()
+        await sp.goto(BASE + 'index.html?splash=1'); await sp.wait_for_timeout(1800)
+        check('app welcome screen shows on launch', await sp.evaluate("getComputedStyle(document.getElementById('splash')).display") == 'grid' and 'Welcome to' in await sp.inner_text('#splash'))
+        await sp.wait_for_timeout(2600)
+        check('app welcome screen clears itself', await sp.evaluate("getComputedStyle(document.getElementById('splash')).display") == 'none')
+        await sp.goto(BASE + 'a28.html?splash=1'); await sp.wait_for_timeout(300)
+        check('welcome screen only once per launch', not await sp.evaluate("document.documentElement.classList.contains('app-launch')"))
         cdp = await pg.context.new_cdp_session(pg)
         await pg.wait_for_timeout(2500)
         inst = await cdp.send('Page.getInstallabilityErrors')
