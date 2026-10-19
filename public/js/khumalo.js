@@ -209,6 +209,26 @@
   }
 })();
 
+/* ---------- Installed app: bottom tab bar ---------- */
+(function () {
+  'use strict';
+  var bar = document.getElementById('tabbar'), more = document.getElementById('tabMore'), open = document.getElementById('menuOpen');
+  if (!bar) return;
+  if (more && open) more.addEventListener('click', function () { open.click(); });
+  /* tuck it away while reading down a long page, bring it back on the way up (like iOS) */
+  var last = window.scrollY, ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking || !document.documentElement.classList.contains('is-app')) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY, nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+      bar.classList.toggle('away', y > last + 6 && y > 200 && !nearEnd);
+      if (y < last - 6 || nearEnd) bar.classList.remove('away');
+      last = y; ticking = false;
+    });
+  }, { passive: true });
+})();
+
 /* ---------- Installed app: welcome screen ---------- */
 (function () {
   'use strict';

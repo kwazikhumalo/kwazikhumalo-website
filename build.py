@@ -191,6 +191,7 @@ def render(page):
         '{{crumbs}}': crumbs_html(meta),
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
+        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'events')},
         '{{events}}': events_html(load_events()) if '{{events}}' in body else '',
     }
     for k, v in rep.items():
@@ -198,6 +199,8 @@ def render(page):
     out = out.replace('{{business_rows}}', rep['{{business_rows}}']).replace('{{updated}}', UPDATED)
     _n = iter(range(1, 99))
     out = re.sub(r'\{\{partial:([\w.-]+)\}\}', lambda m: partial(m.group(1)).replace('{{nlid}}', str(next(_n))), out)
+    for k, v in rep.items():
+        if k.startswith('{{tab_'): out = out.replace(k, v)
     return out, meta
 
 def build():
