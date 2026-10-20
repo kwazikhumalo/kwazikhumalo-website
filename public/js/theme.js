@@ -5,6 +5,9 @@
 try{var t=localStorage.getItem("kh.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}
 try{
   var app=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||/[?&]splash=1/.test(location.search);
-  if(app||/[?&]app=1/.test(location.search))document.documentElement.classList.add("is-app");
+  if(/[?&]app=1/.test(location.search))sessionStorage.setItem("kh.app","1");
+  if(app||sessionStorage.getItem("kh.app"))document.documentElement.classList.add("is-app");
+  /* a page opened with the app's Back button slides in from the left */
+  if(sessionStorage.getItem("kh.navback")){sessionStorage.removeItem("kh.navback");document.documentElement.classList.add("nav-back");setTimeout(function(){document.documentElement.classList.remove("nav-back")},900);}
   if(app&&!sessionStorage.getItem("kh.launched")){sessionStorage.setItem("kh.launched","1");document.documentElement.classList.add("app-launch");}
 }catch(e){}

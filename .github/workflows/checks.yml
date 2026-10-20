@@ -1,0 +1,35 @@
+# Continuous integration: every pull request and every push to main is checked automatically.
+# A red cross on the pull request means something broke; don't merge until it is green.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Server tests (enquiries, CAPTCHA, notifications, events, retries)
+        run: npm test
+      - name: Site builds cleanly and the built pages match the source
+        run: |
+          python3 build.py
+          git diff --exit-code -- public ':!public/sitemap.xml' ':!public/events' ':!public/events.ics' ':!public/events.json' ':!public/events.html' || (echo "public/ is out of date: run python3 build.py and commit" && exit 1)
+      - name: No secrets committed
+        run: |
+          ! grep -rEn "sb_secret_[A-Za-z0-9]{16,}|\bre_[A-Za-z0-9]{20,}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY" --include=*.{js,mjs,py,html,json,toml,sql,md} . --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=tests

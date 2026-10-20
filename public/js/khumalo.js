@@ -212,21 +212,123 @@
 /* ---------- Installed app: bottom tab bar ---------- */
 (function () {
   'use strict';
-  var bar = document.getElementById('tabbar'), more = document.getElementById('tabMore'), open = document.getElementById('menuOpen');
+  var bar = document.getElementById('tabbar');
   if (!bar) return;
-  if (more && open) more.addEventListener('click', function () { open.click(); });
-  /* tuck it away while reading down a long page, bring it back on the way up (like iOS) */
-  var last = window.scrollY, ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking || !document.documentElement.classList.contains('is-app')) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY, nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-      bar.classList.toggle('away', y > last + 6 && y > 200 && !nearEnd);
-      if (y < last - 6 || nearEnd) bar.classList.remove('away');
-      last = y; ticking = false;
-    });
+  /* instant feedback on touch, before the next page has loaded */
+  bar.addEventListener('touchstart', function (e) { var a = e.target.closest('a'); if (a) a.classList.add('pressed'); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (t) { bar.addEventListener(t, function () { setTimeout(function () { var p = bar.querySelector('.pressed'); if (p) p.classList.remove('pressed'); }, 150); }, { passive: true }); });
+  /* tapping the tab you are already on scrolls back to the top, like iOS */
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a && a.getAttribute('aria-current') === 'page') {
+      e.preventDefault();
+      if (window.KH && KH.chapters && KH.chapters.current > 0 && window.scrollY < 40) KH.chapters.show(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+})();
+
+/* ---------- Installed app: long pages become chapters ----------
+   Sections marked data-ch="Name" start a chapter. In the app, one chapter shows at a time:
+   tap the chapter bar, swipe left or right, or use "Next" at the end. The website is unchanged. */
+(function () {
+  'use strict';
+  var root = document.documentElement, main = document.getElementById('main'), KH = window.KH || (window.KH = {});
+  if (!root.classList.contains('is-app') || !main || main.querySelectorAll('[data-ch]').length < 2) return;
+  var chapters = [], pre = [];
+  [].slice.call(main.children).forEach(function (el) {
+    if (el.hasAttribute('data-ch')) chapters.push({ label: el.getAttribute('data-ch'), els: [el] });
+    else if (chapters.length) chapters[chapters.length - 1].els.push(el);
+    else pre.push(el);
+  });
+  chapters[0].els = pre.concat(chapters[0].els);
+  var key = 'kh.ch:' + location.pathname, cur = 0;
+
+  /* "Next" at the end of each chapter, in the same colours as the section above it */
+  chapters.forEach(function (c, i) {
+    if (i === chapters.length - 1) return;
+    var last = c.els[c.els.length - 1], wrap = document.createElement('div');
+    wrap.className = 'ch-next ' + [].slice.call(last.classList).filter(function (k) { return /^tone-/.test(k); }).join(' ');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ch-next-btn';
+    b.innerHTML = '<span class="label">Next</span><strong></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>';
+    b.querySelector('strong').textContent = chapters[i + 1].label;
+    b.addEventListener('click', function () { show(i + 1, 1); });
+    wrap.appendChild(b); last.after(wrap); c.els.push(wrap);
+  });
+
+  /* the chapter bar under the header */
+  var bar = document.createElement('nav'); bar.className = 'chbar'; bar.setAttribute('aria-label', 'Sections of this page');
+  var btns = chapters.map(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = c.label;
+    b.addEventListener('click', function () { if (i !== cur) show(i, i > cur ? 1 : -1); else window.scrollTo(0, 0); });
+    bar.appendChild(b); return b;
+  });
+  document.body.appendChild(bar); document.body.classList.add('has-chapters');
+
+  function show(i, dir, keepScroll) {
+    i = Math.max(0, Math.min(chapters.length - 1, i));
+    chapters.forEach(function (c, k) { c.els.forEach(function (el, n) { el.classList.toggle('ch-off', k !== i); el.classList.toggle('ch-top', k === i && n === 0); el.classList.remove('ch-in-r', 'ch-in-l'); }); });
+    if (dir && !KH.reduce) chapters[i].els.forEach(function (el) { void el.offsetWidth; el.classList.add(dir > 0 ? 'ch-in-r' : 'ch-in-l'); });
+    btns.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var b = btns[i]; bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: dir ? 'smooth' : 'auto' });
+    cur = i; try { sessionStorage.setItem(key, String(i)); } catch (e) {}
+    if (!keepScroll) window.scrollTo(0, 0);
+    window.dispatchEvent(new Event('resize'));       /* films, 3D and canvases re-measure themselves */
+  }
+  KH.chapters = { show: function (i) { show(i, i > cur ? 1 : -1); }, get current() { return cur; } };
+
+  /* a link to #something opens the chapter that holds it */
+  function chapterOf(id) {
+    var t = id && document.getElementById(id); if (!t) return -1;
+    for (var k = 0; k < chapters.length; k++) if (chapters[k].els.some(function (el) { return el === t || el.contains(t); })) return k;
+    return -1;
+  }
+  var start = 0; try { start = +sessionStorage.getItem(key) || 0; } catch (e) {}
+  var fromHash = chapterOf(location.hash.slice(1));
+  show(fromHash >= 0 ? fromHash : start, 0, fromHash >= 0);
+  if (fromHash >= 0) setTimeout(function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var k = chapterOf(a.getAttribute('href').slice(1));
+    if (k >= 0 && k !== cur) { show(k, k > cur ? 1 : -1, true); }
+  });
+
+  /* swipe left or right to change chapter (not on sliders, 3D, maps or anything that scrolls sideways) */
+  var sx = 0, sy = 0, st = 0, ok = false;
+  function scrollsSideways(el) {
+    for (; el && el !== main; el = el.parentElement) {
+      var o = getComputedStyle(el).overflowX;
+      if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 4) return true;
+    }
+    return false;
+  }
+  main.addEventListener('touchstart', function (e) {
+    var t = e.target; if (e.touches.length !== 1) { ok = false; return; }
+    ok = !(t.closest('model-viewer, input, textarea, select, canvas, video, [data-noswipe], .walk, .cine-frame') || scrollsSideways(t));
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
   }, { passive: true });
+  main.addEventListener('touchend', function (e) {
+    if (!ok) return; ok = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 700) {
+      if (dx < 0 && cur < chapters.length - 1) show(cur + 1, 1);
+      else if (dx > 0 && cur > 0) show(cur - 1, -1);
+    }
+  }, { passive: true });
+})();
+
+/* ---------- Installed app: Back button ---------- */
+(function () {
+  'use strict';
+  var b = document.getElementById('appBack');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var fromHere = document.referrer && document.referrer.indexOf(location.origin) === 0;
+    document.documentElement.classList.add('nav-back');
+    try { sessionStorage.setItem('kh.navback', '1'); } catch (e) {}
+    if (fromHere && history.length > 1) history.back(); else location.href = 'settings.html';
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) document.documentElement.classList.remove('nav-back'); });
 })();
 
 /* ---------- Installed app: welcome screen ---------- */

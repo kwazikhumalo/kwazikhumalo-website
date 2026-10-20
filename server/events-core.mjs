@@ -7,6 +7,7 @@
 // Every notice is recorded in Supabase (table event_notices) first, so none is ever sent twice.
 // Events whose date is still to be confirmed (tbc) are announced but never reminded.
 import { audience, deliver } from './push-core.mjs';
+import { resilient } from './http.mjs';
 
 const DEFAULT_URL = 'https://tpftiiyswwlfqekqqrmm.supabase.co';
 const KIND = { intl: 'International', local: 'South Africa', motorsport: 'Local motorsport' };
@@ -57,6 +58,7 @@ async function claim(env, keys, fetchImpl) {
 }
 
 export async function runEventNotices({ env = process.env, now = new Date(), fetchImpl = fetch, sendImpl } = {}) {
+  fetchImpl = resilient(fetchImpl);
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return { ok: false, error: 'not_configured' };
   const src = env.EVENTS_URL || `${(env.URL || 'https://khumalo.co').replace(/\/$/, '')}/events.json`;
   const res = await fetchImpl(src, { headers: { accept: 'application/json' } });
