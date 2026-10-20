@@ -79,7 +79,7 @@ def events_html(evs):
         cats = ' '.join(e['cat'])
         chips = ''.join(f'<span class="chip ev-{c}">{CATS[c]}</span>' for c in e['cat'])
         a = datetime.date.fromisoformat(e['start'])
-        ics = '' if e.get('tbc') else f'<a class="link-arrow" href="events/{e["id"]}.ics" download>Add to calendar</a>'
+        ics = '' if e.get('tbc') else f'<a class="link-arrow" href="events/{e["id"]}.ics" target="_blank" rel="noopener">Add to calendar</a>'
         out.append(f'<li class="ev" data-cat="{cats}" data-last="{e["last"]}"><div class="ev-date" aria-hidden="true"><span class="num">{a.day if not e.get("tbc") else "—"}</span><span class="label">{MONTHS[a.month - 1][:3]} {a.year}</span></div>'
                    f'<div class="ev-main"><div class="ev-chips">{chips}</div><h2 class="d-3">{html.escape(e["title"])}</h2>'
                    f'<p class="label"><time datetime="{e["start"]}">{when(e)}</time> · {html.escape(e["place"])}{", " + COUNTRY[e["country"]] if e["country"] != "ZA" else ""}</p>'
@@ -108,8 +108,29 @@ def write_event_files(evs):
                f'DTSTART;VALUE=DATE:{e["start"].replace("-", "")}', f'DTEND;VALUE=DATE:{end}', f'SUMMARY:{esc(e["title"])}', f'LOCATION:{esc(e["place"])}',
                f'DESCRIPTION:{esc(e["blurb"])} {e["url"]}', f'URL:{e["url"]}', 'END:VEVENT', 'END:VCALENDAR']
         (d / f'{e["id"]}.ics').write_text('\r\n'.join(ics) + '\r\n')
+    vevents = []
+    for e in evs:
+        if e.get('tbc'): continue
+        end = (datetime.date.fromisoformat(e.get('end') or e['start']) + datetime.timedelta(days=1)).strftime('%Y%m%d')
+        vevents += ['BEGIN:VEVENT', f'UID:{e["id"]}@khumalo.co', f'DTSTAMP:{stamp}', f'DTSTART;VALUE=DATE:{e["start"].replace("-", "")}', f'DTEND;VALUE=DATE:{end}',
+                    f'SUMMARY:{esc(e["title"])}', f'LOCATION:{esc(e["place"])}', f'DESCRIPTION:{esc(e["blurb"])} {e["url"]}', f'URL:{e["url"]}', 'END:VEVENT']
+    feed = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Khumalo Automobiles//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+            'X-WR-CALNAME:Khumalo · Car events', 'X-WR-CALDESC:Concours\\, car weeks\\, South African car events and local motorsport, from khumalo.co',
+            'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'] + vevents + ['END:VCALENDAR']
+    (PUB / 'events.ics').write_text('\r\n'.join(feed) + '\r\n')
     pub = [{k: e[k] for k in ('id', 'title', 'cat', 'start', 'end', 'tbc', 'place', 'country', 'url', 'added') if k in e} for e in evs]
     (PUB / 'events.json').write_text(json.dumps({'updated': datetime.date.today().isoformat(), 'events': pub}, ensure_ascii=False, separators=(',', ':')))
+
+def explore_rows():
+    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h, _ in NAV] + [('events.html', 'Events', 'Concours, runs, racing')]
+    seen, out = set(), []
+    for h, l, c in rows:
+        if h in seen: continue
+        seen.add(h)
+        out.append(f'        <li><a href="{h}"><span class="set-txt"><strong>{html.escape(l)}</strong><small>{html.escape(c)}</small></span></a></li>')
+    return '\n'.join(out)
+
+TAB_ROOTS = ('home', 'a28', 'atelier', 'events', 'settings')  # pages with their own tab in the app (no Back button)
 
 def partial(name):
     return (SRC / 'partials' / name).read_text()
@@ -176,7 +197,8 @@ def render(page):
         '{{desc}}': html.escape(meta['desc']),
         '{{canonical}}': SITE + path,
         '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo.jpg'),
-        '{{bodyclass}}': meta.get('bodyclass', ''),
+        '{{bodyclass}}': ' '.join(filter(None, [meta.get('bodyclass', ''), 'page-' + page.stem,
+                                                 'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
         '{{menu_items}}': menu_items,
         '{{menu_figs}}': menu_figs,
@@ -191,7 +213,8 @@ def render(page):
         '{{crumbs}}': crumbs_html(meta),
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
-        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'events')},
+        '{{explore_rows}}': explore_rows(),
+        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'events', 'settings')},
         '{{events}}': events_html(load_events()) if '{{events}}' in body else '',
     }
     for k, v in rep.items():

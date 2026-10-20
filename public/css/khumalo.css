@@ -884,19 +884,19 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 /* ---------- Installed app: bottom tab bar (iOS 26-style floating glass) ----------
    Only in the installed app (.is-app); the website in a browser keeps its top menu. */
 .tabbar{display:none}
-.is-app .tabbar{position:fixed;z-index:60;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  width:min(calc(100% - 28px),420px);height:64px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px;
+.is-app .tabbar{position:fixed;z-index:70;left:0;right:0;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  width:min(calc(100% - 28px),420px);touch-action:manipulation;-webkit-user-select:none;user-select:none;height:64px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px;
   border-radius:32px;border:1px solid rgba(255,255,255,.14);
   background:linear-gradient(180deg,rgba(38,40,36,.62),rgba(16,17,16,.72));
   -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.32);
-  transition:transform .45s var(--ease),opacity .3s}
+  view-transition-name:tabbar}
 .tabbar a,.tabbar button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;height:52px;border-radius:26px;margin:0 2px;
-  color:rgba(233,228,218,.62);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background .25s,transform .18s}
+  color:rgba(233,228,218,.62);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s,background .2s,transform .12s}
 .tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 .tabbar [aria-current="page"]{color:var(--bronze);background:rgba(233,228,218,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .tabbar [aria-current="page"] svg{transform:scale(1.06)}
-.tabbar a:active,.tabbar button:active{transform:scale(.88)}
+.tabbar a:active,.tabbar button:active,.tabbar a.pressed{transform:scale(.9);background:rgba(233,228,218,.14)}
 .tabbar a:focus-visible,.tabbar button:focus-visible{outline:2px solid var(--bronze);outline-offset:-2px}
 /* light theme (follows the phone's setting, like the rest of the site): frosted ivory glass */
 @media (prefers-color-scheme: light){:root.is-app:not([data-theme="dark"]) .tabbar{--tb-bg:linear-gradient(180deg,rgba(250,248,244,.84),rgba(233,228,218,.9));--tb-line:rgba(21,22,20,.10);--tb-ico:rgba(21,22,20,.55);--tb-on:var(--bronze-deep);--tb-pill:rgba(21,22,20,.07);--tb-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 34px rgba(21,22,20,.16)}}
@@ -904,14 +904,98 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .is-app .tabbar{background:var(--tb-bg,linear-gradient(180deg,rgba(38,40,36,.72),rgba(16,17,16,.82)));border-color:var(--tb-line,rgba(255,255,255,.14));box-shadow:var(--tb-shadow,inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.32))}
 .is-app .tabbar a,.is-app .tabbar button{color:var(--tb-ico,rgba(233,228,218,.62))}
 .is-app .tabbar [aria-current="page"]{color:var(--tb-on,var(--bronze));background:var(--tb-pill,rgba(233,228,218,.1))}
-/* tuck away while the menu is open, and slim down while scrolling down a page */
-.is-app body.locked .tabbar{opacity:0;pointer-events:none}
-.is-app .tabbar.away{transform:translate(-50%,calc(100% + 24px))}
 /* make room for it, and move the floating buttons above it */
 .is-app body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-.is-app .mcta-nav,.is-app .menu-btn{display:none!important}
-.is-app .concierge-btn{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-.is-app .totop{bottom:calc(86px + 58px + env(safe-area-inset-bottom,0px))}
+.is-app .mcta-nav,.is-app #menuOpen,.is-app .concierge-btn,.is-app .concierge,.is-app .totop,.is-app .progress{display:none!important}
+/* the app has no long website footer: contact, legal and the newsletter live in Settings */
+.is-app .foot{display:none}
+.is-app body.page-settings .foot{display:block}
+.is-app body.page-settings .foot>:not(.foot-nl){display:none}
 @media (min-width:900px){.is-app .tabbar{width:420px}}
-@media (prefers-reduced-motion:reduce){.tabbar,.tabbar a,.tabbar svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.tabbar a,.tabbar button,.tabbar svg{transition:none}}
 @media print{.tabbar{display:none!important}}
+
+/* ---------- Settings (the app's fifth tab; also reachable on the website) ---------- */
+.settings-page{padding-block:calc(110px + env(safe-area-inset-top,0px)) calc(var(--room) * .6)}
+.set-wrap{max-width:680px}
+.set-title{margin:6px 0 8px}
+.set-h{font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:34px 0 10px 4px}
+.set-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface,transparent)}
+.tone-paper .set-list,.tone-paper .set-card{background:rgba(255,255,255,.55)}
+:root[data-theme="dark"] .tone-paper .set-list,:root[data-theme="dark"] .tone-paper .set-card{background:rgba(255,255,255,.04)}
+.set-list li+li{border-top:1px solid var(--line)}
+.set-list a,.set-list button,.set-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 16px;cursor:pointer;color:var(--fg);-webkit-tap-highlight-color:transparent}
+.set-row{cursor:default}
+.set-list a::after,.set-list button::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:1.5px solid var(--muted);border-top:1.5px solid var(--muted);transform:rotate(45deg)}
+.set-list a:active,.set-list button:active{background:rgba(127,127,127,.12)}
+.set-list a:focus-visible,.set-list button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.set-txt{display:grid;gap:3px;min-width:0}
+.set-txt strong{font:500 .98rem/1.3 var(--sans)}
+.set-txt small{font-size:.82rem;line-height:1.4;color:var(--muted)}
+.set-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--fg);color:var(--bg)}
+.set-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.set-card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.set-card .notify-box{border:0;padding:0}
+.set-table{padding:4px 18px}
+.set-table .spec{margin:0}
+.set-note{font-size:.84rem;color:var(--muted);margin:10px 4px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:rgba(127,127,127,.12)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;min-height:38px;border-radius:9px;font:500 .86rem/1 var(--sans);color:var(--muted);transition:background .2s,color .2s}
+.seg input:checked+span{background:var(--bg);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.is-app body.page-settings .foot{margin-top:0}
+
+/* ---------- Installed app: Back button on pages that are not a tab ---------- */
+.app-back{display:none}
+.is-app body:not(.tab-root) .app-back{all:unset;display:inline-flex;align-items:center;gap:2px;height:44px;padding-right:10px;margin-left:-8px;color:var(--hdr-accent,var(--bronze));cursor:pointer;
+  font:500 1rem/1 var(--sans);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.is-app body:not(.tab-root) .app-back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.is-app body:not(.tab-root) .app-back:active{opacity:.5}
+.is-app body:not(.tab-root) .hdr .brand .wordmark{display:none}
+.is-app .hdr-in{gap:10px}
+.is-app .hdr{view-transition-name:apphdr}
+
+/* ---------- Installed app: pages slide in like an app (Safari 18.2+, Chrome 126+) ---------- */
+@media (display-mode: standalone){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:kh-out .32s cubic-bezier(.32,.72,0,1) both}
+  ::view-transition-new(root){animation:kh-in .32s cubic-bezier(.32,.72,0,1) both}
+  html.nav-back::view-transition-old(root){animation-name:kh-out-back}
+  html.nav-back::view-transition-new(root){animation-name:kh-in-back}
+}
+@keyframes kh-in{from{transform:translateX(28%);opacity:0}}
+@keyframes kh-out{to{transform:translateX(-12%);opacity:0}}
+@keyframes kh-in-back{from{transform:translateX(-28%);opacity:0}}
+@keyframes kh-out-back{to{transform:translateX(12%);opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ---------- Installed app: chapters (long pages split into tabs you can swipe) ---------- */
+.chbar{display:none}
+.is-app .chbar{position:fixed;z-index:39;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));display:flex;gap:6px;overflow-x:auto;padding:8px 14px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--hdr-bg) 86%,transparent);border-bottom:1px solid var(--hdr-line);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);view-transition-name:chbar;touch-action:pan-x}
+.chbar::-webkit-scrollbar{display:none}
+.chbar button{all:unset;flex:none;height:34px;padding:0 15px;border-radius:17px;font:500 .84rem/34px var(--sans);color:var(--hdr-muted);cursor:pointer;
+  border:1px solid var(--hdr-line);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,color .2s}
+.chbar button[aria-current="true"]{background:var(--hdr-fg);color:var(--hdr-bg);border-color:var(--hdr-fg)}
+.chbar button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.is-app .ch-off{display:none!important}
+.ch-in-r{animation:ch-in-r .38s cubic-bezier(.32,.72,0,1) both}
+.ch-in-l{animation:ch-in-l .38s cubic-bezier(.32,.72,0,1) both}
+@keyframes ch-in-r{from{transform:translateX(18%);opacity:0}}
+@keyframes ch-in-l{from{transform:translateX(-18%);opacity:0}}
+.ch-next{padding:28px var(--gutter) 40px;display:flex;justify-content:flex-end;background:var(--bg);color:var(--fg)}
+.ch-next-btn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;width:100%;max-width:520px;
+  padding:16px 18px;border:1px solid var(--line);border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ch-next-btn .label{grid-column:1;color:var(--muted)}
+.ch-next-btn strong{grid-column:1;font:400 1.5rem/1.2 var(--display)}
+.ch-next-btn svg{grid-column:2;grid-row:1/3;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ch-next-btn:active{background:rgba(127,127,127,.1)}
+.ch-next-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* the first section of each chapter starts below the header and the chapter bar */
+.is-app body.has-chapters .ch-top:not(#film){padding-top:calc(150px + env(safe-area-inset-top,0px))!important}
+.is-app body.has-chapters #film.ch-top{margin-top:calc(50px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){.ch-in-r,.ch-in-l{animation:none}}
+.ev-cal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 0 18px;border-bottom:1px solid var(--line)}

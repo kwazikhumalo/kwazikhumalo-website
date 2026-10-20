@@ -9,7 +9,9 @@
 //   PUSH_WEBHOOK_SECRET   shared secret for the Supabase database webhook (commission updates)
 //   SUPABASE_URL          optional, defaults to the Khumalo project
 import webpush from 'web-push';
+import { timingSafeEqual } from 'node:crypto';
 import { allow, originAllowed } from './guard.mjs';
+import { resilient } from './http.mjs';
 
 const DEFAULT_URL = 'https://tpftiiyswwlfqekqqrmm.supabase.co';
 const TOPICS = ['news', 'intl', 'local', 'motorsport', 'commission'];
@@ -26,6 +28,9 @@ const sbHeaders = (env, extra = {}) => {
   return h;
 };
 const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n);
+
+/** Compare secrets in constant time, so response timing reveals nothing about the secret. */
+function sameSecret(a, b) { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); }
 
 /** The visitor's push subscription must point at a real browser push service (prevents misuse). */
 export function validSubscription(s) {
@@ -61,26 +66,29 @@ export async function audience(env, { topics = [], clientId }, fetchImpl = fetch
   return r.ok ? r.json() : [];
 }
 
-export async function deliver(env, subs, payload, fetchImpl = fetch, sendImpl = (s, d, o) => webpush.sendNotification(s, d, o)) {
+export async function deliver(env, subs, payload, fetchImpl = fetch, sendImpl = (s, d, o) => webpush.sendNotification(s, d, o, { timeout: 8000 })) {
   webpush.setVapidDetails(env.VAPID_SUBJECT || 'mailto:khumaloautomobiles@outlook.com', env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
   let sent = 0, removed = 0, failed = 0;
   const data = JSON.stringify(payload);
-  await Promise.all(subs.map(async (s) => {
-    try { await sendImpl({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, data, { TTL: 86400, urgency: 'normal' }); sent++; }
+  const one = async (s) => {
+    try { await sendImpl({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, data, { TTL: 86400, urgency: 'normal', timeout: 8000 }); sent++; }
     catch (e) {
       if (e && (e.statusCode === 404 || e.statusCode === 410)) { // subscription expired: forget it
         removed++;
         await fetchImpl(sbUrl(env) + `/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(s.endpoint)}`, { method: 'DELETE', headers: sbHeaders(env) }).catch(() => {});
       } else failed++;
     }
-  }));
+  };
+  // Backpressure: at most 25 deliveries in flight at once, however many devices are subscribed.
+  for (let i = 0; i < subs.length; i += 25) await Promise.all(subs.slice(i, i + 25).map(one));
   return { sent, removed, failed };
 }
 
 /** Handle one /api/push request. Returns { status, body }. */
-export async function handlePush(input, { env = process.env, ip = 'unknown', origin = '', webhookSecret = '', fetchImpl = fetch, sendImpl = (s, d, o) => webpush.sendNotification(s, d, o) } = {}) {
+export async function handlePush(input, { env = process.env, ip = 'unknown', origin = '', webhookSecret = '', fetchImpl = fetch, sendImpl = (s, d, o) => webpush.sendNotification(s, d, o, { timeout: 8000 }) } = {}) {
+  fetchImpl = resilient(fetchImpl);
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return { status: 503, body: { ok: false, error: 'not_configured' } };
-  const fromWebhook = !!(env.PUSH_WEBHOOK_SECRET && webhookSecret && webhookSecret === env.PUSH_WEBHOOK_SECRET);
+  const fromWebhook = !!(env.PUSH_WEBHOOK_SECRET && webhookSecret && sameSecret(webhookSecret, env.PUSH_WEBHOOK_SECRET));
   if (!fromWebhook && !originAllowed(origin, env)) return { status: 403, body: { ok: false, error: 'forbidden' } };
   if (!input || typeof input !== 'object') return { status: 400, body: { ok: false, error: 'invalid_body' } };
 

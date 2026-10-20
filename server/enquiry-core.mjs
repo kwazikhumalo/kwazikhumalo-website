@@ -8,6 +8,8 @@
 //   ENQUIRY_DAILY_CAP  most enquiry emails sent per day (default 50): a hard cost ceiling
 //   POW_SECRET      optional secret for the invisible CAPTCHA (derived from RESEND_API_KEY if unset)
 import { verifySolution, allow, takeDailyQuota, originAllowed } from './guard.mjs';
+import { resilient } from './http.mjs';
+import { createHash } from 'node:crypto';
 
 const TYPES = {
   commission: 'Project A28', configuration: 'Atelier build', viewing: 'Private presentation',
@@ -67,9 +69,11 @@ export async function handleEnquiry(input, { env = process.env, ip = 'unknown', 
 
   const reference = ref(), mail = compose(v.data, reference);
   try {
-    const r = await fetchImpl('https://api.resend.com/emails', {
+    // Same enquiry sent twice (double tap, flaky signal) → one email: Resend drops repeats of a key for 24 hours.
+    const idem = createHash('sha256').update(JSON.stringify([v.data, new Date().toISOString().slice(0, 10)])).digest('hex').slice(0, 40);
+    const r = await resilient(fetchImpl)('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': 'enq-' + idem },
       body: JSON.stringify({
         from: env.ENQUIRY_FROM || 'Khumalo Website <onboarding@resend.dev>',
         to: [env.ENQUIRY_TO || 'khumaloautomobiles@outlook.com'],

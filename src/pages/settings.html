@@ -1,0 +1,62 @@
+<!--{"title":"Settings — Khumalo","desc":"Settings for the Khumalo app: every page, notifications, appearance, contact details, client sign-in and the legal pages.","path":"/settings","nav":"settings","scripts":["data","notify","settings"],"solidHeader":true,"noindex":true,"crumbs":[["Settings",null]]}-->
+  <section class="tone-paper settings-page">
+    <div class="wrap set-wrap">
+      {{crumbs}}
+      <h1 class="d-1 set-title">Settings</h1>
+
+      <h2 class="set-h">Explore</h2>
+      <ul class="set-list">
+{{explore_rows}}
+      </ul>
+
+      <h2 class="set-h" id="notify">Notifications</h2>
+      <div class="set-card">{{partial:notify-box.html}}</div>
+
+      <h2 class="set-h">Appearance</h2>
+      <div class="set-card">
+        <div class="seg" role="radiogroup" aria-label="Appearance">
+          <label><input type="radio" name="theme" value="auto"><span>Automatic</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+        <p class="set-note">Automatic follows your phone's light or dark setting.</p>
+      </div>
+
+      <h2 class="set-h">Your account</h2>
+      <ul class="set-list">
+        <li><a href="portal.html"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></span><span class="set-txt"><strong>Client portal</strong><small>Your builds and commission updates</small></span></a></li>
+        <li><a href="signin.html"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><span class="set-txt"><strong>Client sign-in</strong><small>By invitation, with an emailed link</small></span></a></li>
+      </ul>
+
+      <h2 class="set-h">Contact</h2>
+      <ul class="set-list">
+        <li><a href="enquire.html"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10.2h-8.8L6.5 19v-3.3h-2z"/></svg></span><span class="set-txt"><strong>Private enquiry</strong><small>Commissions, sourcing, presentations, restoration</small></span></a></li>
+        <li><a href="mailto:khumaloautomobiles@outlook.com"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 6.5 8 6.3 8-6.3"/></svg></span><span class="set-txt"><strong>Email</strong><small>khumaloautomobiles@outlook.com</small></span></a></li>
+        <li><a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span><span class="set-txt"><strong>Instagram</strong><small>@khumalo.co</small></span></a></li>
+        <li><div class="set-row"><span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="set-txt"><strong>Cape Town, South Africa</strong><small>Presentations by appointment</small></span></div></li>
+      </ul>
+
+      <h2 class="set-h">Legal</h2>
+      <ul class="set-list">
+        <li><a href="privacy.html"><span class="set-txt"><strong>Privacy Policy</strong></span></a></li>
+        <li><a href="cookies.html"><span class="set-txt"><strong>Cookie Policy</strong></span></a></li>
+        <li><a href="terms.html"><span class="set-txt"><strong>Terms of Use</strong></span></a></li>
+        <li><a href="refunds.html"><span class="set-txt"><strong>Refunds and Cancellations</strong></span></a></li>
+        <li><a href="accessibility.html"><span class="set-txt"><strong>Accessibility</strong></span></a></li>
+        <li><a href="terms.html#concept"><span class="set-txt"><strong>Disclaimers</strong><small>Project A28 is a concept: renders, plans and figures may change</small></span></a></li>
+      </ul>
+
+      <h2 class="set-h">Company details</h2>
+      <div class="set-card set-table"><table class="spec"><tbody>
+{{business_rows}}
+      </tbody></table></div>
+      <p class="set-note"><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts listed here. We never ask for payment through social media or messaging apps.</p>
+
+      <h2 class="set-h">The app</h2>
+      <ul class="set-list">
+        <li class="app-link"><a href="app.html"><span class="set-txt"><strong>Install the Khumalo app</strong><small>On iPhone, iPad and Android</small></span></a></li>
+        <li><button type="button" id="appUpdate"><span class="set-txt"><strong>Get the latest version</strong><small id="appVer">The app updates itself; tap to refresh now</small></span></button></li>
+      </ul>
+      <p class="set-note">© <span id="yr2">2026</span> Khumalo Automobiles Pty Ltd. All rights reserved.</p>
+    </div>
+  </section>

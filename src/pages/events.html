@@ -13,7 +13,11 @@
           <button type="button" class="ev-f" data-f="local" aria-pressed="false">South Africa</button>
           <button type="button" class="ev-f" data-f="motorsport" aria-pressed="false">Local motorsport</button>
         </div>
-        <a class="link-arrow" href="#notify">Get notifications</a>
+        <div class="ev-subs"><a class="link-arrow" href="#notify">Get notifications</a></div>
+      </div>
+      <div class="ev-cal">
+        <p class="label" id="evcal-h">Every event in your calendar, kept up to date</p>
+        <div class="ev-act"><a class="link-arrow" href="webcal://khumalo.co/events.ics">Apple Calendar</a><a class="link-arrow" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fkhumalo.co%2Fevents.ics" target="_blank" rel="noopener">Google Calendar</a><a class="link-arrow" href="events.ics" target="_blank" rel="noopener">Other (.ics)</a></div>
       </div>
       <p class="label" id="evCount" role="status" aria-live="polite"></p>
       {{events}}

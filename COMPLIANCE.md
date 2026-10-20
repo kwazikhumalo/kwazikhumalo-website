@@ -63,3 +63,7 @@ These are **certifications of a whole organisation**, not features of a website.
 - **Intellectual property:** register the KHUMALO name and crest as trade marks with CIPC (and WIPO/Madrid for other countries before selling there). Keep licences for the AI tools used to make renders, film, music and the 3D model.
 - **Trade mark notice:** game screenshots on the eSports page show other manufacturers' cars; a notice is in place.
 - **Records:** keep consent records for newsletter subscribers (the database stores them).
+
+## Engineering safety nets
+
+The full register of reliability and security practices (rate limiting, timeouts, retries, idempotency, CI, health checks, backups, monitoring, OWASP protections and the rest), with what is in place, what the providers handle and what does not apply, is in [OPERATIONS.md](OPERATIONS.md), together with the incident runbook.
