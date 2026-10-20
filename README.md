@@ -168,3 +168,10 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, Project A28, Atelier, Events, Menu) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.
 - **App navigation:** in the installed app, long pages are split into chapters (sections marked `data-ch="Name"` in `src/pages/*.html`), with a chapter bar, swipe left/right and a "Next" button. Pages that are not a tab get a Back button. The fifth tab is Settings (`src/pages/settings.html`): every page, notifications, appearance, account, contact, legal and company details. The website in a browser is unchanged.
 - **Reliability and security:** see `OPERATIONS.md`. Health check at `/api/health`; tests run on every pull request (`.github/workflows/checks.yml`); run `supabase/indexes.sql` once.
+
+## Netlify credits (free plan)
+
+- The free plan gives 300 credits a month (billing cycle starts on the 6th). **Each production deploy costs 15 credits**; bandwidth and page requests use a little more. In practice that is about 15 live updates a month.
+- `netlify.toml` skips the deploy when a merge changes nothing the live site uses (tests, docs, GitHub settings, Dependabot updates of test tools).
+- Group changes into one pull request where you can: one merge = one deploy. Deploy previews on pull requests are free and unlimited, so check there first.
+- If credits run out, Netlify skips deploys ("Skipped due to account credit usage exceeded") and, if bandwidth runs out too, pauses the site until the next cycle. After the reset, go to Deploys → Trigger deploy → Deploy project to publish the latest `main`. Upgrading (Personal, US$9/month, 1,000 credits) resumes immediately.
