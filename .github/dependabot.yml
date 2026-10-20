@@ -1,5 +1,5 @@
-# Checks once a month for security and version updates to the website's one server library
-# (web-push) and to the GitHub Actions used for testing, and opens a pull request when there is one.
+# Checks monthly for security and version updates to the website's one server library (web-push),
+# and every three months for the GitHub Actions used for testing, and opens a pull request when there is one.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,4 +8,4 @@ updates:
     open-pull-requests-limit: 3
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: monthly }
+    schedule: { interval: quarterly }   # test-tool updates: rarely needed, and never change the live site
