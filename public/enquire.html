@@ -19,9 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/ios-icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="assets/brand/ios-icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="assets/brand/ios-icon-152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-apple-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,7 +54,6 @@
       <a class="hide-md" href="atelier.html">Atelier</a>
       <a class="hide-md" href="sourcing.html">Sourcing</a>
       <a class="hide-sm" href="enquire.html" aria-current="page">Enquire</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
   </div>
@@ -98,7 +95,7 @@
   <div class="wrap menu-foot">
     <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>
     <span class="label">Cape Town · South Africa</span>
-    <a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a>
+    <a href="settings.html">Settings · light and dark mode</a>
     <a class="app-link" href="app.html">Get the Khumalo app</a>
     <a class="app-only" href="settings.html#notify">Notifications</a>
   </div>
@@ -112,7 +109,6 @@
         <p class="copy">Tell us what you have in mind. Every enquiry is read by the Khumalo team.</p></div>
         <div class="contact-list">
           <div><span class="label">Email</span><span class="val" id="cEmail">khumaloautomobiles@outlook.com</span><button class="copy-btn" type="button" data-copy="cEmail" aria-label="Copy email address">Copy</button></div>
-          <div><span class="label">Instagram</span><span class="val"><a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">@khumalo.co</a></span><span></span></div>
           <div><span class="label">Based in</span><span class="val">Cape Town, South Africa</span><span></span></div>
         </div>
       </div>
@@ -135,6 +131,7 @@
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="label">Attached build</span><span class="num" id="buildCode" style="color:var(--accent)"></span></div>
             <dl id="buildList"></dl>
             <a class="link-arrow" id="buildEdit" style="width:max-content" href="atelier.html">Edit in the atelier</a>
+            <p class="label build-note">Your taste, on the design study. Not an order or a specification: the final car will differ and is presented in person.</p>
           </div>
           <p class="notice" id="buildNone" hidden>No build attached. <a href="atelier.html">Design one in the atelier</a> and choose "Send to Khumalo".</p>
 
@@ -162,6 +159,8 @@
           <div class="field"><label for="fMsg">Message <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="fMsg" name="message" maxlength="4000" placeholder="Anything you would like us to know"></textarea></div>
 
           <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" tabindex="-1" autocomplete="off"></div>
+
+          <p class="notice study-notice" id="studyNotice">Registering interest is not an order or a reservation. Project A28, as shown, is an early design study: the final car, its specification and its price will be presented to you in person, and nothing is agreed until it is set out in a signed written agreement.</p>
 
           <label class="check"><input type="checkbox" id="fConsent" name="consent" required aria-describedby="consentNote"><span>I agree that Khumalo may use these details to reply to my enquiry, as explained in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab). <span class="sr-only">Required.</span></span></label>
           <p class="label" id="consentNote" style="text-transform:none;letter-spacing:.02em">Only your name, email and this consent are required. We never ask for ID or payment details on this website. Enquiries are delivered by email providers that may process them outside South Africa.</p>
@@ -192,7 +191,7 @@
     <div class="wrap grid-2">
       <div class="stack"><p class="eyebrow chapter"><span>?</span>Questions</p><h2 class="d-1" id="faq-h">Before you <em>write</em></h2><p class="copy">Answers to what people ask us most. Anything else, ask in the form above.</p></div>
       <div class="faq">
-        <details><summary>Can I buy a Project A28 today?</summary><div class="a"><p>Not yet. Project A28 is a concept in development in Cape Town, and the images are concept renders. You can register your interest, design a build in the atelier and arrange a private presentation. Production is planned at fewer than one hundred cars.</p></div></details>
+        <details><summary>Can I buy a Project A28 today?</summary><div class="a"><p>Not yet, and nothing is for sale. Project A28, as shown, is an early design study; the final car will differ and will be revealed in person. You can register your interest, explore the study in the atelier and arrange a private presentation. Registering interest is not an order or a reservation.</p></div></details>
         <details><summary>Do you take payments on this website?</summary><div class="a"><p>No. Nothing is sold and no payment is taken through khumalo.co. Any commission, sourcing or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines.</p></div></details>
         <details><summary>Can you find and import any car for me?</summary><div class="a"><p>We can search for almost any car, in South Africa or abroad. Importing is regulated: new cars need NRCS approval, and used cars need an ITAC permit, which is only granted in specific cases such as vintage or collectable cars. We confirm whether a car is eligible before you commit.</p></div></details>
         <details><summary>Where are you, and can I visit?</summary><div class="a"><p>Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time.</p></div></details>
@@ -201,7 +200,7 @@
         <details><summary>What do you do with my details?</summary><div class="a"><p>We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights.</p></div></details>
       </div>
     </div>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I buy a Project A28 today?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Project A28 is a concept in development in Cape Town, and the images are concept renders. You can register your interest, design a build in the atelier and arrange a private presentation. Production is planned at fewer than one hundred cars."}},{"@type":"Question","name":"Do you take payments on this website?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is sold and no payment is taken through khumalo.co. Any commission, sourcing or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines."}},{"@type":"Question","name":"Can you find and import any car for me?","acceptedAnswer":{"@type":"Answer","text":"We can search for almost any car, in South Africa or abroad. Importing is regulated: new cars need NRCS approval, and used cars need an ITAC permit, which is only granted in specific cases such as vintage or collectable cars. We confirm whether a car is eligible before you commit."}},{"@type":"Question","name":"Where are you, and can I visit?","acceptedAnswer":{"@type":"Answer","text":"Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time."}},{"@type":"Question","name":"How quickly will you reply?","acceptedAnswer":{"@type":"Answer","text":"We read every enquiry personally and aim to reply within two working days."}},{"@type":"Question","name":"Do you restore cars you didn't build?","acceptedAnswer":{"@type":"Answer","text":"Yes. We restore and enhance clients' existing cars: bodywork, interiors and mechanical work. Every job is quoted and agreed in writing before work starts."}},{"@type":"Question","name":"What do you do with my details?","acceptedAnswer":{"@type":"Answer","text":"We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I buy a Project A28 today?","acceptedAnswer":{"@type":"Answer","text":"Not yet, and nothing is for sale. Project A28, as shown, is an early design study; the final car will differ and will be revealed in person. You can register your interest, explore the study in the atelier and arrange a private presentation. Registering interest is not an order or a reservation."}},{"@type":"Question","name":"Do you take payments on this website?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is sold and no payment is taken through khumalo.co. Any commission, sourcing or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines."}},{"@type":"Question","name":"Can you find and import any car for me?","acceptedAnswer":{"@type":"Answer","text":"We can search for almost any car, in South Africa or abroad. Importing is regulated: new cars need NRCS approval, and used cars need an ITAC permit, which is only granted in specific cases such as vintage or collectable cars. We confirm whether a car is eligible before you commit."}},{"@type":"Question","name":"Where are you, and can I visit?","acceptedAnswer":{"@type":"Answer","text":"Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time."}},{"@type":"Question","name":"How quickly will you reply?","acceptedAnswer":{"@type":"Answer","text":"We read every enquiry personally and aim to reply within two working days."}},{"@type":"Question","name":"Do you restore cars you didn't build?","acceptedAnswer":{"@type":"Answer","text":"Yes. We restore and enhance clients' existing cars: bodywork, interiors and mechanical work. Every job is quoted and agreed in writing before work starts."}},{"@type":"Question","name":"What do you do with my details?","acceptedAnswer":{"@type":"Answer","text":"We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights."}}]}</script>
   </section>
 
 </main>
@@ -231,7 +230,7 @@
     </div>
     <div>
       <h2>Contact</h2>
-      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a></li><li><span style="font-size:.92rem;color:#A29F97">Cape Town, South Africa</span></li></ul>
+      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><span style="font-size:.92rem;color:#A29F97">Cape Town, South Africa</span></li></ul>
     </div>
   </div>
   <div class="wrap foot-nl">
@@ -253,7 +252,7 @@
   <div class="wrap foot-official">
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
-  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
+  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a><a href="settings.html">Settings</a></nav><span>Project A28, as shown, is an early design study and not the final car. Images are renders of the study, and nothing shown is a final specification.</span></div>
   <div class="focus footrows" aria-hidden="true">
     <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
     <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">

@@ -1,6 +1,7 @@
 /* KHUMALO — content data.
    Every vehicle fact carries a status so the site never presents intent as fact:
      concept   – design concept, shown as such
+     study     – part of the Project A28 design study; the final car will differ
      planned   – documented plan, not yet engineered or verified
      intent    – design intent / direction
      confirmed – verified (none yet for Project A28)
@@ -9,39 +10,39 @@ window.KH = window.KH || {};
 KH.data = {
   a28: {
     name: 'Project A28',
-    status: { key: 'concept', label: 'Concept · in development' },
-    note: 'A28 is the working codename. Performance figures are withheld until they are verified, and published at the unveiling.',
+    status: { key: 'concept', label: 'Early design study' },
+    note: 'A28 is the working codename. Project A28, as shown, is an early design study; the final car will differ and will be revealed in person.',
     spec: [
-      { k: 'Status', v: 'Concept in development', s: 'concept' },
-      { k: 'Engine', v: 'Naturally aspirated V12, from a specialist engine partner', s: 'planned' },
-      { k: 'Gearbox', v: 'Six-speed gated manual', s: 'planned' },
-      { k: 'Structure', v: 'Carbon-fibre monocoque, built in-house', s: 'planned' },
+      { k: 'Status', v: 'Early design study; the final car will differ', s: 'study' },
+      { k: 'Engine', v: 'Naturally aspirated, studied as a V12', s: 'study' },
+      { k: 'Gearbox', v: 'A gated manual', s: 'study' },
+      { k: 'Structure', v: 'Carbon-fibre monocoque', s: 'study' },
       { k: 'Aerodynamics', v: 'Channels concealed within the body; active elements hidden until needed', s: 'intent' },
       { k: 'Cockpit', v: 'Analogue gauges and mechanical controls', s: 'intent' },
-      { k: 'Production', v: 'Twelve cars a year, fewer than one hundred in total', s: 'planned' },
-      { k: 'Built in', v: 'Western Cape, South Africa', s: 'planned' },
-      { k: 'Power, torque, weight, 0–100, top speed', v: 'Published at unveiling', s: 'intent' }
+      { k: 'Production', v: 'Very small numbers, built by hand', s: 'intent' },
+      { k: 'Built in', v: 'Western Cape, South Africa', s: 'intent' },
+      { k: 'Power, torque, weight, 0–100, top speed', v: 'Shared when the final car is revealed', s: 'intent' }
     ]
   },
 
   /* Engineering explorer. Facts come from Khumalo's design documents. */
   systems: [
-    { id: 'powertrain', name: 'Powertrain', s: 'planned', title: 'A naturally aspirated V12',
+    { id: 'powertrain', name: 'Powertrain', s: 'study', title: 'A naturally aspirated V12',
       body: 'No turbochargers and no hybrid assistance. The engine is chosen for response and sound, and supplied by a specialist motorsport engine partner. Khumalo tunes the intake and exhaust note itself, because the sound is part of the car’s character.',
       facts: [['Configuration', 'V12, naturally aspirated'], ['Supplier', 'Specialist partner, to be announced'], ['Sound tuning', 'Khumalo, with partner']] },
-    { id: 'gearbox', name: 'Transmission', s: 'planned', title: 'Six speeds, through an open gate',
+    { id: 'gearbox', name: 'Transmission', s: 'study', title: 'Six speeds, through an open gate',
       body: 'A manual gearbox with a visible metal gate, so every change is felt and heard. The gear linkage and pedal box are engineered in-house to give the mechanical feel the car is built around.',
       facts: [['Type', 'Six-speed gated manual'], ['Linkage and pedal box', 'Khumalo engineering'], ['Gearbox', 'Specialist partner']] },
-    { id: 'structure', name: 'Structure', s: 'planned', title: 'A carbon-fibre monocoque',
+    { id: 'structure', name: 'Structure', s: 'study', title: 'A carbon-fibre monocoque',
       body: 'The monocoque is the core of the car. It sets the stiffness, the weight and the proportions, which is why it is planned to be designed and built in Khumalo’s own workshop rather than bought in.',
       facts: [['Chassis', 'Carbon-fibre monocoque'], ['Built by', 'Khumalo R&D workshop'], ['Body', 'Composite, designed in-house']] },
-    { id: 'aero', name: 'Aerodynamics', s: 'intent', title: 'Air, shaped by the body',
+    { id: 'aero', name: 'Aerodynamics', s: 'study', title: 'Air, shaped by the body',
       body: 'There is no fixed wing. Air is managed through channels sculpted into the bodywork, and any active elements stay hidden until they are needed, so the silhouette stays clean at rest.',
       facts: [['Approach', 'Concealed channels'], ['Active aero', 'Hidden until deployed'], ['Visible wing', 'None']] },
-    { id: 'chassis', name: 'Chassis & brakes', s: 'planned', title: 'Tuned for the road, proven on track',
+    { id: 'chassis', name: 'Chassis & brakes', s: 'study', title: 'Tuned for the road, proven on track',
       body: 'Fully adjustable suspension and carbon-ceramic brakes come from specialist motorsport partners and are tuned to the Khumalo chassis.',
       facts: [['Suspension', 'Fully adjustable dampers'], ['Brakes', 'Carbon-ceramic'], ['Steering', 'Matched to custom geometry']] },
-    { id: 'cockpit', name: 'Cockpit', s: 'intent', title: 'An analogue sanctuary',
+    { id: 'cockpit', name: 'Cockpit', s: 'study', title: 'An analogue sanctuary',
       body: 'Mechanical gauges, tactile switches and natural materials. Technology is there to serve the driver, never to filter the experience.',
       facts: [['Gauges', 'Mechanical, analogue'], ['Materials', 'Leather, wood, titanium'], ['Switchgear', 'Physical, mechanical']] }
   ],

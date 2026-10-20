@@ -123,10 +123,10 @@
   var cBtn = $('#conciergeBtn'), cPanel = $('#concierge');
   if (cBtn && cPanel) {
     var routes = {
-      commission: { t: 'Commission a Khumalo', p: 'Project A28 is planned for very small numbers. Begin with a private conversation and the team will take you through the car, the atelier and the timeline.', a: [['Discover A28', 'a28.html'], ['Begin a commission enquiry', 'enquire.html#t-commission']] },
-      configure: { t: 'Design your car', p: 'The atelier lets you explore paint, accent metals, carbon and leather on Project A28, then send the build to us.', a: [['Open the atelier', 'atelier.html']] },
+      commission: { t: 'Our first car', p: 'Our first car will be built in very small numbers and revealed in person; Project A28, as shown, is its early design study. Begin with a private conversation and the team will take you through the car, the atelier and the timeline.', a: [['Discover A28', 'a28.html'], ['Begin a commission enquiry', 'enquire.html#t-commission']] },
+      configure: { t: 'Design your car', p: 'The atelier lets you explore paint, accent metals, carbon and leather on the Project A28 design study, then send your taste to us. It is not an order.', a: [['Open the atelier', 'atelier.html']] },
       source: { t: 'Find a specific car', p: 'Tell us the car you want and we will find it for you, in South Africa or abroad, check it and handle the purchase, transport and paperwork. Tell us what you are looking for.', a: [['How it works', 'sourcing.html'], ['Request a search', 'enquire.html#t-sourcing']] },
-      viewing: { t: 'Arrange a private presentation', p: 'Presentations of the Project A28 concept are held privately, by appointment.', a: [['Request a presentation', 'enquire.html#t-viewing']] },
+      viewing: { t: 'Arrange a private presentation', p: 'Presentations are held privately, by appointment.', a: [['Request a presentation', 'enquire.html#t-viewing']] },
       restore: { t: 'Restore or enhance my car', p: 'We restore and enhance clients’ existing cars. Work is quoted and agreed before it starts.', a: [['Client services', 'client-services.html'], ['Enquire about restoration', 'enquire.html#t-restoration']] },
       esports: { t: 'Khumalo eSports', p: 'Our sim-racing team, built to open motorsport to drivers on talent rather than budget.', a: [['Visit Khumalo eSports', 'esports.html']] },
       other: { t: 'Something else', p: 'Write to us and the right person will reply.', a: [['Send a message', 'enquire.html#t-general']] }

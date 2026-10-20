@@ -3,25 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hypercar Configurator: Design Your A28 | Khumalo Automobiles</title>
-<meta name="description" content="Design your Project A28: paint, accent metal, leather, carbon and stitching from Khumalo&#x27;s colour and material studies. Save your build and send it to us.">
+<title>The Atelier: Explore the A28 Design Study | Khumalo Automobiles</title>
+<meta name="description" content="Explore Khumalo&#x27;s colour and material studies on the Project A28 design study: paint, accent metal, leather, carbon and stitching. Save your build and share your taste with us. Not an order; the final car will differ.">
 <meta name="google-site-verification" content="F1681W27FCCR9fH-BcQjar99s64Ve0vXe_vczLGnv9k">
 <link rel="canonical" href="https://khumalo.co/atelier">
 <meta name="theme-color" content="#101110">
 <script src="js/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khumalo Automobiles">
-<meta property="og:title" content="Hypercar Configurator: Design Your A28 | Khumalo Automobiles">
-<meta property="og:description" content="Design your Project A28: paint, accent metal, leather, carbon and stitching from Khumalo&#x27;s colour and material studies. Save your build and send it to us.">
+<meta property="og:title" content="The Atelier: Explore the A28 Design Study | Khumalo Automobiles">
+<meta property="og:description" content="Explore Khumalo&#x27;s colour and material studies on the Project A28 design study: paint, accent metal, leather, carbon and stitching. Save your build and share your taste with us. Not an order; the final car will differ.">
 <meta property="og:url" content="https://khumalo.co/atelier">
 <meta property="og:image" content="https://khumalo.co/assets/a28/a28-side.webp">
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/ios-icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="assets/brand/ios-icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="assets/brand/ios-icon-152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-apple-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,7 +54,6 @@
       <a class="hide-md" href="atelier.html" aria-current="page">Atelier</a>
       <a class="hide-md" href="sourcing.html">Sourcing</a>
       <a class="hide-sm" href="enquire.html">Enquire</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
   </div>
@@ -98,7 +95,7 @@
   <div class="wrap menu-foot">
     <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>
     <span class="label">Cape Town · South Africa</span>
-    <a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a>
+    <a href="settings.html">Settings · light and dark mode</a>
     <a class="app-link" href="app.html">Get the Khumalo app</a>
     <a class="app-only" href="settings.html#notify">Notifications</a>
   </div>
@@ -109,7 +106,7 @@
     <div class="wrap">
       <div class="kicker-row" style="margin-bottom:0">
         <div class="stack"><p class="eyebrow">The Atelier · Project A28</p><h1 class="d-1">Yours, <em>in every detail</em></h1></div>
-        <p class="copy" style="max-width:46ch">Choose from the concept palette in Khumalo's colour and material studies. Final options are confirmed with you in consultation, and nothing here is priced.</p>
+        <p class="copy" style="max-width:46ch">Explore Khumalo's colour and material studies on the A28 design study. A build tells us your taste; it is not an order or a specification. The final car will differ, and its options are presented to you in person. Nothing here is priced or reserved.</p>
       </div>
     </div>
   </section>
@@ -118,11 +115,11 @@
     <div class="wrap at-grid">
       <div class="at-left">
         <div class="at-stage" id="atStage">
-          <canvas id="atCanvas" width="1600" height="809" role="img" aria-label="Project A28 in your chosen specification"></canvas>
+          <canvas id="atCanvas" width="1600" height="809" role="img" aria-label="The Project A28 design study in your chosen colours and materials"></canvas>
           <p class="at-loading label" id="atLoading">Preparing the studio…</p>
           <div class="at-three" id="atThree" hidden></div>
           <div class="at-stage-bar">
-            <span class="label" id="atView">Concept render, recoloured · illustrative</span>
+            <span class="label" id="atView">Design study, recoloured · illustrative</span>
             <button class="btn ghost" type="button" id="at3d" hidden>View in 3D</button>
           </div>
         </div>
@@ -150,6 +147,7 @@
             <button class="btn ghost" type="button" id="atSave">Save on this device</button>
             <button class="btn ghost" type="button" id="atReset">Reset</button>
           </div>
+          <p class="label at-note">Your taste, on the design study: a starting point for a conversation, not an order. The final car will differ.</p>
           <p class="label" id="atStatus" role="status" aria-live="polite"></p>
           <div id="atSaved" class="at-saved" hidden><p class="label">Saved on this device</p><ul></ul></div>
         </div>
@@ -161,7 +159,7 @@
     <div class="wrap grid-2">
       <div class="stack"><p class="eyebrow">How commissions work</p><h2 class="d-2" id="atn-h">The atelier is <em>where it starts</em></h2></div>
       <div class="copy">
-        <p>Your build is a starting point for a conversation. Send it to us and the team will refine it with you, from paint samples and leather hides to the details no configurator can show.</p>
+        <p>Your build is a starting point for a conversation, not an order. It shows your taste on the A28 design study; the car we build will differ, and when it is presented to you in person the team will refine your choices with you, from paint samples and leather hides to the details no configurator can show. Nothing is agreed until it is set out in a signed written agreement.</p>
         <p>Saved builds are kept in this browser only and are never sent to us unless you choose "Send to Khumalo". To keep a build safe, copy its link.</p>
       </div>
     </div>
@@ -194,7 +192,7 @@
     </div>
     <div>
       <h2>Contact</h2>
-      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><a href="https://www.instagram.com/khumalo.co/" target="_blank" rel="noopener">Instagram @khumalo.co</a></li><li><span style="font-size:.92rem;color:#A29F97">Cape Town, South Africa</span></li></ul>
+      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><span style="font-size:.92rem;color:#A29F97">Cape Town, South Africa</span></li></ul>
     </div>
   </div>
   <div class="wrap foot-nl">
@@ -216,7 +214,7 @@
   <div class="wrap foot-official">
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
-  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a></nav><span>Project A28 is a concept in development. Images are concept renders. Specifications are planned and subject to change.</span></div>
+  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a><a href="settings.html">Settings</a></nav><span>Project A28, as shown, is an early design study and not the final car. Images are renders of the study, and nothing shown is a final specification.</span></div>
   <div class="focus footrows" aria-hidden="true">
     <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
     <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">
@@ -236,7 +234,7 @@
     <button class="icon-btn" id="cgClose" type="button" aria-label="Close concierge"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 1 2l5 5-5 5 1 1 5-5 5 5 1-1-5-5 5-5-1-1-5 5z"/></svg></button>
   </div>
   <div class="cg-opts">
-    <button type="button" data-route="commission">Commission a Khumalo</button>
+    <button type="button" data-route="commission">Register interest in our first car</button>
     <button type="button" data-route="configure">Design my car in the atelier</button>
     <button type="button" data-route="source">Find a specific car</button>
     <button type="button" data-route="viewing">Arrange a private presentation</button>
