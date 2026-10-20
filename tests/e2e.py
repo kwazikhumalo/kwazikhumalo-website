@@ -128,7 +128,7 @@ async def run(p, phone):
 
     # legal links in footer
     links = await pg.evaluate("[...document.querySelectorAll('.foot-legal a')].map(a=>a.getAttribute('href'))")
-    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html'], str(links))
+    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html','settings.html'], str(links))
 
     # esports garage
     await pg.goto(BASE + 'esports.html'); await pg.wait_for_timeout(400)

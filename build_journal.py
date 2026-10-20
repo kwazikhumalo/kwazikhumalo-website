@@ -2,7 +2,7 @@ import json, html
 import pathlib; P=str(pathlib.Path(__file__).parent / 'src' / 'pages') + '/'
 DATE='October 2026'
 POSTS=[
- dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · Design', img='assets/a28/still-profile.jpg', alt='Project A28 concept render in profile', dek='Project A28 was drawn by hand, line by line, before a single render existed. On pencil, patience and why the first line matters most.',
+ dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · Design', img='assets/a28/still-profile.jpg', alt='Render of the Project A28 design study in profile', dek='Project A28 was drawn by hand, line by line, before a single render existed. On pencil, patience and why the first line matters most.',
   body='''<p>Project A28 did not begin on a screen. It began as pencil on paper: the first profile line, then the stance, then the cockpit and the chassis layout. Every line was drawn by hand, erased, and drawn again until it was right. Only then was the car rendered.</p>
 <p>We work this way on purpose. A computer will happily give you a thousand curves in an afternoon. A pencil gives you one at a time, and makes you decide whether it deserves to stay. That slowness is the point. It forces every surface to earn its place.</p>
 <h2>Mechanical purity starts with the hand</h2>
@@ -10,13 +10,13 @@ POSTS=[
 <p>Much of what we draw comes from outside the studio: the shapes of nature, the light on the Cape, the craft of people who make things properly. A car, for us, is not designed around how many will sell. It is a work of art that deserves to exist for its own sake.</p>
 <h2>What comes next</h2>
 <p>Project A28 is still in development. When there is something worth showing, Journal subscribers will hear first. Until then, the drawings continue. Meanwhile, watch the A28 in the <a href="index.html#cine-h">short film</a> or design your own in the <a href="atelier.html">atelier</a>.</p>'''),
- dict(slug='journal-a28', title='Project A28: where it stands', kicker='Entry 02 · Project A28', img='assets/a28/a28-front.webp', alt='Project A28 concept render in black with gold pinstripes', dek='Project A28, the South African hypercar concept from Khumalo in Cape Town: what it is today, what is planned for the engine, gearbox and chassis, and what is still open.',
-  body='''<p>Project A28 is the first Khumalo hypercar. It is a concept in development in Cape Town. The images you see on this website are concept renders, not photographs of a finished car.</p>
-<h2>What is planned</h2>
-<ul><li>A naturally aspirated engine, with no turbochargers and no hybrid assistance.</li><li>A six-speed manual with a visible metal gate.</li><li>A carbon-fibre monocoque, planned to be designed and built in Khumalo's own workshop.</li><li>Production planned at fewer than one hundred cars, each finished to its owner's specification.</li></ul>
-<p>Plans can change as engineering work goes on, and we will say so here when they do. Specifications are not final, and we do not publish performance figures until they have been measured.</p>
-<h2>How to follow it</h2>
-<p>Explore the car in the <a href="a28.html">A28 studio</a>, see the planned systems on the <a href="engineering.html">engineering</a> page, design your own in the <a href="atelier.html">atelier</a>, or subscribe to the Journal at the foot of this page.</p>'''),
+ dict(slug='journal-a28', title='Project A28: where it stands', kicker='Entry 02 · Project A28', img='assets/a28/a28-front.webp', alt='Render of the Project A28 design study in black with gold pinstripes', dek='Project A28, as shown on this website, is an early design study: an expression of the Khumalo philosophy. What it is, what it is not, and how the real car will be revealed.',
+  body='''<p>Project A28, as you see it on this website, is an early design study. It was made to show what Khumalo believes in: mechanical purity, craft, and a car built around the person driving it. It is not the final car. The images, film and 3D model are renders of the study, not photographs of a finished car.</p>
+<h2>What the study expresses</h2>
+<ul><li>An engine you can hear, with no turbochargers and no hybrid assistance.</li><li>A gearbox you shift yourself, through a visible metal gate.</li><li>A structure kept in Khumalo's own hands.</li><li>Very small numbers, each car finished by hand for its owner.</li></ul>
+<p>The car we are building will differ from the study, in its form, its engine and its specification. Nothing shown here is a final specification, and we keep the real car private until it is ready.</p>
+<h2>How it will be revealed</h2>
+<p>In person, first to those who have asked to see it. Until then, explore the study in the <a href="a28.html">A28 studio</a> and on the <a href="engineering.html">engineering</a> page, tell us your taste in the <a href="atelier.html">atelier</a>, or subscribe to the Journal at the foot of this page to hear first.</p>'''),
  dict(slug='journal-sourcing', title='Vehicle sourcing, explained', kicker='Entry 03 · For clients', img='assets/backgrounds/bg-wall.webp', alt='', dek='How Khumalo finds a car on a client\'s behalf in South Africa or abroad, the four steps from brief to handover, and what South African import rules mean for you.',
   body='''<p>Alongside its own cars, Khumalo finds cars for clients. You tell us the car you want, and we search for it on your behalf, in South Africa or abroad. We work for you, not for a seller.</p>
 <h2>The process</h2>
@@ -32,7 +32,7 @@ POSTS=[
  dict(slug='journal-new-site', title='A new home for Khumalo', kicker='Entry 05 · Notes', img='assets/film/a28-film.jpg', alt='Project A28 in the studio, a frame from the short film', dek='What is new on khumalo.co: a short film of Project A28, the Journal, a 3D view of the car on the way, and a website that respects your privacy and does not track you.',
   body='''<p>This website is where Khumalo will share its work first: the progress of Project A28, events and Khumalo eSports. We designed it to feel like the room the cars come from, a drawing office: paper with a little tooth, drafting rules and title blocks.</p>
 <h2>What is new</h2>
-<ul><li><strong>A short film.</strong> The A28 concept under studio light, on the home page.</li><li><strong>The Journal.</strong> News here, and by email if you subscribe.</li><li><strong>Dark mode.</strong> One button in the header, remembered on your device.</li></ul>
+<ul><li><strong>A short film.</strong> The A28 design study under studio light, on the home page.</li><li><strong>The Journal.</strong> News here, and by email if you subscribe.</li><li><strong>Dark mode.</strong> One button in the header, remembered on your device.</li></ul>
 <h2>What it does not do</h2>
 <p>The website does not track you. There is no advertising, no analytics that follow you, and no cookies. Read more in our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookie Policy</a>.</p>'''),
 ]

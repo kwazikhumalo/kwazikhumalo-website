@@ -999,3 +999,16 @@ dialog.lightbox img{width:100%;max-height:84vh;object-fit:contain;background:var
 .is-app body.has-chapters #film.ch-top{margin-top:calc(50px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:reduce){.ch-in-r,.ch-in-l{animation:none}}
 .ev-cal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 0 18px;border-bottom:1px solid var(--line)}
+
+/* ---------- Project A28: design study note ---------- */
+.study-band{padding-block:clamp(36px,5vw,64px)}
+.study-note{max-width:780px;margin:0 auto;display:grid;gap:14px;padding-top:22px;border-top:1px solid var(--accent);text-align:center;justify-items:center}
+.study-txt{margin:0;font:italic 400 clamp(1.15rem,2.2vw,1.45rem)/1.5 var(--display);color:var(--fg);max-width:52ch}
+.chip.study{color:#c6b58f}
+.tone-ivory .chip.study,.tone-paper .chip.study{color:#6E5732}
+/* principles with 3 or 4 items: full row on wide screens, then the same 2-up / 1-up steps as the default */
+.principles.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.principles.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.principles.cols-3,.principles.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.principles.cols-3,.principles.cols-4{grid-template-columns:1fr}}
+.principles h3{overflow-wrap:break-word;hyphens:auto}

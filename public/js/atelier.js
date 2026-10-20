@@ -102,7 +102,7 @@
   if (MODEL) btn.hidden = false;
   btn.addEventListener('click', function () {
     on3d = !on3d; three.hidden = !on3d; canvas.hidden = on3d; btn.textContent = on3d ? 'Side elevation' : 'View in 3D';
-    $('#atView').textContent = on3d ? (KH.paintable3d === false ? '3D · concept finish · drag to rotate' : '3D · drag to rotate') : 'Side elevation · concept palette';
+    $('#atView').textContent = on3d ? (KH.paintable3d === false ? '3D · design study finish · drag to rotate' : '3D · drag to rotate') : 'Side elevation · design study palette';
     if (on3d && !mv) {
       var s = document.createElement('script'); s.type = 'module'; s.src = 'vendor/model-viewer.min.js'; document.head.appendChild(s);
       mv = document.createElement('model-viewer'); mv.setAttribute('src', MODEL); mv.setAttribute('alt', 'Interactive 3D model of Project A28');
@@ -111,7 +111,7 @@
         /* The current model is an early scan of the concept with its finish baked in, so colours can't be
            applied in 3D yet. Say so plainly; the side elevation shows the chosen colours. */
         KH.paintable3d = mv.model.materials.some(function (m) { return /^KH_/.test(m.name || ''); });
-        if (!KH.paintable3d) $('#atView').textContent = '3D · concept finish · drag to rotate';
+        if (!KH.paintable3d) $('#atView').textContent = '3D · design study finish · drag to rotate';
         tint3d();
       }); three.appendChild(mv);
     }
