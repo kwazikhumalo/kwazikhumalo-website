@@ -2,14 +2,14 @@ import json, html
 import pathlib; P=str(pathlib.Path(__file__).parent / 'src' / 'pages') + '/'
 DATE='October 2026'
 POSTS=[
- dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · Design', img='assets/a28/still-profile.jpg', alt='Render of the Project A28 design study in profile', dek='Project A28 was drawn by hand, line by line, before a single render existed. On pencil, patience and why the first line matters most.',
-  body='''<p>Project A28 did not begin on a screen. It began as pencil on paper: the first profile line, then the stance, then the cockpit and the chassis layout. Every line was drawn by hand, erased, and drawn again until it was right. Only then was the car rendered.</p>
+ dict(slug='journal-drawn-by-hand', title='Why every Khumalo begins on paper', kicker='Entry 01 · Design', img='assets/a28/still-profile.jpg', alt='Render of the Project A28 design study in profile', dek='The car Khumalo is building is being drawn by hand, line by line, before anything is rendered. On pencil, patience, and why the real drawings stay in the studio until the reveal.',
+  body='''<p>The car Khumalo is building did not begin on a screen. It is beginning as pencil on paper: the first profile line, then the stance, then the cockpit and the chassis layout. Every line is drawn by hand, erased, and drawn again until it is right. Only then will it be rendered.</p>
 <p>We work this way on purpose. A computer will happily give you a thousand curves in an afternoon. A pencil gives you one at a time, and makes you decide whether it deserves to stay. That slowness is the point. It forces every surface to earn its place.</p>
 <h2>Mechanical purity starts with the hand</h2>
 <p>Khumalo builds around mechanical purity: an engine you can hear, a gearbox you shift yourself, materials you can touch. It would make little sense to design a car like that any other way. The hand that draws the car should be the same kind of hand that will one day build it and drive it.</p>
 <p>Much of what we draw comes from outside the studio: the shapes of nature, the light on the Cape, the craft of people who make things properly. A car, for us, is not designed around how many will sell. It is a work of art that deserves to exist for its own sake.</p>
-<h2>What comes next</h2>
-<p>Project A28 is still in development. When there is something worth showing, Journal subscribers will hear first. Until then, the drawings continue. Meanwhile, watch the A28 in the <a href="index.html#cine-h">short film</a> or design your own in the <a href="atelier.html">atelier</a>.</p>'''),
+<h2>Why the drawings stay in the studio</h2>
+<p>Project A28, the design study you see on this website, was made to show what Khumalo believes in. The drawings of the real car are different, and they stay in the studio until the car is ready to be revealed, in person. When there is something worth showing, Journal subscribers will hear first. Meanwhile, watch the A28 design study in the <a href="index.html#cine-h">short film</a> or tell us your taste in the <a href="atelier.html">atelier</a>.</p>'''),
  dict(slug='journal-a28', title='Project A28: where it stands', kicker='Entry 02 · Project A28', img='assets/a28/a28-front.webp', alt='Render of the Project A28 design study in black with gold pinstripes', dek='Project A28, as shown on this website, is an early design study: an expression of the Khumalo philosophy. What it is, what it is not, and how the real car will be revealed.',
   body='''<p>Project A28, as you see it on this website, is an early design study. It was made to show what Khumalo believes in: mechanical purity, craft, and a car built around the person driving it. It is not the final car. The images, film and 3D model are renders of the study, not photographs of a finished car.</p>
 <h2>What the study expresses</h2>
@@ -56,7 +56,7 @@ for i,p in enumerate(POSTS):
 {p['body']}
       </div>
       <div class="j-next"><span class="label">Next in the Journal</span><a class="d-3" href="{nxt['slug']}.html">{html.escape(nxt['title'])}</a></div>
-      <div class="j-sub"><h2 class="d-3">The Khumalo Journal, by email</h2><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when Project A28 is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>
+      <div class="j-sub"><h2 class="d-3">The Khumalo Journal, by email</h2><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when our first car is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>
     </div>
   </article>
 '''
