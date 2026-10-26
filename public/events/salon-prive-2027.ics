@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:salon-prive-2027@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270906
+SUMMARY:Salon Privé Concours
+LOCATION:Blenheim Palace\, Oxfordshire
+DESCRIPTION:Five days of concours in the grounds of Blenheim Palace\, including a Supercar Saturday. https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+URL:https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+END:VEVENT
+END:VCALENDAR

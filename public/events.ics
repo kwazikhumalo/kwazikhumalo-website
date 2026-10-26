@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:killarney-motor-show-2026@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Killarney Motor Show
@@ -19,7 +19,7 @@ URL:https://www.capetownmagazine.com/motor-show
 END:VEVENT
 BEGIN:VEVENT
 UID:nine-hours-of-kyalami-2026@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261115
 SUMMARY:Nine Hours of Kyalami
@@ -28,8 +28,18 @@ DESCRIPTION:The season finale of the Southern African Endurance Series: GT cars 
 URL:https://www.kyalamigrandprixcircuit.com/event/nine-hours-of-kyalami/
 END:VEVENT
 BEGIN:VEVENT
+UID:va-waterfront-motor-show-2026@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:V&A Waterfront Motor Show
+LOCATION:Silo District\, V&A Waterfront\, Cape Town
+DESCRIPTION:An annual one-day car show in the Silo District at the Waterfront. Recent editions have centred on classics from the 1950s to the 1970s. https://www.waterfront.co.za/events/va-waterfront-motor-show-2026-11-28
+URL:https://www.waterfront.co.za/events/va-waterfront-motor-show-2026-11-28
+END:VEVENT
+BEGIN:VEVENT
 UID:the-ice-st-moritz-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
 SUMMARY:The I.C.E. St. Moritz
@@ -39,7 +49,7 @@ URL:https://www.stmoritz.com/en/directory/events/the-ice-st-moritz-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:retromobile-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270208
 SUMMARY:Rétromobile
@@ -48,8 +58,18 @@ DESCRIPTION:Paris in February: the great collectors' show of the European winter
 URL:https://www.retromobile.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:cape-grand-prix-revival-2027@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Cape Grand Prix Revival
+LOCATION:Killarney International Raceway\, Cape Town
+DESCRIPTION:A 1960s-themed race weekend at Killarney\, with vintage grand prix cars\, classic saloons\, sports cars and period dress in the stands. https://wpmc.co.za/upcoming-events/
+URL:https://wpmc.co.za/upcoming-events/
+END:VEVENT
+BEGIN:VEVENT
 UID:the-amelia-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270308
 SUMMARY:The Amelia
@@ -59,7 +79,7 @@ URL:https://ameliaconcours.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:cape-1000-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270326
 SUMMARY:The Cape 1000
@@ -68,8 +88,18 @@ DESCRIPTION:A six-day rally of classic and modern high-performance cars over the
 URL:https://cape1000.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:goodwood-members-meeting-2027@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Goodwood Members' Meeting
+LOCATION:Goodwood Motor Circuit\, West Sussex
+DESCRIPTION:The 84th Members' Meeting: Goodwood's spring weekend of historic racing at the circuit\, and the opening event of its motorsport season. https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-race-list/
+URL:https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-race-list/
+END:VEVENT
+BEGIN:VEVENT
 UID:simola-hillclimb-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270503
 SUMMARY:Simola Hillclimb
@@ -79,7 +109,7 @@ URL:https://www.speedfestival.co.za/
 END:VEVENT
 BEGIN:VEVENT
 UID:villa-deste-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270524
 SUMMARY:Concorso d'Eleganza Villa d'Este
@@ -89,7 +119,7 @@ URL:https://www.concorsodeleganzavilladeste.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:heveningham-concours-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270628
 SUMMARY:Heveningham Concours
@@ -99,7 +129,7 @@ URL:https://heveninghamconcours.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:goodwood-fos-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
 SUMMARY:Goodwood Festival of Speed
@@ -109,7 +139,7 @@ URL:https://www.goodwood.com/motorsport/festival-of-speed/
 END:VEVENT
 BEGIN:VEVENT
 UID:pebble-beach-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Pebble Beach Concours d'Elegance
@@ -118,8 +148,28 @@ DESCRIPTION:The finale of Monterey Car Week on the 18th fairway\, after a week o
 URL:https://www.pebblebeachconcours.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:salon-prive-2027@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270906
+SUMMARY:Salon Privé Concours
+LOCATION:Blenheim Palace\, Oxfordshire
+DESCRIPTION:Five days of concours in the grounds of Blenheim Palace\, including a Supercar Saturday. https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+URL:https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+END:VEVENT
+BEGIN:VEVENT
+UID:concours-of-elegance-2027@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Concours of Elegance
+LOCATION:Hampton Court Palace\, London
+DESCRIPTION:Around sixty of the world's rarest cars gathered in the Fountain Garden of Hampton Court Palace. https://concoursofelegance.co.uk/
+URL:https://concoursofelegance.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:goodwood-revival-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261026T060011Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270920
 SUMMARY:Goodwood Revival

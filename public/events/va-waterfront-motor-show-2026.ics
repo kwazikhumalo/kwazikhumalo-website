@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:va-waterfront-motor-show-2026@khumalo.co
+DTSTAMP:20261026T060011Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:V&A Waterfront Motor Show
+LOCATION:Silo District\, V&A Waterfront\, Cape Town
+DESCRIPTION:An annual one-day car show in the Silo District at the Waterfront. Recent editions have centred on classics from the 1950s to the 1970s. https://www.waterfront.co.za/events/va-waterfront-motor-show-2026-11-28
+URL:https://www.waterfront.co.za/events/va-waterfront-motor-show-2026-11-28
+END:VEVENT
+END:VCALENDAR
