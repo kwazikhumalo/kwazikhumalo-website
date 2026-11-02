@@ -39,7 +39,7 @@ test('only real browser push services are accepted', () => {
 test('subscribe stores the endpoint and chosen topics', async () => {
   const sb = fakeSupabase();
   const r = await handlePush({ action: 'subscribe', subscription: SUB, topics: ['news', 'events', 'bogus'] }, { env: ENV, ip: ip(), fetchImpl: sb.fetchImpl });
-  assert.equal(r.status, 200); assert.deepEqual(r.body.topics, ['news', 'intl', 'local']);
+  assert.equal(r.status, 200); assert.deepEqual(r.body.topics, ['news']);
   const post = sb.calls.find((c) => c.opts.method === 'POST');
   const row = JSON.parse(post.opts.body);
   assert.equal(row.endpoint, SUB.endpoint); assert.equal(row.client_id, null);

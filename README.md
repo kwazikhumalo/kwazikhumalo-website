@@ -156,16 +156,14 @@ tests/             backend unit tests and browser tests
 build.py           assembles pages; --preview writes single-file pages to preview/
 ```
 
-## App notifications and the events calendar
+## App notifications
 
-- **Calendar data:** `data/events.json`. Add an event, set `added` to today, run `python3 build.py`, and push. The build makes `/events`, `/events.json` and an add-to-calendar `.ics` file per event, and drops events once they have finished. Use `"tbc": true` with the first day of the month when only the month is known.
-- **Notifications:** visitors choose International events, Events in South Africa, Local motorsport and Khumalo news on `/events` or `/app`. Clients can also turn on commission updates in the portal.
-- **Automatic sends** (`netlify/functions/event-notices.mjs`, daily 08:00 Cape Town): "new on the calendar" within two days of `added`, a reminder seven days before, and the day before for South African events and local motorsport. Each notice is sent once (recorded in `event_notices`), at most 8 a day.
+- **Notifications:** visitors turn on Khumalo news on `/app` or in Settings. Clients can also turn on commission updates in the portal. (The events calendar and its daily reminders were retired in Nov 2026.)
 - **By hand:** staff can send a notification from the client portal (signed in, `is_staff`), at most 10 a day (`PUSH_DAILY_CAP`).
 - **Commission updates:** a Supabase database webhook on `commission_updates` INSERT calls `/api/push` with header `x-webhook-secret`.
 - **Setup:** run `supabase/push.sql`; set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `PUSH_WEBHOOK_SECRET` in Netlify.
 - **iPhone icon:** the original flat crest, `assets/brand/icon-apple-180.png` (renamed so phones don't reuse a cached copy). The glass version from `tools/glass_icon.py` is not used.
-- **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, Project A28, Atelier, Events, Menu) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.
+- **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, Project A28, Atelier, Journal, Settings) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.
 - **App navigation:** in the installed app, long pages are split into chapters (sections marked `data-ch="Name"` in `src/pages/*.html`), with a chapter bar, swipe left/right and a "Next" button. Pages that are not a tab get a Back button. The fifth tab is Settings (`src/pages/settings.html`): every page, notifications, appearance, account, contact, legal and company details. The website in a browser is unchanged.
 - **Reliability and security:** see `OPERATIONS.md`. Health check at `/api/health`; tests run on every pull request (`.github/workflows/checks.yml`); run `supabase/indexes.sql` once.
 

@@ -13,7 +13,7 @@ export async function health({ env = process.env, fetchImpl = fetch, now = new D
     const h = { apikey: env.SUPABASE_SERVICE_ROLE_KEY }; if (/^eyJ/.test(env.SUPABASE_SERVICE_ROLE_KEY)) h.Authorization = 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY;
     const t0 = Date.now();
     try {
-      const r = await resilient(fetchImpl, { timeout: 3000, retries: 1 })(url + '/rest/v1/event_notices?select=key&limit=1', { headers: h });
+      const r = await resilient(fetchImpl, { timeout: 3000, retries: 1 })(url + '/rest/v1/push_subscriptions?select=id&limit=1', { headers: h });
       checks.database = r.ok ? 'ok' : 'error';
     } catch { checks.database = 'unreachable'; }
     checks.databaseMs = Date.now() - t0;

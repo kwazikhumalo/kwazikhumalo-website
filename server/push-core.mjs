@@ -14,10 +14,9 @@ import { allow, originAllowed } from './guard.mjs';
 import { resilient } from './http.mjs';
 
 const DEFAULT_URL = 'https://tpftiiyswwlfqekqqrmm.supabase.co';
-const TOPICS = ['news', 'intl', 'local', 'motorsport', 'commission'];
-const PUBLIC_TOPICS = ['news', 'intl', 'local', 'motorsport'];
-/** Older app versions sent 'events' for all events. */
-const normTopics = (list) => [...new Set(list.flatMap((t) => (t === 'events' ? ['intl', 'local'] : [t])).filter((t) => TOPICS.includes(t)))];
+const TOPICS = ['news', 'commission'];
+const PUBLIC_TOPICS = ['news'];
+const normTopics = (list) => [...new Set(list.filter((t) => TOPICS.includes(t)))];
 const PUSH_HOSTS = [/(^|\.)fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/, /(^|\.)android\.googleapis\.com$/];
 
 const sbUrl = (env) => (env.SUPABASE_URL || DEFAULT_URL).replace(/\/$/, '');

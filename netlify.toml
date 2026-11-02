@@ -47,13 +47,13 @@
   to = "/sourcing"
   status = 301
 
-[[headers]]
-  for = "/events/*"
-  [headers.values]
-    Content-Type = "text/calendar; charset=utf-8"
+# The events calendar was retired (Nov 2026): old links go to the home page.
+[[redirects]]
+  from = "/events"
+  to = "/"
+  status = 301
 
-[[headers]]
-  for = "/events.ics"
-  [headers.values]
-    Content-Type = "text/calendar; charset=utf-8"
-    Cache-Control = "public, max-age=3600"
+[[redirects]]
+  from = "/events*"
+  to = "/"
+  status = 301

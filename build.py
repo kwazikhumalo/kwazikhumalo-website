@@ -44,85 +44,13 @@ NAV = [  # key, label, caption, href, menu image
     ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
     ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
     ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
-    ('events', 'Events', 'Concours, runs, racing', 'events.html', 'assets/a28/still-flank.jpg'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
 ]
 
-# ---------- Events calendar (data/events.json) ----------
 import datetime
-CATS = {'intl': 'International', 'local': 'South Africa', 'motorsport': 'Local motorsport'}
-COUNTRY = {'ZA': 'South Africa', 'CH': 'Switzerland', 'FR': 'France', 'US': 'United States', 'IT': 'Italy', 'GB': 'United Kingdom'}
-MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-def load_events():
-    evs = json.loads((ROOT / 'data' / 'events.json').read_text())['events']
-    today = datetime.date.today().isoformat()
-    def last(e):
-        if e.get('tbc'):  # whole month
-            y, m = int(e['start'][:4]), int(e['start'][5:7])
-            return (datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)).isoformat()
-        return e.get('end') or e['start']
-    for e in evs: e['last'] = last(e)
-    return sorted([e for e in evs if e['last'] >= today], key=lambda e: e['start'])
-
-def when(e):
-    a = datetime.date.fromisoformat(e['start'])
-    if e.get('tbc'): return f'{MONTHS[a.month - 1]} {a.year} · date to be confirmed'
-    b = datetime.date.fromisoformat(e.get('end') or e['start'])
-    if a == b: return f'{a.day} {MONTHS[a.month - 1]} {a.year}'
-    if (a.year, a.month) == (b.year, b.month): return f'{a.day}–{b.day} {MONTHS[a.month - 1]} {a.year}'
-    return f'{a.day} {MONTHS[a.month - 1]} – {b.day} {MONTHS[b.month - 1]} {b.year}'
-
-def events_html(evs):
-    out = []
-    for e in evs:
-        cats = ' '.join(e['cat'])
-        chips = ''.join(f'<span class="chip ev-{c}">{CATS[c]}</span>' for c in e['cat'])
-        a = datetime.date.fromisoformat(e['start'])
-        ics = '' if e.get('tbc') else f'<a class="link-arrow" href="events/{e["id"]}.ics" target="_blank" rel="noopener">Add to calendar</a>'
-        out.append(f'<li class="ev" data-cat="{cats}" data-last="{e["last"]}"><div class="ev-date" aria-hidden="true"><span class="num">{a.day if not e.get("tbc") else "—"}</span><span class="label">{MONTHS[a.month - 1][:3]} {a.year}</span></div>'
-                   f'<div class="ev-main"><div class="ev-chips">{chips}</div><h2 class="d-3">{html.escape(e["title"])}</h2>'
-                   f'<p class="label"><time datetime="{e["start"]}">{when(e)}</time> · {html.escape(e["place"])}{", " + COUNTRY[e["country"]] if e["country"] != "ZA" else ""}</p>'
-                   f'<p class="copy">{html.escape(e["blurb"])}</p><div class="ev-act"><a class="link-arrow" href="{html.escape(e["url"])}" rel="noopener">Organiser’s page</a>{ics}</div></div></li>')
-    return '<ol class="ev-list" id="evList">' + ''.join(out) + '</ol>'
-
-def events_ld(evs):
-    out = []
-    for e in evs:
-        if e.get('tbc'): continue
-        out.append({"@context": "https://schema.org", "@type": "Event", "name": e['title'], "startDate": e['start'], "endDate": e.get('end') or e['start'],
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
-                    "location": {"@type": "Place", "name": e['place'], "address": {"@type": "PostalAddress", "addressLocality": e['place'].split(', ')[-1], "addressCountry": e['country']}},
-                    "description": e['blurb'], "url": e['url']})
-    return out
-
-def write_event_files(evs):
-    d = PUB / 'events'; d.mkdir(exist_ok=True)
-    for f in d.glob('*.ics'): f.unlink()
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    esc = lambda t: t.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,')
-    for e in evs:
-        if e.get('tbc'): continue
-        end = (datetime.date.fromisoformat(e.get('end') or e['start']) + datetime.timedelta(days=1)).strftime('%Y%m%d')
-        ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Khumalo Automobiles//Events//EN', 'BEGIN:VEVENT', f'UID:{e["id"]}@khumalo.co', f'DTSTAMP:{stamp}',
-               f'DTSTART;VALUE=DATE:{e["start"].replace("-", "")}', f'DTEND;VALUE=DATE:{end}', f'SUMMARY:{esc(e["title"])}', f'LOCATION:{esc(e["place"])}',
-               f'DESCRIPTION:{esc(e["blurb"])} {e["url"]}', f'URL:{e["url"]}', 'END:VEVENT', 'END:VCALENDAR']
-        (d / f'{e["id"]}.ics').write_text('\r\n'.join(ics) + '\r\n')
-    vevents = []
-    for e in evs:
-        if e.get('tbc'): continue
-        end = (datetime.date.fromisoformat(e.get('end') or e['start']) + datetime.timedelta(days=1)).strftime('%Y%m%d')
-        vevents += ['BEGIN:VEVENT', f'UID:{e["id"]}@khumalo.co', f'DTSTAMP:{stamp}', f'DTSTART;VALUE=DATE:{e["start"].replace("-", "")}', f'DTEND;VALUE=DATE:{end}',
-                    f'SUMMARY:{esc(e["title"])}', f'LOCATION:{esc(e["place"])}', f'DESCRIPTION:{esc(e["blurb"])} {e["url"]}', f'URL:{e["url"]}', 'END:VEVENT']
-    feed = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Khumalo Automobiles//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-            'X-WR-CALNAME:Khumalo · Car events', 'X-WR-CALDESC:Concours\\, car weeks\\, South African car events and local motorsport, from khumalo.co',
-            'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'] + vevents + ['END:VCALENDAR']
-    (PUB / 'events.ics').write_text('\r\n'.join(feed) + '\r\n')
-    pub = [{k: e[k] for k in ('id', 'title', 'cat', 'start', 'end', 'tbc', 'place', 'country', 'url', 'added') if k in e} for e in evs]
-    (PUB / 'events.json').write_text(json.dumps({'updated': datetime.date.today().isoformat(), 'events': pub}, ensure_ascii=False, separators=(',', ':')))
 
 def explore_rows():
-    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h, _ in NAV] + [('events.html', 'Events', 'Concours, runs, racing')]
+    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h, _ in NAV]
     seen, out = set(), []
     for h, l, c in rows:
         if h in seen: continue
@@ -130,7 +58,7 @@ def explore_rows():
         out.append(f'        <li><a href="{h}"><span class="set-txt"><strong>{html.escape(l)}</strong><small>{html.escape(c)}</small></span></a></li>')
     return '\n'.join(out)
 
-TAB_ROOTS = ('home', 'a28', 'atelier', 'events', 'settings')  # pages with their own tab in the app (no Back button)
+TAB_ROOTS = ('home', 'a28', 'atelier', 'journal', 'settings')  # pages with their own tab in the app (no Back button)
 
 def partial(name):
     return (SRC / 'partials' / name).read_text()
@@ -155,7 +83,6 @@ def faq_html(meta):
 
 def jsonld(meta):
     out = list(meta.get('schema', []))
-    if meta.get('events'): out += events_ld(load_events())
     if meta.get('faq'):
         out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
@@ -214,8 +141,7 @@ def render(page):
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
         '{{explore_rows}}': explore_rows(),
-        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'events', 'settings')},
-        '{{events}}': events_html(load_events()) if '{{events}}' in body else '',
+        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'journal', 'settings')},
     }
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -228,7 +154,6 @@ def render(page):
 
 def build():
     pages = sorted((SRC / 'pages').glob('*.html'))
-    write_event_files(load_events())
     urls = []
     for p in pages:
         out, meta = render(p)

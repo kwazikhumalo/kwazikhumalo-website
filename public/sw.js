@@ -4,8 +4,8 @@
    then to the offline page. The app's tab pages are saved on install.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, films (streamed), and anything on another domain. */
-const VERSION = 'kh-v7';
-const PAGES = ['/index.html', '/a28.html', '/atelier.html', '/events.html', '/settings.html', '/engineering.html', '/marque.html', '/sourcing.html', '/enquire.html', '/journal.html'];
+const VERSION = 'kh-v8';
+const PAGES = ['/index.html', '/a28.html', '/atelier.html', '/settings.html', '/engineering.html', '/marque.html', '/sourcing.html', '/enquire.html', '/journal.html'];
 const FRESH = 24 * 3600 * 1000;
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
   '/fonts/bodoni-moda-latin-400-normal.woff2', '/fonts/bodoni-moda-latin-400-italic.woff2', '/fonts/montserrat-latin-400-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2',
