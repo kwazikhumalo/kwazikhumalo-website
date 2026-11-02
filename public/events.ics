@@ -8,18 +8,8 @@ X-WR-CALDESC:Concours\, car weeks\, South African car events and local motorspor
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:killarney-motor-show-2026@khumalo.co
-DTSTAMP:20261020T213001Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:Killarney Motor Show
-LOCATION:Killarney International Raceway\, Cape Town
-DESCRIPTION:Cape Town's big family motoring day: classic and custom car displays\, the Cobra Club National Concours\, drift and passenger rides\, and laps of the circuit. https://www.capetownmagazine.com/motor-show
-URL:https://www.capetownmagazine.com/motor-show
-END:VEVENT
-BEGIN:VEVENT
 UID:nine-hours-of-kyalami-2026@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261115
 SUMMARY:Nine Hours of Kyalami
@@ -28,8 +18,38 @@ DESCRIPTION:The season finale of the Southern African Endurance Series: GT cars 
 URL:https://www.kyalamigrandprixcircuit.com/event/nine-hours-of-kyalami/
 END:VEVENT
 BEGIN:VEVENT
+UID:tannery-car-show-2026@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:Tannery Car Show
+LOCATION:The Tannery\, Wellington
+DESCRIPTION:A one-day show of classic\, custom and modern cars at the old tannery in Wellington\, in the Boland. https://tannerycars.co.za/
+URL:https://tannerycars.co.za/
+END:VEVENT
+BEGIN:VEVENT
+UID:cape-town-classic-car-show-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:Cape Town Classic Car and Bike Show
+LOCATION:Timour Hall Villa\, Plumstead\, Cape Town
+DESCRIPTION:A weekend of modern and vintage classics\, motorcycles and an autojumble in Cape Town's southern suburbs. https://www.classiccarandbikeshow.co.za/
+URL:https://www.classiccarandbikeshow.co.za/
+END:VEVENT
+BEGIN:VEVENT
+UID:rm-sothebys-arizona-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270130
+SUMMARY:RM Sotheby's Arizona
+LOCATION:Phoenix\, Arizona
+DESCRIPTION:RM Sotheby's opening sale of the collector-car year\, held during the Arizona auction week. https://rmsothebys.com/
+URL:https://rmsothebys.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:the-ice-st-moritz-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
 SUMMARY:The I.C.E. St. Moritz
@@ -39,7 +59,7 @@ URL:https://www.stmoritz.com/en/directory/events/the-ice-st-moritz-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:retromobile-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270208
 SUMMARY:Rétromobile
@@ -48,8 +68,48 @@ DESCRIPTION:Paris in February: the great collectors' show of the European winter
 URL:https://www.retromobile.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:rm-sothebys-paris-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:RM Sotheby's Paris
+LOCATION:Paris
+DESCRIPTION:RM Sotheby's evening sale in Paris on the opening day of Rétromobile. https://rmsothebys.com/
+URL:https://rmsothebys.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gooding-christies-paris-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Gooding Christie's Rétromobile Paris Auction
+LOCATION:Paris
+DESCRIPTION:Gooding Christie's sale in Paris during Rétromobile week. https://www.goodingco.com/
+URL:https://www.goodingco.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cape-grand-prix-revival-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Cape Grand Prix Revival
+LOCATION:Killarney International Raceway\, Cape Town
+DESCRIPTION:A historic race weekend marking 80 years of motor racing at Killarney\, with classic single-seaters\, saloons and superbikes from the circuit's grand prix era. https://wpmc.co.za/upcoming-events/
+URL:https://wpmc.co.za/upcoming-events/
+END:VEVENT
+BEGIN:VEVENT
+UID:gooding-christies-amelia-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270306
+SUMMARY:Gooding Christie's Amelia Island Auctions
+LOCATION:Amelia Island\, Florida
+DESCRIPTION:Gooding Christie's two-day sale held alongside The Amelia concours weekend. https://www.goodingco.com/
+URL:https://www.goodingco.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:the-amelia-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270308
 SUMMARY:The Amelia
@@ -59,7 +119,7 @@ URL:https://ameliaconcours.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:cape-1000-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270326
 SUMMARY:The Cape 1000
@@ -68,8 +128,28 @@ DESCRIPTION:A six-day rally of classic and modern high-performance cars over the
 URL:https://cape1000.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:goodwood-members-meeting-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Goodwood 84th Members' Meeting
+LOCATION:Goodwood Motor Circuit\, West Sussex
+DESCRIPTION:Goodwood's spring weekend of historic racing and demonstrations\, open to members and their guests. https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-dates-revealed/
+URL:https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-dates-revealed/
+END:VEVENT
+BEGIN:VEVENT
+UID:salon-prive-london-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270418
+SUMMARY:Salon Privé London
+LOCATION:London
+DESCRIPTION:Salon Privé's spring event in London\, with a curated display of collector and new cars. https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+URL:https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+END:VEVENT
+BEGIN:VEVENT
 UID:simola-hillclimb-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270503
 SUMMARY:Simola Hillclimb
@@ -79,7 +159,7 @@ URL:https://www.speedfestival.co.za/
 END:VEVENT
 BEGIN:VEVENT
 UID:villa-deste-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270524
 SUMMARY:Concorso d'Eleganza Villa d'Este
@@ -88,8 +168,18 @@ DESCRIPTION:The oldest and most refined of the concours\, on the shore of Lake C
 URL:https://www.concorsodeleganzavilladeste.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:london-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270611
+SUMMARY:London Concours
+LOCATION:Honourable Artillery Company\, City of London
+DESCRIPTION:A concours in the grounds of the Honourable Artillery Company\, in the middle of the City of London. https://londonconcours.co.uk/
+URL:https://londonconcours.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:heveningham-concours-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270628
 SUMMARY:Heveningham Concours
@@ -98,8 +188,18 @@ DESCRIPTION:An English country-house concours and festival of cars\, set in a Ge
 URL:https://heveninghamconcours.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:le-mans-classic-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270705
+SUMMARY:Le Mans Classic
+LOCATION:Circuit de la Sarthe\, Le Mans
+DESCRIPTION:Historic endurance racing on the full Le Mans circuit\, with grids covering the race's history and a large club car display. https://www.lemansclassic.com/en/
+URL:https://www.lemansclassic.com/en/
+END:VEVENT
+BEGIN:VEVENT
 UID:goodwood-fos-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
 SUMMARY:Goodwood Festival of Speed
@@ -108,8 +208,18 @@ DESCRIPTION:The world's great garden party of speed: hypercars\, racing cars and
 URL:https://www.goodwood.com/motorsport/festival-of-speed/
 END:VEVENT
 BEGIN:VEVENT
+UID:pebble-beach-auctions-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270815
+SUMMARY:Gooding Christie's Pebble Beach Auctions
+LOCATION:Pebble Beach\, California
+DESCRIPTION:The official auction of the Pebble Beach Concours\, held during Monterey Car Week. https://www.pebblebeachconcours.net/event-calendar/
+URL:https://www.pebblebeachconcours.net/event-calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:pebble-beach-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Pebble Beach Concours d'Elegance
@@ -118,13 +228,53 @@ DESCRIPTION:The finale of Monterey Car Week on the 18th fairway\, after a week o
 URL:https://www.pebblebeachconcours.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:festival-of-motoring-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:Festival of Motoring
+LOCATION:Kyalami Grand Prix Circuit\, Midrand
+DESCRIPTION:South Africa's main motor show\, with manufacturer displays\, test drives on the circuit and ride-alongs. https://festivalofmotoring.za.messefrankfurt.com/johannesburg/en.html
+URL:https://festivalofmotoring.za.messefrankfurt.com/johannesburg/en.html
+END:VEVENT
+BEGIN:VEVENT
+UID:salon-prive-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270906
+SUMMARY:Salon Privé Concours
+LOCATION:Blenheim Palace\, Woodstock
+DESCRIPTION:A concours d'elegance and display of new and collector cars in the grounds of Blenheim Palace. https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+URL:https://www.salonpriveconcours.com/news/salon-prive-announces-2027-dates-following-new-format-concours-that-named-two-best-of-show-winners/
+END:VEVENT
+BEGIN:VEVENT
+UID:hampton-court-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Concours of Elegance Hampton Court
+LOCATION:Hampton Court Palace\, London
+DESCRIPTION:Around sixty of the world's rarest cars shown in the gardens of Hampton Court Palace. https://concoursofelegance.co.uk/tickets/
+URL:https://concoursofelegance.co.uk/tickets/
+END:VEVENT
+BEGIN:VEVENT
 UID:goodwood-revival-2027@khumalo.co
-DTSTAMP:20261020T213001Z
+DTSTAMP:20261102T055754Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270920
 SUMMARY:Goodwood Revival
 LOCATION:Goodwood Motor Circuit\, West Sussex
 DESCRIPTION:Historic racing in period dress at the Goodwood circuit\, with the paddock and grandstands turned back to the 1950s and 60s. https://www.goodwood.com/motorsport/goodwood-revival/
 URL:https://www.goodwood.com/motorsport/goodwood-revival/
+END:VEVENT
+BEGIN:VEVENT
+UID:audrain-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271004
+SUMMARY:Audrain Newport Concours & Motor Week
+LOCATION:Newport\, Rhode Island
+DESCRIPTION:A week of rallies\, gatherings and a concours in Newport\, finishing on the lawns of the town's Gilded Age mansions. https://www.audrainconcours.com/
+URL:https://www.audrainconcours.com/
 END:VEVENT
 END:VCALENDAR

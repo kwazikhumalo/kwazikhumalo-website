@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:tannery-car-show-2026@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:Tannery Car Show
+LOCATION:The Tannery\, Wellington
+DESCRIPTION:A one-day show of classic\, custom and modern cars at the old tannery in Wellington\, in the Boland. https://tannerycars.co.za/
+URL:https://tannerycars.co.za/
+END:VEVENT
+END:VCALENDAR

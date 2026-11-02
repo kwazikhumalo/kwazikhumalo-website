@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:pebble-beach-auctions-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270815
+SUMMARY:Gooding Christie's Pebble Beach Auctions
+LOCATION:Pebble Beach\, California
+DESCRIPTION:The official auction of the Pebble Beach Concours\, held during Monterey Car Week. https://www.pebblebeachconcours.net/event-calendar/
+URL:https://www.pebblebeachconcours.net/event-calendar/
+END:VEVENT
+END:VCALENDAR

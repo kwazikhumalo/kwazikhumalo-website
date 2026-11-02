@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:rm-sothebys-arizona-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270130
+SUMMARY:RM Sotheby's Arizona
+LOCATION:Phoenix\, Arizona
+DESCRIPTION:RM Sotheby's opening sale of the collector-car year\, held during the Arizona auction week. https://rmsothebys.com/
+URL:https://rmsothebys.com/
+END:VEVENT
+END:VCALENDAR

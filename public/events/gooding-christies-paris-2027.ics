@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:gooding-christies-paris-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Gooding Christie's Rétromobile Paris Auction
+LOCATION:Paris
+DESCRIPTION:Gooding Christie's sale in Paris during Rétromobile week. https://www.goodingco.com/
+URL:https://www.goodingco.com/
+END:VEVENT
+END:VCALENDAR

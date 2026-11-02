@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:gooding-christies-amelia-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270306
+SUMMARY:Gooding Christie's Amelia Island Auctions
+LOCATION:Amelia Island\, Florida
+DESCRIPTION:Gooding Christie's two-day sale held alongside The Amelia concours weekend. https://www.goodingco.com/
+URL:https://www.goodingco.com/
+END:VEVENT
+END:VCALENDAR

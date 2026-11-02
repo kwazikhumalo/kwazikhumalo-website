@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:rm-sothebys-paris-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:RM Sotheby's Paris
+LOCATION:Paris
+DESCRIPTION:RM Sotheby's evening sale in Paris on the opening day of Rétromobile. https://rmsothebys.com/
+URL:https://rmsothebys.com/
+END:VEVENT
+END:VCALENDAR

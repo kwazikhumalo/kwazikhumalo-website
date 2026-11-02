@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:le-mans-classic-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270705
+SUMMARY:Le Mans Classic
+LOCATION:Circuit de la Sarthe\, Le Mans
+DESCRIPTION:Historic endurance racing on the full Le Mans circuit\, with grids covering the race's history and a large club car display. https://www.lemansclassic.com/en/
+URL:https://www.lemansclassic.com/en/
+END:VEVENT
+END:VCALENDAR

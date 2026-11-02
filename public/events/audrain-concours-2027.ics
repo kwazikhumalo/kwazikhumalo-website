@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:audrain-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271004
+SUMMARY:Audrain Newport Concours & Motor Week
+LOCATION:Newport\, Rhode Island
+DESCRIPTION:A week of rallies\, gatherings and a concours in Newport\, finishing on the lawns of the town's Gilded Age mansions. https://www.audrainconcours.com/
+URL:https://www.audrainconcours.com/
+END:VEVENT
+END:VCALENDAR

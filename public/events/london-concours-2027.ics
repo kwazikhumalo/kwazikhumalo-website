@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:london-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270611
+SUMMARY:London Concours
+LOCATION:Honourable Artillery Company\, City of London
+DESCRIPTION:A concours in the grounds of the Honourable Artillery Company\, in the middle of the City of London. https://londonconcours.co.uk/
+URL:https://londonconcours.co.uk/
+END:VEVENT
+END:VCALENDAR

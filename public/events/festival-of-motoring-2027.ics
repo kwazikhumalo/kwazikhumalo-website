@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:festival-of-motoring-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:Festival of Motoring
+LOCATION:Kyalami Grand Prix Circuit\, Midrand
+DESCRIPTION:South Africa's main motor show\, with manufacturer displays\, test drives on the circuit and ride-alongs. https://festivalofmotoring.za.messefrankfurt.com/johannesburg/en.html
+URL:https://festivalofmotoring.za.messefrankfurt.com/johannesburg/en.html
+END:VEVENT
+END:VCALENDAR

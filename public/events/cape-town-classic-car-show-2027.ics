@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:cape-town-classic-car-show-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:Cape Town Classic Car and Bike Show
+LOCATION:Timour Hall Villa\, Plumstead\, Cape Town
+DESCRIPTION:A weekend of modern and vintage classics\, motorcycles and an autojumble in Cape Town's southern suburbs. https://www.classiccarandbikeshow.co.za/
+URL:https://www.classiccarandbikeshow.co.za/
+END:VEVENT
+END:VCALENDAR

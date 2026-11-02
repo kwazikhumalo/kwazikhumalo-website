@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:goodwood-members-meeting-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Goodwood 84th Members' Meeting
+LOCATION:Goodwood Motor Circuit\, West Sussex
+DESCRIPTION:Goodwood's spring weekend of historic racing and demonstrations\, open to members and their guests. https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-dates-revealed/
+URL:https://www.goodwood.com/grr/event-coverage/members-meeting/84mm-dates-revealed/
+END:VEVENT
+END:VCALENDAR

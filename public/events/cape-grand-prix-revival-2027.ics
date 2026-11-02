@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:cape-grand-prix-revival-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Cape Grand Prix Revival
+LOCATION:Killarney International Raceway\, Cape Town
+DESCRIPTION:A historic race weekend marking 80 years of motor racing at Killarney\, with classic single-seaters\, saloons and superbikes from the circuit's grand prix era. https://wpmc.co.za/upcoming-events/
+URL:https://wpmc.co.za/upcoming-events/
+END:VEVENT
+END:VCALENDAR

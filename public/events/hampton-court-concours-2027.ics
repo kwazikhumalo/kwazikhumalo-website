@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Khumalo Automobiles//Events//EN
+BEGIN:VEVENT
+UID:hampton-court-concours-2027@khumalo.co
+DTSTAMP:20261102T055754Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Concours of Elegance Hampton Court
+LOCATION:Hampton Court Palace\, London
+DESCRIPTION:Around sixty of the world's rarest cars shown in the gardens of Hampton Court Palace. https://concoursofelegance.co.uk/tickets/
+URL:https://concoursofelegance.co.uk/tickets/
+END:VEVENT
+END:VCALENDAR
