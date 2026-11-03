@@ -39,7 +39,7 @@
 
 [[redirects]]
   from = "/acquisition"
-  to = "/sourcing"
+  to = "/"
   status = 301
 
 [[redirects]]
@@ -47,13 +47,95 @@
   to = "/sourcing"
   status = 301
 
-[[headers]]
-  for = "/events/*"
-  [headers.values]
-    Content-Type = "text/calendar; charset=utf-8"
+# The events calendar was retired (Nov 2026): old links go to the home page.
+[[redirects]]
+  from = "/events"
+  to = "/"
+  status = 301
 
-[[headers]]
-  for = "/events.ics"
-  [headers.values]
-    Content-Type = "text/calendar; charset=utf-8"
-    Cache-Control = "public, max-age=3600"
+[[redirects]]
+  from = "/events*"
+  to = "/"
+  status = 301
+
+# Pages retired in the Nov 2026 cleanup (no car imagery until the new designs; sourcing and eSports removed).
+
+[[redirects]]
+  from = "/a28"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/a28.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/atelier"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/atelier.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/engineering"
+  to = "/marque"
+  status = 301
+
+[[redirects]]
+  from = "/engineering.html"
+  to = "/marque"
+  status = 301
+
+[[redirects]]
+  from = "/sourcing"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sourcing.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/esports"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/esports.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/journal-a28"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/journal-sourcing"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/journal-esports"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/assets/a28/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/assets/film/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/assets/models/*"
+  to = "/"
+  status = 301

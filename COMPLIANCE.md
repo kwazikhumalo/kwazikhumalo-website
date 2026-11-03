@@ -20,7 +20,7 @@ No website can be guaranteed free of legal risk. What follows is what applies to
 | Law | Status |
 |---|---|
 | **ECTA s43** (South Africa) | Business details on the Terms page: registered name, registration number 2025/568081/07, director, email, Information Officer. **Still needed:** physical address and address for legal notices; phone number if you want one shown. |
-| **Consumer Protection Act** (South Africa) | No sales or payments on the site, no unsupported claims, concept/render disclaimers, no fake reviews. Complaints route via MIOSA for sourcing and restoration. |
+| **Consumer Protection Act** (South Africa) | No sales or payments on the site, no unsupported claims, no images or specifications of an unrevealed car, no fake reviews. Complaints route via MIOSA for sourcing and restoration. |
 | **EU/UK consumer law** (distance selling) | Not triggered: nothing is sold online. Terms keep foreign consumers' mandatory rights. |
 | **Advertising standards** (ARB in SA, FTC in the US) | Claims are marked "planned" or "concept"; no performance figures until measured. Keep it that way. |
 
@@ -47,8 +47,8 @@ Done on the website: HTTPS only (HSTS), a strict Content Security Policy, no thi
 | **Database limits** | `supabase/guard.sql` (run once) | Newsletter: at most 30 sign-ups per 10 minutes and 300 a day; saved builds: 50 per client, 20 an hour. Applies even if someone calls the database directly. |
 | **Sign-in limits** | Supabase → Authentication → Rate Limits | Set "emails sent per hour" to about 30 and keep the default OTP limits. Sign-ups are off (invitation only). |
 | **Spend caps** | Your accounts | Netlify free and Supabase free plans pause instead of billing; Resend free has hard daily/monthly caps. If you upgrade, keep Supabase's "Spend cap" on and set Netlify usage alerts. Turn on two-factor sign-in everywhere. |
-| **App notifications** | `server/push-core.mjs`, `server/events-core.mjs` | Opt-in only, per topic; 10 sign-ups per 10 minutes per visitor; staff sends capped at 10 a day; automatic event notices capped at 8 a day and never repeated; only real browser push services accepted; expired subscriptions deleted. Web Push itself is free. |
-| **Bandwidth** | Site | Films load only when played (the home film is desktop-only and skipped on data saver); images compressed; the installed app caches files so repeat visits use less data. |
+| **App notifications** | `server/push-core.mjs` | Opt-in only, per topic; 10 sign-ups per 10 minutes per visitor; staff sends capped at 10 a day; automatic event notices capped at 8 a day and never repeated; only real browser push services accepted; expired subscriptions deleted. Web Push itself is free. |
+| **Bandwidth** | Site | A text-led site with no films or 3D models; images compressed; the installed app caches files so repeat visits use less data. |
 
 ## SOC 2, AICPA SOC and ISO 27001
 
@@ -60,8 +60,7 @@ These are **certifications of a whole organisation**, not features of a website.
 
 ## Other
 
-- **Intellectual property:** register the KHUMALO name and crest as trade marks with CIPC (and WIPO/Madrid for other countries before selling there). Keep licences for the AI tools used to make renders, film, music and the 3D model.
-- **Trade mark notice:** game screenshots on the eSports page show other manufacturers' cars; a notice is in place.
+- **Intellectual property:** register the KHUMALO name and wordmark as trade marks with CIPC (and WIPO/Madrid for other countries before selling there). Keep licences for the AI tools used to make renders, film, music and the 3D model.
 - **Records:** keep consent records for newsletter subscribers (the database stores them).
 
 ## Engineering safety nets

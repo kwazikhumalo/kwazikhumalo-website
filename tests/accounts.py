@@ -50,24 +50,16 @@ async def main():
             # portal signed out
             await pg.goto(BASE + 'portal.html'); await pg.wait_for_timeout(500)
             check(f'{dev} portal asks to sign in when signed out', await pg.is_visible('#pOut') and not await pg.is_visible('#pIn'))
-            # atelier: save button hidden for ordinary visitors, and the client library is not loaded
-            await pg.goto(BASE + 'atelier.html'); await pg.wait_for_timeout(800)
-            check(f'{dev} atelier hides account save when signed out', not await pg.is_visible('#atSaveAcct'))
-            check(f'{dev} atelier does not load sign-in code for visitors', await pg.evaluate('!window.supabase'))
+            # ordinary pages never load the sign-in code
+            await pg.goto(BASE + 'marque.html'); await pg.wait_for_timeout(800)
+            check(f'{dev} public pages do not load sign-in code', await pg.evaluate('!window.supabase'))
             # signed in
             await ctx.add_init_script("try{localStorage.setItem('kh.session','x')}catch(e){}; window.__sb={user:{id:'u-1',email:'client@example.com'},otp:[],inserted:[],deleted:[]};")
             await pg.goto(BASE + 'portal.html'); await pg.wait_for_timeout(600)
             check(f'{dev} portal shows client', await pg.is_visible('#pIn') and (await pg.inner_text('#pName')) == 'Thandi M')
-            check(f'{dev} portal lists builds', 'KHA28-214000' in await pg.inner_text('#pBuilds'))
+            check(f'{dev} portal has no saved-builds section', await pg.locator('#pBuilds').count() == 0)
             txt = await pg.inner_text('#pComms')
             check(f'{dev} portal shows commission and updates as text', 'bodywork' in txt.lower() and 'Monocoque <b>cured</b>.' in txt, txt[:120])
-            await pg.click('#pBuilds .text-btn'); await pg.wait_for_timeout(300)
-            check(f'{dev} portal removes build', await pg.evaluate('window.__sb.deleted[0]') == 'b1' and await pg.is_visible('#pBuildsNone'))
-            await pg.goto(BASE + 'atelier.html#cfg-KHA28-214000'); await pg.wait_for_timeout(900)
-            check(f'{dev} atelier offers account save when signed in', await pg.is_visible('#atSaveAcct'))
-            await pg.click('#atSaveAcct'); await pg.wait_for_timeout(500)
-            st = await pg.inner_text('#atStatus')
-            check(f'{dev} atelier saves build to account', 'saved kha28-214000' in st.lower() and await pg.evaluate("window.__sb.inserted[0].code") == 'KHA28-214000', st)
             await pg.goto(BASE + 'portal.html'); await pg.wait_for_timeout(500)
             async with pg.expect_navigation(url='**/signin.html') as nav:
                 await pg.click('#pSignOut')

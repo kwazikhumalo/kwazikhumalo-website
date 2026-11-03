@@ -12,10 +12,9 @@ import { resilient } from './http.mjs';
 import { createHash } from 'node:crypto';
 
 const TYPES = {
-  commission: 'Project A28', configuration: 'Atelier build', viewing: 'Private presentation',
-  sourcing: 'Vehicle sourcing', restoration: 'Restoration', general: 'General'
+  commission: 'Our first car', viewing: 'Private presentation', restoration: 'Restoration', general: 'General'
 };
-const LIMITS = { name: 120, email: 200, phone: 40, country: 80, vehicle: 160, years: 60, specification: 400, budget: 40, timeline: 40, message: 4000, build: 20, buildSummary: 600, listing: 80, page: 80 };
+const LIMITS = { name: 120, email: 200, phone: 40, country: 80, message: 4000, page: 80 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
@@ -26,14 +25,12 @@ export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { error: 'invalid_body' };
   const d = {};
   for (const [k, max] of Object.entries(LIMITS)) if (input[k] != null) d[k] = clean(input[k], max);
-  const t = input.type === 'acquisition' ? 'sourcing' : input.type;
+  const t = input.type;
   d.type = TYPES[t] ? t : 'general';
   const errors = [];
   if (!d.name) errors.push('name');
   if (!d.email || !EMAIL_RE.test(d.email)) errors.push('email');
   if (input.consent !== true) errors.push('consent');
-  if (d.type === 'sourcing' && !d.vehicle) errors.push('vehicle');
-  if (d.build && !/^KHA28-[0-9A-Z]{6}$/i.test(d.build)) delete d.build;
   return errors.length ? { error: 'validation', fields: errors } : { data: d };
 }
 
@@ -43,8 +40,7 @@ export function isBot(input) {
 
 export function compose(d, reference) {
   const rows = [['Enquiry', TYPES[d.type]], ['Reference', reference], ['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Country', d.country],
-    ['Atelier build', d.build], ['Build', d.buildSummary], ['Listing', d.listing], ['Vehicle', d.vehicle], ['Years', d.years],
-    ['Specification', d.specification], ['Budget', d.budget], ['Timeline', d.timeline]].filter(([, v]) => v);
+  ].filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + (d.message ? `\n\n${d.message}` : '') + `\n\nSent from khumalo.co${d.page || ''}`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#151614"><h2 style="font-weight:400">${esc(TYPES[d.type])} enquiry</h2><table cellpadding="6" style="border-collapse:collapse">` +
     rows.map(([k, v]) => `<tr><td style="color:#6b675f;vertical-align:top">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') +

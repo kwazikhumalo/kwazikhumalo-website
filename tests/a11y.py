@@ -3,7 +3,7 @@ import asyncio, json, sys, collections
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 AXE = open('/home/claude/vendor/node_modules/axe-core/axe.min.js').read()
-PAGES = ['index','a28','engineering','atelier','marque','sourcing','client-services','esports','enquire','privacy','cookies','terms','refunds','404','events','app','settings']
+PAGES = ['index','marque','client-services','journal','journal-drawn-by-hand','journal-new-site','enquire','privacy','cookies','terms','refunds','accessibility','404','app','settings']
 async def main():
     found = collections.defaultdict(list); hosts = set(); cookies = []
     async with async_playwright() as p:

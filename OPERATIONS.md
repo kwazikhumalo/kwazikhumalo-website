@@ -16,7 +16,7 @@ These 111 items are engineering practices, not laws. Many were invented for larg
 | Part | What it is |
 |---|---|
 | Pages | Plain HTML, CSS and JavaScript built by `build.py`, served from Netlify's global CDN. The app is the same site, installed (PWA). |
-| Server functions | `/api/enquiry`, `/api/challenge`, `/api/push`, `/api/health`, plus `event-notices`, a daily scheduled job. Code is in `server/`. |
+| Server functions | `/api/enquiry`, `/api/challenge`, `/api/push` and `/api/health`. Code is in `server/`. |
 | Database and sign-in | Supabase (Postgres) with row-level security. Clients sign in with an emailed link. |
 | Email | Resend sends enquiry emails. Outlook is the inbox. |
 | Code and releases | GitHub (`KwaziKhumalo/khumalo-website`). Every merge to `main` deploys automatically on Netlify. |
@@ -49,17 +49,17 @@ These 111 items are engineering practices, not laws. Many were invented for larg
 | # | Item | Status | How it is handled |
 |---|---|---|---|
 | 10 | Circuit breakers | Not needed | With so few outgoing calls, timeouts plus capped retries do the same job. If a provider is down, the visitor gets a clear "try again" message instead of a hang. |
-| 11 | Timeouts | Added | Every call to Supabase, Resend, the events feed and push services times out after 8 seconds (`server/http.mjs`). |
+| 11 | Timeouts | Added | Every call to Supabase, Resend and push services times out after 8 seconds (`server/http.mjs`). |
 | 12 | Retries | Added | Up to 2 retries, only for network errors and 429/502/503/504, and only for requests that are safe to repeat. |
 | 13 | Exponential backoff | Added | Waits of 0.3 s, then 0.6 s, plus random jitter, and the provider's `Retry-After` is honoured. |
-| 14 | Idempotency | Added | Each enquiry email carries an `Idempotency-Key`, so a double tap sends one email. Each CAPTCHA puzzle works once. Notification sign-ups are upserts. Each event notice is claimed in `event_notices` before sending, so it goes out once. |
+| 14 | Idempotency | Added | Each enquiry email carries an `Idempotency-Key`, so a double tap sends one email. Each CAPTCHA puzzle works once. Notification sign-ups are upserts. |
 | 15 | Message queues | Not needed | Nothing needs queuing at this volume. Database webhooks and the daily job cover the background work. |
 | 16 | Pub/Sub | In place | App notifications are publish/subscribe by topic: international, South Africa, local motorsport, news and commission. |
 | 17 | Event-driven architecture | In place | A new commission update in the database fires a webhook, which notifies that client's phone. |
 | 18 | Distributed transactions | Not needed | No operation writes to two systems that must succeed or fail together. |
 | 19 | Saga pattern | Not needed | Same reason: no multi-step, multi-service transactions. |
 | 20 | Dead letter queues | Not needed | No queue. Failed deliveries are counted in the function logs, and expired phones are removed automatically. |
-| 21 | Cron jobs | In place | `event-notices` runs daily at 08:00 Cape Town time. The weekly "events finder" task opens a pull request for review. |
+| 21 | Cron jobs | Not needed | No scheduled jobs since the events calendar was retired. Netlify's scheduler is there if one is needed. |
 | 22 | WebSockets | Not needed | Nothing on the site needs a live two-way connection. Web Push delivers notifications instead. |
 | 23 | Long polling | Not needed | Same reason. |
 | 24 | Server-sent events | Not needed | Same reason. |
@@ -68,7 +68,7 @@ These 111 items are engineering practices, not laws. Many were invented for larg
 | 35 | Eventual consistency | In place | The app may show a saved page for up to a day while it fetches the new one in the background. The portal always reads live data. |
 | 36 | Optimistic locking | Not needed | Clients only edit their own saved builds, and only staff post commission updates, so there are no simultaneous edits to the same record. |
 | 37 | Pessimistic locking | Not needed | Same reason. |
-| 38 | Distributed locks | In place | The `event_notices` primary key acts as a lock: the first run to claim a notice sends it, and any other run skips it. |
+| 38 | Distributed locks | Not needed | No scheduled jobs run, so nothing can run twice at once. |
 | 39 | Race conditions | In place | Notices are claimed before sending, CAPTCHA puzzles are single-use, upserts replace check-then-insert, and the database enforces uniqueness. |
 | 40 | Deadlocks | Not needed | No code takes several locks at once. |
 | 41 | Memory leaks | In place | Functions are short-lived, and the in-memory rate-limit and puzzle stores are pruned (`guard.mjs`). |
@@ -168,7 +168,7 @@ These 111 items are engineering practices, not laws. Many were invented for larg
 |---|---|---|
 | Site down or old version showing | Netlify → Deploys | Re-publish the last good deploy (rollback). If the latest deploy failed, open its log. |
 | Enquiry form says "not sent" | `/api/health` → `email`; Resend dashboard | Check that `RESEND_API_KEY` is set and the domain is still verified, then trigger a deploy. |
-| Notifications not arriving | `/api/health` → `notifications`, `database`; Netlify function logs for `push` and `event-notices` | Check the VAPID keys and `SUPABASE_SERVICE_ROLE_KEY`. On iPhone, the app must be installed (iOS 16.4+). |
+| Notifications not arriving | `/api/health` → `notifications`, `database`; Netlify function logs for `push` | Check the VAPID keys and `SUPABASE_SERVICE_ROLE_KEY`. On iPhone, the app must be installed (iOS 16.4+). |
 | A key was exposed | Which key? | Rotate it at the provider (Supabase, Resend), update Netlify's environment variables, and redeploy. VAPID keys: generate new ones; subscribers will need to turn notifications on again. |
 | Flood of spam enquiries | Resend dashboard, function logs | Lower `ENQUIRY_DAILY_CAP` in Netlify and redeploy. The CAPTCHA and rate limits already apply. |
 | Database problem | Supabase dashboard → Logs | Restore from your latest export. If needed, contact Supabase support. |
