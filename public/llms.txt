@@ -1,16 +1,11 @@
 # Khumalo
 
-> Khumalo (Khumalo Automobiles Pty Ltd, registration 2025/568081/07) is a South African car company in Cape Town. It is developing its first hand-built hypercar, designed by founder Kwazi Khumalo; Project A28, shown on the website, is its early design study, sources vehicles for clients in South Africa and abroad, restores clients' cars, and runs the Khumalo eSports sim-racing team. Project A28, as shown, is an early design study that expresses the Khumalo philosophy, not the final car: the final car will differ in design, engine and specification and will be revealed in person. Nothing shown is a final specification. Nothing is sold or paid for on the website.
+> Khumalo (Khumalo Automobiles Pty Ltd, registration 2025/568081/07) is a South African car company in Cape Town, founded by Kwazi Khumalo. Its first hand-built hypercar is in development, drawn by hand, and will be revealed in person; no images or specifications of it are published yet. Khumalo also restores clients' cars and gives private presentations by appointment. Nothing is sold or paid for on the website.
 
 ## Main pages
-- [Project A28](https://khumalo.co/a28): the early design study, studio views and the thinking behind it (not the final car)
-- [Engineering](https://khumalo.co/engineering): the principles behind each system, as explored in the A28 design study
-- [The Atelier](https://khumalo.co/atelier): configure paint, metal, leather and more; produces a build code
-- [Vehicle Sourcing](https://khumalo.co/sourcing): finding cars for clients; South African import rules
-- [Client Services](https://khumalo.co/client-services): presentations, commissions, restoration
 - [The Marque](https://khumalo.co/marque): the company, its values and founder
-- [Khumalo eSports](https://khumalo.co/esports): the sim-racing team
 - [The Journal](https://khumalo.co/journal): news from the studio
+- [Client Services](https://khumalo.co/client-services): private presentations, commissions, restoration
 - [Enquire and FAQ](https://khumalo.co/enquire): contact form and common questions
 
 ## Legal

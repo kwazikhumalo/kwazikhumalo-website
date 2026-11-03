@@ -7,7 +7,7 @@ import { createChallenge, verifySolution, takeDailyQuota, originAllowed, _reset 
 const ENV = { ALLOW_NO_ORIGIN: '1', POW_SECRET: 'test-secret' };
 const solve = (env = ENV) => { const c = createChallenge(env); for (let n = 0; n <= c.maxnumber; n++) if (createHash('sha256').update(c.salt + n).digest('hex') === c.challenge) return { salt: c.salt, number: n, challenge: c.challenge, signature: c.signature }; };
 
-const base = { type: 'commission', name: 'Thandi Mokoena', email: 'thandi@example.com', consent: true, message: 'Interested in A28', elapsed: 40 };
+const base = { type: 'commission', name: 'Thandi Mokoena', email: 'thandi@example.com', consent: true, message: 'Interested in your first car', elapsed: 40 };
 let em = 0; const good = () => ({ ...base, email: `t${em++}@example.com`, pow: solve() });
 let ipN = 0; const ip = () => 'test-' + (ipN++);
 
@@ -17,9 +17,8 @@ test('rejects missing required fields', async () => {
   assert.deepEqual(r.body.fields.sort(), ['consent', 'email', 'name']);
 });
 
-test('sourcing requires a vehicle', () => {
-  const v = validate({ ...base, type: 'sourcing' });
-  assert.equal(v.error, 'validation'); assert.ok(v.fields.includes('vehicle'));
+test('retired enquiry types (sourcing, atelier build) fall back to general', () => {
+  for (const type of ['sourcing', 'configuration', 'acquisition']) assert.equal(validate({ ...base, type }).data.type, 'general');
 });
 
 test('without an email key it reports not configured, never delivered', async () => {

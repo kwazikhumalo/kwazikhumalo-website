@@ -1,4 +1,4 @@
-<!--{"title":"Contact Khumalo Automobiles — Enquiries & FAQ, Cape Town","desc":"Contact Khumalo Automobiles in Cape Town: register interest in Project A28, request a presentation, ask us to source or restore a car. Answers to common questions.","path":"/enquire","nav":"enquire","scripts":["data","atelier-codes","enquire"],"solidHeader":true,"noConcierge":true}-->
+<!--{"title": "Contact Khumalo Automobiles — Enquiries & FAQ, Cape Town", "desc": "Contact Khumalo Automobiles in Cape Town: register interest in our first car, request a private presentation, or ask about restoring your car. Answers to common questions.", "path": "/enquire", "nav": "enquire", "scripts": ["enquire"], "solidHeader": true}-->
   <section class="tone-dark" style="padding-block:calc(120px + env(safe-area-inset-top,0px)) var(--room)">
     <div class="wrap enq">
       <div class="enq-aside">
@@ -15,22 +15,12 @@
           <fieldset class="field" style="border:0;padding:0;margin:0">
             <legend>What is your enquiry about?</legend>
             <div class="chips-select mt-s" id="types">
-              <label><input type="radio" name="type" value="commission" checked><span>Project A28</span></label>
-              <label><input type="radio" name="type" value="configuration"><span>My atelier build</span></label>
+              <label><input type="radio" name="type" value="commission" checked><span>Our first car</span></label>
               <label><input type="radio" name="type" value="viewing"><span>Private presentation</span></label>
-              <label><input type="radio" name="type" value="sourcing"><span>Source a vehicle</span></label>
               <label><input type="radio" name="type" value="restoration"><span>Restoration</span></label>
               <label><input type="radio" name="type" value="general"><span>Something else</span></label>
             </div>
           </fieldset>
-
-          <div class="build-card" id="buildCard" hidden>
-            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="label">Attached build</span><span class="num" id="buildCode" style="color:var(--accent)"></span></div>
-            <dl id="buildList"></dl>
-            <a class="link-arrow" id="buildEdit" style="width:max-content" href="atelier.html">Edit in the atelier</a>
-            <p class="label build-note">Your taste, on the design study. Not an order or a specification: the final car will differ and is presented in person.</p>
-          </div>
-          <p class="notice" id="buildNone" hidden>No build attached. <a href="atelier.html">Design one in the atelier</a> and choose "Send to Khumalo".</p>
 
           <div class="f-row">
             <div class="field"><label for="fName">Full name <span style="text-transform:none;letter-spacing:0">(required)</span></label><input id="fName" name="name" autocomplete="name" required maxlength="120"><span class="err" id="eName" hidden>Please add your name.</span></div>
@@ -41,23 +31,11 @@
             <div class="field"><label for="fCountry">Country <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fCountry" name="country" autocomplete="country-name" maxlength="80"></div>
           </div>
 
-          <div id="acqFields" hidden class="form">
-            <div class="f-row">
-              <div class="field"><label for="fCar">Make and model</label><input id="fCar" name="vehicle" maxlength="160" placeholder="e.g. a specific model and variant"><span class="err" id="eCar" hidden>Tell us which car you're looking for.</span></div>
-              <div class="field"><label for="fYears">Years <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fYears" name="years" maxlength="60" placeholder="e.g. 2018 to 2021"></div>
-            </div>
-            <div class="field"><label for="fSpec">Specification, colour and history <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fSpec" name="specification" maxlength="400"></div>
-            <div class="f-row">
-              <div class="field"><label for="fBudget">Budget <span style="text-transform:none;letter-spacing:0">(optional)</span></label><select id="fBudget" name="budget"><option>Prefer to discuss</option><option>Under R2 million</option><option>R2–5 million</option><option>R5–10 million</option><option>Over R10 million</option></select></div>
-              <div class="field"><label for="fWhen">Timeline <span style="text-transform:none;letter-spacing:0">(optional)</span></label><select id="fWhen" name="timeline"><option>Flexible</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option></select></div>
-            </div>
-          </div>
-
           <div class="field"><label for="fMsg">Message <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="fMsg" name="message" maxlength="4000" placeholder="Anything you would like us to know"></textarea></div>
 
           <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" tabindex="-1" autocomplete="off"></div>
 
-          <p class="notice study-notice" id="studyNotice">Registering interest is not an order or a reservation. Project A28, as shown, is an early design study: the final car, its specification and its price will be presented to you in person, and nothing is agreed until it is set out in a signed written agreement.</p>
+          <p class="notice study-notice" id="studyNotice">Registering interest is not an order or a reservation. Our first car, its specification and its price will be presented to you in person, and nothing is agreed until it is set out in a signed written agreement.</p>
 
           <label class="check"><input type="checkbox" id="fConsent" name="consent" required aria-describedby="consentNote"><span>I agree that Khumalo may use these details to reply to my enquiry, as explained in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab). <span class="sr-only">Required.</span></span></label>
           <p class="label" id="consentNote" style="text-transform:none;letter-spacing:.02em">Only your name, email and this consent are required. We never ask for ID or payment details on this website. Enquiries are delivered by email providers that may process them outside South Africa.</p>
@@ -88,14 +66,13 @@
     <div class="wrap grid-2">
       <div class="stack"><p class="eyebrow chapter"><span>?</span>Questions</p><h2 class="d-1" id="faq-h">Before you <em>write</em></h2><p class="copy">Answers to what people ask us most. Anything else, ask in the form above.</p></div>
       <div class="faq">
-        <details><summary>Can I buy a Project A28 today?</summary><div class="a"><p>Not yet, and nothing is for sale. Project A28, as shown, is an early design study; the final car will differ and will be revealed in person. You can register your interest, explore the study in the atelier and arrange a private presentation. Registering interest is not an order or a reservation.</p></div></details>
-        <details><summary>Do you take payments on this website?</summary><div class="a"><p>No. Nothing is sold and no payment is taken through khumalo.co. Any commission, sourcing or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines.</p></div></details>
-        <details><summary>Can you find and import any car for me?</summary><div class="a"><p>We can search for almost any car, in South Africa or abroad. Importing is regulated: new cars need NRCS approval, and used cars need an ITAC permit, which is only granted in specific cases such as vintage or collectable cars. We confirm whether a car is eligible before you commit.</p></div></details>
+        <details><summary>Can I buy a Khumalo today?</summary><div class="a"><p>Not yet, and nothing is for sale. Our first car is in development in Cape Town and will be revealed in person. You can register your interest and arrange a private presentation. Registering interest is not an order or a reservation.</p></div></details>
+        <details><summary>Do you take payments on this website?</summary><div class="a"><p>No. Nothing is sold and no payment is taken through khumalo.co. Any commission or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines.</p></div></details>
         <details><summary>Where are you, and can I visit?</summary><div class="a"><p>Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time.</p></div></details>
         <details><summary>How quickly will you reply?</summary><div class="a"><p>We read every enquiry personally and aim to reply within two working days.</p></div></details>
         <details><summary>Do you restore cars you didn&#x27;t build?</summary><div class="a"><p>Yes. We restore and enhance clients&#x27; existing cars: bodywork, interiors and mechanical work. Every job is quoted and agreed in writing before work starts.</p></div></details>
         <details><summary>What do you do with my details?</summary><div class="a"><p>We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights.</p></div></details>
       </div>
     </div>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I buy a Project A28 today?","acceptedAnswer":{"@type":"Answer","text":"Not yet, and nothing is for sale. Project A28, as shown, is an early design study; the final car will differ and will be revealed in person. You can register your interest, explore the study in the atelier and arrange a private presentation. Registering interest is not an order or a reservation."}},{"@type":"Question","name":"Do you take payments on this website?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is sold and no payment is taken through khumalo.co. Any commission, sourcing or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines."}},{"@type":"Question","name":"Can you find and import any car for me?","acceptedAnswer":{"@type":"Answer","text":"We can search for almost any car, in South Africa or abroad. Importing is regulated: new cars need NRCS approval, and used cars need an ITAC permit, which is only granted in specific cases such as vintage or collectable cars. We confirm whether a car is eligible before you commit."}},{"@type":"Question","name":"Where are you, and can I visit?","acceptedAnswer":{"@type":"Answer","text":"Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time."}},{"@type":"Question","name":"How quickly will you reply?","acceptedAnswer":{"@type":"Answer","text":"We read every enquiry personally and aim to reply within two working days."}},{"@type":"Question","name":"Do you restore cars you didn't build?","acceptedAnswer":{"@type":"Answer","text":"Yes. We restore and enhance clients' existing cars: bodywork, interiors and mechanical work. Every job is quoted and agreed in writing before work starts."}},{"@type":"Question","name":"What do you do with my details?","acceptedAnswer":{"@type":"Answer","text":"We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I buy a Khumalo today?","acceptedAnswer":{"@type":"Answer","text":"Not yet, and nothing is for sale. Our first car is in development in Cape Town and will be revealed in person. You can register your interest and arrange a private presentation. Registering interest is not an order or a reservation."}},{"@type":"Question","name":"Do you take payments on this website?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is sold and no payment is taken through khumalo.co. Any commission or restoration work is agreed in a written agreement first, which sets out costs, payment and timelines."}},{"@type":"Question","name":"Where are you, and can I visit?","acceptedAnswer":{"@type":"Answer","text":"Khumalo is based in Cape Town, South Africa. Visits and presentations are by appointment only. Send an enquiry and we will arrange a time."}},{"@type":"Question","name":"How quickly will you reply?","acceptedAnswer":{"@type":"Answer","text":"We read every enquiry personally and aim to reply within two working days."}},{"@type":"Question","name":"Do you restore cars you didn't build?","acceptedAnswer":{"@type":"Answer","text":"Yes. We restore and enhance clients' existing cars: bodywork, interiors and mechanical work. Every job is quoted and agreed in writing before work starts."}},{"@type":"Question","name":"What do you do with my details?","acceptedAnswer":{"@type":"Answer","text":"We use them only to answer you, and we never sell them. The website has no tracking, advertising or cookies. Read the Privacy Policy for the details and your rights."}}]}</script>
   </section>

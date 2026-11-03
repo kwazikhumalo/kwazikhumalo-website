@@ -17,7 +17,7 @@ async def run(p, phone):
     pg.on('pageerror', lambda e: errs.append(str(e)))
 
     # every page loads without script errors or sideways scroll
-    for page in ['index', 'a28', 'engineering', 'atelier', 'marque', 'sourcing', 'client-services', 'esports', 'enquire', 'privacy', 'cookies', 'terms', 'refunds', '404']:
+    for page in ['index', 'marque', 'client-services', 'journal', 'journal-drawn-by-hand', 'journal-new-site', 'enquire', 'settings', 'app', 'privacy', 'cookies', 'terms', 'refunds', 'accessibility', '404']:
         await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(500)
         ov = await pg.evaluate('document.documentElement.scrollWidth - innerWidth')
         broken = await pg.evaluate("[...document.images].filter(i=>i.complete && i.getAttribute('loading')!=='lazy' && i.naturalWidth===0 && !i.closest('[hidden]')).map(i=>i.src)")
@@ -32,73 +32,25 @@ async def run(p, phone):
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(500)
     check(f'{tag} menu closes on Escape', not await pg.evaluate("document.getElementById('menu').classList.contains('open')"))
 
-    # concierge
-    await pg.evaluate('scrollTo(0,600)'); await pg.wait_for_timeout(700)
-    await pg.click('#conciergeBtn'); await pg.wait_for_timeout(400)
-    await pg.click('button[data-route="source"]'); await pg.wait_for_timeout(300)
-    href = await pg.evaluate("[...document.querySelectorAll('.cg-answer a')].map(a=>a.getAttribute('href'))")
-    check(f'{tag} concierge routes to sourcing', 'enquire.html#t-sourcing' in href, str(href))
-    await pg.screenshot(path=SHOTS + f'e2e-{tag}-concierge.png')
+    # no car imagery and no crest anywhere (cleanup pass, Nov 2026)
+    for page in ['index', 'marque', 'client-services', 'journal', 'enquire']:
+        await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(300)
+        srcs = await pg.evaluate("[...document.images].map(i=>i.getAttribute('src'))+[...document.querySelectorAll('video')].map(v=>v.getAttribute('src')||'')")
+        check(f'{tag} {page}: no car renders, film or crest', not [x for x in srcs if x and ('a28' in x or 'film' in x or 'crest' in x or 'esports' in x)], str(srcs))
+    check(f'{tag} no concierge', await pg.locator('#conciergeBtn').count() == 0)
 
-    # A28 studio
-    await pg.goto(BASE + 'a28.html'); await pg.wait_for_timeout(500)
-    await pg.evaluate("document.getElementById('studio').scrollIntoView()"); await pg.wait_for_timeout(400)
-    await pg.click('#stNext'); await pg.wait_for_timeout(500)
-    check(f'{tag} studio next angle', (await pg.inner_text('#stName')) == 'Profile')
-    check(f'{tag} hotspots on profile', await pg.is_visible('.spot[data-spot="0"]'))
-    await pg.click('.spot[data-spot="1"]'); await pg.wait_for_timeout(300)
-    check(f'{tag} hotspot card opens', 'Jewellery' in (await pg.inner_text('#spotCard')))
-    await pg.screenshot(path=SHOTS + f'e2e-{tag}-studio.png')
-    await pg.click('.st-mode[data-mode="approach"]'); await pg.wait_for_timeout(1500)
-    await pg.evaluate("const r=document.getElementById('stRange'); r.value=40; r.dispatchEvent(new Event('input'))"); await pg.wait_for_timeout(800)
-    painted = await pg.evaluate("(()=>{const c=document.getElementById('stCanvas');const d=c.getContext('2d').getImageData(c.width/2|0,c.height/2|0,1,1).data;return c.width>0 && (d[0]+d[1]+d[2])>=0 && !c.hidden})()")
-    check(f'{tag} approach mode draws', painted)
-    await pg.screenshot(path=SHOTS + f'e2e-{tag}-approach.png')
-    check(f'{tag} 3D mode offered now the model exists', await pg.evaluate("!document.querySelector('.st-mode[data-mode=three]').hidden"))
-
-    # engineering gate + tabs
-    await pg.goto(BASE + 'engineering.html'); await pg.wait_for_timeout(500)
-    await pg.click('#tab-aero'); check(f'{tag} system tab switches', await pg.is_visible('#p-aero'))
-    await pg.evaluate("document.getElementById('gate').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
-    await pg.click('.gate-keys button[data-g="3"]'); await pg.wait_for_timeout(1600)
-    check(f'{tag} gate selects 3rd', (await pg.inner_text('#gearNow')) == '3')
-    box = await pg.locator('#gate').bounding_box()
-    sx, sy = box['width'] / 400, box['height'] / 300
-    await pg.mouse.move(box['x'] + 250 * sx, box['y'] + 65 * sy); await pg.mouse.down()
-    for y in range(65, 151, 10): await pg.mouse.move(box['x'] + 250 * sx, box['y'] + y * sy)
-    for x in range(250, 318, 10): await pg.mouse.move(box['x'] + x * sx, box['y'] + 150 * sy)
-    for y in range(150, 236, 10): await pg.mouse.move(box['x'] + 317 * sx, box['y'] + y * sy)
-    await pg.mouse.up(); await pg.wait_for_timeout(700)
-    check(f'{tag} gate drag into 6th', (await pg.inner_text('#gearNow')) == '6', await pg.inner_text('#gearNow'))
-    await pg.screenshot(path=SHOTS + f'e2e-{tag}-gate.png')
-
-    # atelier
-    await pg.goto(BASE + 'atelier.html'); await pg.wait_for_timeout(1800)
-    await pg.click('label.at-opt:has(input[value="verde-mara"])'); await pg.wait_for_timeout(300)
-    await pg.click('#atPair'); await pg.wait_for_timeout(600)
-    code = await pg.inner_text('#atCode')
-    check(f'{tag} atelier code updates', code.startswith('KHA28-') and code != 'KHA28-000000', code)
-    px = await pg.evaluate("(()=>{const c=document.getElementById('atCanvas');const d=c.getContext('2d').getImageData(900,520,1,1).data;return [d[0],d[1],d[2]]})()")
-    check(f'{tag} car repainted green', px[1] > px[0], str(px))
-    check(f'{tag} pairing applied', 'Ivory' in await pg.inner_text('#atList'))
-    await pg.click('#atSave'); await pg.wait_for_timeout(200)
-    check(f'{tag} build saved on device', await pg.is_visible('#atSaved'))
-    await pg.screenshot(path=SHOTS + f'e2e-{tag}-atelier.png', full_page=False)
-    send = await pg.get_attribute('#atSend', 'href')
-    # shared link restores the build
-    await pg.goto(BASE + 'atelier.html#cfg-' + code); await pg.wait_for_timeout(800)
-    check(f'{tag} link restores build', (await pg.inner_text('#atCode')) == code)
-
-    # enquiry with the build attached, backend unavailable -> honest failure
-    await pg.goto(BASE + send); await pg.wait_for_timeout(500)
-    check(f'{tag} build attached to enquiry', (await pg.inner_text('#buildCode')) == code)
+    # enquiry, backend unavailable -> honest failure
+    await pg.goto(BASE + 'enquire.html#t-restoration'); await pg.wait_for_timeout(500)
+    check(f'{tag} enquiry type from link', await pg.is_checked('input[name=type][value=restoration]'))
+    types = await pg.evaluate("[...document.querySelectorAll('input[name=type]')].map(i=>i.value)")
+    check(f'{tag} enquiry types (no sourcing or atelier build)', types == ['commission', 'viewing', 'restoration', 'general'], str(types))
     await pg.click('#fSend'); await pg.wait_for_timeout(200)
     check(f'{tag} validation blocks empty form', await pg.is_visible('#eName'))
     await pg.fill('#fName', 'Test Client'); await pg.fill('#fEmail', 'client@example.com'); await pg.check('#fConsent')
     await pg.wait_for_timeout(2100)
     await pg.click('#fSend'); await pg.wait_for_timeout(1500)
     check(f'{tag} no backend: says not sent', await pg.is_visible('#resFail'))
-    check(f'{tag} message ready to copy', code in (await pg.inner_text('#resText')))
+    check(f'{tag} message ready to copy', 'Restoration' in (await pg.inner_text('#resText')))
     await pg.screenshot(path=SHOTS + f'e2e-{tag}-enq-fail.png')
 
     # backend delivers -> success with reference
@@ -108,9 +60,9 @@ async def run(p, phone):
     await pg.goto(BASE + 'enquire.html'); await pg.wait_for_timeout(300)
     await pg.unroute('**/api/enquiry')
 
-    # sourcing type requires a vehicle
+    # an old sourcing link still opens a working form
     await pg.goto(BASE + 'enquire.html#t-sourcing'); await pg.wait_for_timeout(400)
-    check(f'{tag} sourcing fields shown', await pg.is_visible('#fCar'))
+    check(f'{tag} old sourcing link falls back to the default type', await pg.is_checked('input[name=type][value=commission]'))
 
     # keyboard-only enquiry: tab through, fill, tick consent with Space, submit with Enter
     await pg.goto('about:blank'); await pg.goto(BASE + 'enquire.html#t-general'); await pg.wait_for_timeout(500)
@@ -129,11 +81,6 @@ async def run(p, phone):
     # legal links in footer
     links = await pg.evaluate("[...document.querySelectorAll('.foot-legal a')].map(a=>a.getAttribute('href'))")
     check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html','settings.html'], str(links))
-
-    # esports garage
-    await pg.goto(BASE + 'esports.html'); await pg.wait_for_timeout(400)
-    await pg.click('.rc-chip[data-car="1"]'); await pg.wait_for_timeout(500)
-    check(f'{tag} garage switches car', (await pg.inner_text('#rcName')) == 'Vantage GT4')
 
     check(f'{tag} no script errors', not errs, str(errs[:3]))
     await ctx.close()

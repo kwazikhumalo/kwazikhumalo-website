@@ -2,14 +2,14 @@
 """Khumalo site builder.
 
 Assembles every page in src/pages/ with the shared head, header, menu,
-concierge and footer from src/partials/, and writes the finished site to
+and footer from src/partials/, and writes the finished site to
 public/. No dependencies beyond Python 3.
 
     python3 build.py            # build public/
     python3 build.py --preview  # also build preview/ (single-file pages, assets inlined)
 
 Each page starts with a JSON comment, e.g.
-<!--{"title":"Project A28","desc":"...","path":"/a28","nav":"a28","scripts":["data","a28"]}-->
+<!--{"title":"The Marque","desc":"...","path":"/marque","nav":"marque","scripts":[]}-->
 """
 import json, re, sys, base64, pathlib, html
 
@@ -33,24 +33,19 @@ BUSINESS = {
     'Website': 'https://khumalo.co',
     'Information Officer': 'Kwazi Khumalo, Founder and CEO',
 }
-UPDATED = '18 October 2026'
+UPDATED = '3 November 2026'
 
-NAV = [  # key, label, caption, href, menu image
-    ('a28', 'Project A28', 'The flagship', 'a28.html', 'assets/a28/a28-front.webp'),
-    ('engineering', 'Engineering', 'Mechanical purity', 'engineering.html', 'assets/a28/still-lights.jpg'),
-    ('atelier', 'The Atelier', 'Design your car', 'atelier.html', 'assets/a28/a28-side.webp'),
-    ('sourcing', 'Vehicle Sourcing', 'Found for clients', 'sourcing.html', 'assets/backgrounds/bg-wall.webp'),
-    ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html', 'assets/a28/still-crest.jpg'),
-    ('marque', 'The Marque', 'Who we are', 'marque.html', 'assets/brand/khumalo-crest.webp'),
-    ('esports', 'Khumalo eSports', 'The team', 'esports.html', 'assets/esports/kart.webp'),
-    ('journal', 'The Journal', 'Notes from the studio', 'journal.html', 'assets/a28/still-profile.jpg'),
-    ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html', 'assets/a28/still-stance.jpg'),
+NAV = [  # key, label, caption, href
+    ('marque', 'The Marque', 'Who we are', 'marque.html'),
+    ('journal', 'The Journal', 'Notes from the studio', 'journal.html'),
+    ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html'),
+    ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html'),
 ]
 
 import datetime
 
 def explore_rows():
-    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h, _ in NAV]
+    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h in NAV]
     seen, out = set(), []
     for h, l, c in rows:
         if h in seen: continue
@@ -58,7 +53,7 @@ def explore_rows():
         out.append(f'        <li><a href="{h}"><span class="set-txt"><strong>{html.escape(l)}</strong><small>{html.escape(c)}</small></span></a></li>')
     return '\n'.join(out)
 
-TAB_ROOTS = ('home', 'a28', 'atelier', 'journal', 'settings')  # pages with their own tab in the app (no Back button)
+TAB_ROOTS = ('home', 'marque', 'journal', 'enquire', 'settings')  # pages with their own tab in the app (no Back button)
 
 def partial(name):
     return (SRC / 'partials' / name).read_text()
@@ -78,7 +73,7 @@ def faq_html(meta):
     return ('<section class="tone-ivory room" aria-labelledby="pfaq-h"><div class="wrap grid-2">'
             '<div class="stack"><p class="eyebrow chapter"><span>?</span>Questions</p><h2 class="d-1" id="pfaq-h">Good <em>to know</em></h2>'
             '<p class="copy">Short answers to what people ask us most. More on the <a href="enquire.html#faq">enquiry page</a>.</p>'
-            + (f'<a class="link-arrow" style="width:max-content" href="{meta["related"][1]}">{html.escape(meta["related"][0])}</a>' if meta.get('related') else '') + '</div>'
+            + (f'<a class="link-arrow" style="width:fit-content;max-width:100%;white-space:normal;line-height:1.5" href="{meta["related"][1]}">{html.escape(meta["related"][0])}</a>' if meta.get('related') else '') + '</div>'
             f'<div class="faq">{items}</div></div></section>')
 
 def jsonld(meta):
@@ -90,7 +85,7 @@ def jsonld(meta):
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo Automobiles", "legalName": "Khumalo Automobiles Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-512.png",
-                    "description": "Khumalo designs hand-built South African hypercars, sources vehicles for clients and restores cars, in Cape Town.",
+                    "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
                     "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
     if meta.get('crumbs'):
@@ -112,10 +107,7 @@ def render(page):
     cur = lambda k: ' aria-current="page"' if k == nav else ''
     menu_items = '\n'.join(
         f'        <li><a href="{h}" data-key="{k}"{cur(k)}><strong>{l}</strong><span>{c}</span></a></li>'
-        for k, l, c, h, _ in NAV)
-    menu_figs = '\n'.join(
-        f'        <img src="{img}" alt="" data-key="{k}" loading="lazy"{" class=\"on\"" if i == 0 else ""}>'
-        for i, (k, _, _, _, img) in enumerate(NAV))
+        for k, l, c, h in NAV)
     scripts = ''.join(f'<script src="js/{s}.js" defer></script>\n' for s in meta.get('scripts', []))
     path = meta.get('path', '/')
     out = partial('layout.html')
@@ -128,10 +120,7 @@ def render(page):
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
         '{{menu_items}}': menu_items,
-        '{{menu_figs}}': menu_figs,
-        '{{nav_a28}}': cur('a28'), '{{nav_engineering}}': cur('engineering'), '{{nav_atelier}}': cur('atelier'),
-        '{{nav_sourcing}}': cur('sourcing'), '{{nav_enquire}}': cur('enquire'),
-        '{{concierge}}': '' if meta.get('noConcierge') else partial('concierge.html'),
+        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'),
         '{{body}}': body,
         '{{scripts}}': scripts,
         '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),
@@ -141,7 +130,7 @@ def render(page):
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
         '{{explore_rows}}': explore_rows(),
-        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'a28', 'atelier', 'journal', 'settings')},
+        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'marque', 'journal', 'enquire', 'settings')},
     }
     for k, v in rep.items():
         out = out.replace(k, v)

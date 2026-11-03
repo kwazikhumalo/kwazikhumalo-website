@@ -2,7 +2,7 @@
  "id": "/",
  "name": "Khumalo Automobiles",
  "short_name": "Khumalo",
- "description": "Project A28, the atelier, vehicle sourcing, the Journal and the client portal from Khumalo Automobiles, Cape Town.",
+ "description": "The Marque, the Journal and the client portal from Khumalo Automobiles, Cape Town.",
  "lang": "en-ZA",
  "dir": "ltr",
  "start_url": "/?source=app",
@@ -17,7 +17,6 @@
  "theme_color": "#101110",
  "categories": [
   "lifestyle",
-  "shopping",
   "business"
  ],
  "icons": [
@@ -58,18 +57,8 @@
  ],
  "shortcuts": [
   {
-   "name": "Project A28",
-   "url": "/a28",
-   "icons": [
-    {
-     "src": "/assets/brand/icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "The Atelier",
-   "url": "/atelier",
+   "name": "The Journal",
+   "url": "/journal",
    "icons": [
     {
      "src": "/assets/brand/icon-192.png",

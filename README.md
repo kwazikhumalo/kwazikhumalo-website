@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The digital atelier for Khumalo: Project A28, the engineering, the configurator, private vehicle sourcing, client services and Khumalo eSports.
+The website of Khumalo Automobiles, Cape Town: the marque, the Journal, client services, private enquiries and the client portal. A minimal, text-led prototype while the new brand and the first car are designed: no car images are published until the new designs are ready.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A 
 
 The finished site is already built in `public/`. No build step runs on the host.
 
-**Vercel:** import this folder (or its Git repository). `vercel.json` serves `public/`, gives clean URLs (`/a28`) and runs `api/enquiry.js` as the enquiry function.
+**Vercel:** import this folder (or its Git repository). `vercel.json` serves `public/`, gives clean URLs (`/marque`) and runs `api/enquiry.js` as the enquiry function.
 
 **Netlify:** import this folder. `netlify.toml` publishes `public/` and runs `netlify/functions/enquiry.mjs` at `/api/enquiry`.
 
@@ -36,27 +36,19 @@ Enquiries are emailed through [Resend](https://resend.com), which has a free pla
 | To change | Edit |
 |---|---|
 | Page text and layout | `src/pages/*.html`, then run `python3 build.py` |
-| Header, menu, footer, concierge | `src/partials/` |
-| Atelier paints, metals, leathers and pairings | `public/js/data.js` → `atelier` |
+| Header, menu, footer, app tab bar | `src/partials/` |
+| Journal entries | `build_journal.py`, then `python3 build_journal.py && python3 build.py` |
 | Colours, type, spacing | tokens at the top of `public/css/khumalo.css` |
 
 After editing anything in `src/`, run `python3 build.py` and deploy `public/`.
 
-### Add the 3D model
+## The cleanup pass (November 2026)
 
-1. Put the model at `public/assets/models/a28.glb`.
-2. In `public/js/data.js` set `model3d: 'assets/models/a28.glb'`.
+A partial, minimalist rebrand while the new logo and designs are made:
 
-A **3D** mode then appears in the A28 studio (drag to rotate, pinch to zoom, reset, full screen), and a **View in 3D** button appears in the atelier. For live colour changes, name these materials in the model: `KH_Paint`, `KH_Accent`, `KH_Leather`, `KH_Carbon`. Keep the file under about 15 MB with compressed geometry and textures of 2048 px or less. The viewer is Google's open-source `model-viewer`, self-hosted in `public/vendor/` and loaded only when 3D is opened.
-
----
-
-## The drawing-office redesign (October 2026)
-
-- **Short film** `assets/film/a28-film.mp4` (0:27, plus a phone version): cut from the concept film and renders. Loads only when someone presses play.
-- **3D walk-around** (home) and the 3D mode in the A28 studio appear automatically once `model3d` is set in `public/js/data.js`.
-- **The Journal** (`journal.html` + five articles) and **the Khumalo letter** sign-up. Run `supabase/newsletter.sql` once in Supabase so sign-ups are stored. Export subscribers from Table Editor → newsletter. Every letter you send must include an unsubscribe link and Khumalo's postal address (required by US CAN-SPAM and similar laws).
-- **Site-wide**: dark mode toggle (remembered per browser), scroll progress, back-to-top, a sticky Enquire button on phones, breadcrumbs, FAQ with structured data, thank-you page after an enquiry, accessibility statement, favicon set and app icons, social share image, `llms.txt`, print styles.
+- **Removed:** every image, film and 3D model of the AI-made A28 design study, and the pages built on them (Project A28, Engineering, the Atelier); Vehicle Sourcing (moving to a partner dealership); Khumalo eSports; the crest (the KHUMALO wordmark is now the only mark, in the header, the welcome screen and every icon); the concierge, image lightbox and other experiments; unused styles and scripts. Old addresses redirect (`netlify.toml`).
+- **Kept:** Home (text-led), The Marque, the Journal (two entries), Client Services (presentations, commissions, restoration), Enquire, the client portal, Settings, the installable app and notifications, and all legal pages.
+- **Colours** are unchanged for now; the black, white and grey restyle follows the new typography logo.
 
 ## Installable app (iPhone and Android)
 
@@ -65,28 +57,22 @@ khumalo.co installs as an app from the browser (a progressive web app): `site.we
 ## Getting found on Google (things only you can do)
 
 The site is technically ready. These off-site steps matter most for ranking and for AI search:
-1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /a28, /sourcing, /journal.
+1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /marque, /journal.
 2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobiles is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
 3. **Bing Webmaster Tools** (bing.com/webmasters): import from Google Search Console. Bing feeds ChatGPT search and Copilot.
-4. **LinkedIn company page** and **YouTube channel**: same name, crest and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
+4. **LinkedIn company page** and **YouTube channel**: same name, wordmark and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
 5. **Wikidata** (wikidata.org): create an item "Khumalo Automobiles": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
-6. **Press**: pitch the A28 story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press. Links from them are the strongest signal you can earn.
+6. **Press**: when the first car is ready to be shown, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
 7. **Keep writing**: one Journal entry a month on things people search for.
 
 ## What works today
 
-- **Home**: opening film (a lighter version on phones, paused when data-saver is on), the collection, a scroll-driven approach sequence, philosophy, engineering, a live atelier preview, vehicle sourcing, the founder and an invitation.
-- **Project A28**: a studio viewer with eight angles, hotspots on the profile, swipe and keyboard control, full screen, an "Approach" mode where you drag the camera through the studio film, a specification table with status labels, and a gallery with a lightbox.
-- **Engineering**: a systems explorer with status on every system, an interactive six-speed gated shifter (drag or tap), in-house versus partner components, and the production flow.
-- **The Atelier**: your real A28 render recoloured live in the concept palette (paint, accent metal on the pinstripes and wheels, visible leather), material samples, Khumalo's colour pairings, a build code (for example `KHA28-214000`), a shareable link, saving on this device, and "Send to Khumalo", which attaches the build to an enquiry.
-- **Vehicle Sourcing** (`/sourcing`; the old `/acquisition` address redirects): Khumalo finds cars on behalf of clients, locally or abroad. The process, South African import rules for cars found abroad, and a request form with fields for vehicle, years, specification, budget and timeline.
-- **Legal**: Privacy Policy (POPIA), Cookie Policy, Terms of Use (with business details, the Automotive Industry Code of Conduct and MIOSA disputes) and Refund Policy, linked in every footer. These are drafts: have a South African attorney review them before launch.
-- **Client Services**: presentations, commissions, restoration, the planned café, and the client portal.
-- **Client portal**: invitation-only accounts with emailed sign-in links, commission progress and updates, and saved builds.
-- **Khumalo eSports**: the team and the garage.
-- **Enquiry**: one form for every enquiry type, with validation, consent, spam protection (a hidden trap field, a minimum time on the page and a rate limit), honest success and failure states, and a reference number on delivery.
-- **Concierge**: a guided panel that routes visitors to the right page. It isn't an AI and makes no claims.
-- **Everywhere**: a full-screen menu, a header that follows the device's light or dark setting, scroll reveals, self-hosted fonts, reduced-motion support, keyboard access, page fades in supporting browsers, meta and social tags, Organization structured data, `sitemap.xml`, `robots.txt` and a not-found page.
+- **Home, The Marque, Client Services**: the philosophy, principles and founder, in text; no car imagery.
+- **The Journal**: two entries and the email sign-up.
+- **Enquiry**: one form for our first car, presentations, restoration or anything else, with validation, consent, invisible CAPTCHA and rate limits.
+- **Client portal**: invitation-only accounts with emailed sign-in links, commission progress and updates, and commission notifications.
+- **App**: installable on iPhone and Android, welcome screen, bottom tab bar (Home, The Marque, Journal, Enquire, Settings), chapters on long pages, offline pages, notifications.
+- **Legal**: Privacy, Cookies, Terms (with business details), Refunds, Accessibility.
 
 ## Business details still needed
 
@@ -102,7 +88,7 @@ Before launch, fill these in `BUSINESS` at the top of `build.py`, then run `pyth
 
 Built and connected to the Supabase project `tpftiiyswwlfqekqqrmm`. The project URL and publishable key are in `public/js/data.js` → `supabase`. The publishable key is meant to be public; the database's row-level security decides what each client can see. **Never put the secret (service_role) key in the website.**
 
-Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's commission, progress updates and saved builds), and "Save to my account" in the atelier, which only appears to someone signed in.
+Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's commission and progress updates).
 
 ### One-time setup in Supabase
 1. **SQL Editor:** run `supabase/schema.sql` once.
@@ -128,10 +114,8 @@ Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's c
 | Item | Status |
 |---|---|
 | Enquiry email | Code done and tested; needs `RESEND_API_KEY` and a verified domain |
-| 3D model | Viewer ready; needs `a28.glb` |
 | Performance figures | Hidden on purpose until verified |
 | Client accounts | Built and connected; finish the one-time Supabase setup above (SQL, sign-ups off, URLs, SMTP) |
-| AI concierge | Not built. It would need a server-side AI key and approved answers. The guided concierge covers routing for now. |
 
 ## Tests
 
@@ -162,8 +146,8 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - **By hand:** staff can send a notification from the client portal (signed in, `is_staff`), at most 10 a day (`PUSH_DAILY_CAP`).
 - **Commission updates:** a Supabase database webhook on `commission_updates` INSERT calls `/api/push` with header `x-webhook-secret`.
 - **Setup:** run `supabase/push.sql`; set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `PUSH_WEBHOOK_SECRET` in Netlify.
-- **iPhone icon:** the original flat crest, `assets/brand/icon-apple-180.png` (renamed so phones don't reuse a cached copy). The glass version from `tools/glass_icon.py` is not used.
-- **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, Project A28, Atelier, Journal, Settings) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.
+- **Icons:** the KHUMALO wordmark, white on black (`assets/brand/icon-*.png`, `icon-wordmark-180.png` for iPhone, `favicon.ico`). iPhones cache home-screen icons by file name, so give a changed icon a new name.
+- **App tab bar:** in the installed app only, a floating glass bar at the bottom (Home, The Marque, Journal, Enquire, Settings) replaces the top Menu button and the Enquire pill. It is `src/partials/tabbar.html`; add `?app=1` to any URL to preview the app layout in a browser.
 - **App navigation:** in the installed app, long pages are split into chapters (sections marked `data-ch="Name"` in `src/pages/*.html`), with a chapter bar, swipe left/right and a "Next" button. Pages that are not a tab get a Back button. The fifth tab is Settings (`src/pages/settings.html`): every page, notifications, appearance, account, contact, legal and company details. The website in a browser is unchanged.
 - **Reliability and security:** see `OPERATIONS.md`. Health check at `/api/health`; tests run on every pull request (`.github/workflows/checks.yml`); run `supabase/indexes.sql` once.
 

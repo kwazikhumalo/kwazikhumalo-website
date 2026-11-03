@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-apple-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-wordmark-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,13 +29,12 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/khumalo.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","identifier":"2025/568081/07","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing its first hand-built hypercar. Project A28, shown on khumalo.co, is its early design study.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/icon-512.png","foundingDate":"2025","founder":{"@type":"Person","name":"Kwazi Khumalo","jobTitle":"Founder and CEO"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://khumalo.co/#org","name":"Khumalo Automobiles","alternateName":["Khumalo","Khumalo Automobiles Pty Ltd"],"legalName":"Khumalo Automobiles Pty Ltd","identifier":"2025/568081/07","description":"Khumalo Automobiles is a South African hypercar maker in Cape Town, developing its first hand-built hypercar, drawn by hand and to be revealed in person.","url":"https://khumalo.co","email":"khumaloautomobiles@outlook.com","logo":"https://khumalo.co/assets/brand/icon-512.png","foundingDate":"2025","founder":{"@type":"Person","name":"Kwazi Khumalo","jobTitle":"Founder and CEO"},"address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressCountry":"ZA"},"sameAs":["https://www.instagram.com/khumalo.co/"]},{"@type":"WebSite","@id":"https://khumalo.co/#site","name":"Khumalo Automobiles","url":"https://khumalo.co","publisher":{"@id":"https://khumalo.co/#org"}}]}</script>
 {{jsonld}}
 </head>
 <body class="{{bodyclass}}">
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-in">
-    <img class="splash-crest" src="assets/brand/khumalo-crest.webp" alt="" width="54" height="96">
     <span class="splash-mark wordmark"></span>
     <i class="splash-rule"></i>
     <p class="splash-hello">Welcome to <em>Khumalo</em></p>
@@ -47,12 +46,10 @@
 <header class="hdr{{hdrclass}}" id="hdr">
   <div class="wrap hdr-in">
     <button class="app-back" id="appBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg><span>Back</span></button>
-    <a class="brand" href="index.html" aria-label="Khumalo, home"><img src="assets/brand/khumalo-crest.webp" alt="" width="26" height="46"><span class="wordmark" aria-hidden="true"></span></a>
+    <a class="brand" href="index.html" aria-label="Khumalo, home"><span class="wordmark" aria-hidden="true"></span></a>
     <nav class="hdr-nav" aria-label="Primary">
-      <a class="hide-md" href="a28.html"{{nav_a28}}>A28</a>
-      <a class="hide-md" href="engineering.html"{{nav_engineering}}>Engineering</a>
-      <a class="hide-md" href="atelier.html"{{nav_atelier}}>Atelier</a>
-      <a class="hide-md" href="sourcing.html"{{nav_sourcing}}>Sourcing</a>
+      <a class="hide-md" href="marque.html"{{nav_marque}}>The Marque</a>
+      <a class="hide-md" href="journal.html"{{nav_journal}}>Journal</a>
       <a class="hide-sm" href="enquire.html"{{nav_enquire}}>Enquire</a>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
@@ -61,7 +58,7 @@
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
   <div class="wrap menu-top">
-    <a class="brand" href="index.html" aria-label="Khumalo, home" style="color:#F4F1EB"><img src="assets/brand/khumalo-crest.webp" alt="" width="26" height="46"><span class="wordmark" aria-hidden="true"></span></a>
+    <a class="brand" href="index.html" aria-label="Khumalo, home" style="color:#F4F1EB"><span class="wordmark" aria-hidden="true"></span></a>
     <button class="menu-btn" id="menuClose" type="button" style="color:#F4F1EB"><span>Close</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.3"/></svg></button>
   </div>
   <div class="wrap menu-body">
@@ -70,9 +67,6 @@
 {{menu_items}}
       </ul>
     </nav>
-    <figure class="menu-figure" aria-hidden="true">
-{{menu_figs}}
-    </figure>
   </div>
   <div class="wrap menu-foot">
     <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>
@@ -87,21 +81,22 @@
 {{body}}
 </main>
 {{partial:tabbar.html}}
+<nav class="mcta-nav" aria-label="Quick enquiry"><a class="mcta" id="mcta" href="enquire.html">Enquire</a></nav>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5 1.5 8l1 1L6.3 5.2V12h1.4V5.2L11.5 9l1-1z"/></svg></button>
 
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
       <span class="wordmark foot-mark" role="img" aria-label="Khumalo"></span>
-      <p style="color:#A29F97;max-width:34ch;font-size:.92rem">South African hypercars in development, vehicle sourcing for clients, and restoration. Cape Town.</p>
+      <p style="color:#A29F97;max-width:34ch;font-size:.92rem">Hand-built cars, in development in Cape Town. Drawn by hand, revealed in person.</p>
     </div>
     <div>
       <h2>The marque</h2>
-      <ul><li><a href="a28.html">Project A28</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="atelier.html">The Atelier</a></li><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li></ul>
+      <ul><li><a href="marque.html">The Marque</a></li><li><a href="journal.html">The Journal</a></li></ul>
     </div>
     <div>
-      <h2>Services</h2>
-      <ul><li><a href="sourcing.html">Vehicle Sourcing</a></li><li><a href="client-services.html">Client Services</a></li><li><a href="esports.html">Khumalo eSports</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li class="app-link"><a href="app.html">The Khumalo app</a></li><li><a href="signin.html">Client sign in</a></li></ul>
+      <h2>Clients</h2>
+      <ul><li><a href="client-services.html">Client Services</a></li><li><a href="enquire.html">Private Enquiry</a></li><li><a href="enquire.html#faq">Questions</a></li><li class="app-link"><a href="app.html">The Khumalo app</a></li><li><a href="signin.html">Client sign in</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -127,18 +122,13 @@
   <div class="wrap foot-official">
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
-  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a><a href="settings.html">Settings</a></nav><span>Project A28, as shown, is an early design study and not the final car. Images are renders of the study, and nothing shown is a final specification.</span></div>
+  <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a><a href="settings.html">Settings</a></nav><span>Khumalo's first car is in development and will be revealed in person.</span></div>
   <div class="focus footrows" aria-hidden="true">
     <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
     <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-  <img id="lbImg" src="assets/a28/a28-front.webp" alt="">
-  <div class="lb-bar"><span class="label" id="lbCap"></span><button class="icon-btn" type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 1 2l5 5-5 5 1 1 5-5 5 5 1-1-5-5 5-5-1-1-5 5z"/></svg></button></div>
-</dialog>
-{{concierge}}
 <script src="js/khumalo.js" defer></script>
 <script src="js/newsletter.js" defer></script>
 {{scripts}}</body>
