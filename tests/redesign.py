@@ -68,7 +68,7 @@ async def main():
             r = await pg.request.get(BASE + u); check(f'{u} served', r.ok)
         sp = await (await b.new_context(service_workers='block')).new_page()
         await sp.goto(BASE + 'index.html?splash=1'); await sp.wait_for_timeout(1800)
-        check('app welcome screen shows on launch', await sp.evaluate("getComputedStyle(document.getElementById('splash')).display") == 'grid' and 'Welcome to' in await sp.inner_text('#splash'))
+        check('app welcome screen shows on launch', await sp.evaluate("getComputedStyle(document.getElementById('splash')).display") == 'grid' and 'Welcome to' in await sp.text_content('#splash'))
         await sp.wait_for_timeout(2600)
         check('app welcome screen clears itself', await sp.evaluate("getComputedStyle(document.getElementById('splash')).display") == 'none')
         await sp.goto(BASE + 'marque.html?splash=1'); await sp.wait_for_timeout(300)
