@@ -17,7 +17,7 @@ async def main():
             await pg.goto(BASE + 'index.html'); await pg.wait_for_timeout(2500)
             check(f'{dev} home is text-led: no film, 3D or car renders', await pg.evaluate("!document.querySelector('video,canvas,model-viewer,img[src*=a28],img[src*=film],img[src*=sketch]')"))
             check(f'{dev} wordmark is the only mark (no crest)', await pg.evaluate("!document.querySelector('img[src*=crest]') && !!document.querySelector('.hdr .wordmark') && !!document.querySelector('.home-mark')"))
-            check(f'{dev} home is a front door: four doors, no long copy', await pg.evaluate("document.querySelectorAll('.doors a').length") == 4 and not await pg.evaluate("/drawn by hand|revealed/i.test(document.querySelector('main').innerText)"))
+            check(f'{dev} home is a front door: four explore tiles, paint row, no long copy', await pg.evaluate("document.querySelectorAll('.explore a').length") == 4 and await pg.evaluate("document.querySelectorAll('#pal .tile').length") == 7 and not await pg.evaluate("/drawn by hand|revealed/i.test(document.querySelector('main').innerText)"))
             await pg.goto(BASE + 'marque.html'); await pg.wait_for_timeout(400)
             check(f'{dev} Marque links to colours and specification', await pg.locator('a[href="first-car.html"]').count() >= 1)
             check(f'{dev} values are global', await pg.evaluate("!/Africanism/.test(document.body.innerText) && /Heritage/.test(document.body.innerText)"))
@@ -45,7 +45,7 @@ async def main():
             await pg.goto(BASE + 'settings.html'); await pg.check('input[name=theme][value=dark]', force=True); await pg.goto(BASE + 'journal.html'); await pg.wait_for_timeout(300)
             check(f'{dev} dark mode (set in Settings) remembered', await pg.evaluate("document.documentElement.dataset.theme") == 'dark')
             bg = await pg.evaluate("getComputedStyle(document.querySelector('.tone-paper')).backgroundColor")
-            check(f'{dev} dark mode darkens light rooms', bg == 'rgb(27, 28, 26)', bg)
+            check(f'{dev} dark mode darkens light rooms', bg == 'rgb(18, 18, 18)', bg)
             await pg.goto(BASE + 'settings.html'); await pg.check('input[name=theme][value=auto]', force=True); await pg.goto(BASE + 'journal.html'); await pg.wait_for_timeout(300)
             # journal
             n = await pg.locator('.j-card').count(); check(f'{dev} journal lists posts', n == 2, str(n))

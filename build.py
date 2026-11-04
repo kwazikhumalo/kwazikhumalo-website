@@ -121,7 +121,7 @@ def render(page):
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
         '{{menu_items}}': menu_items,
-        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'),
+        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_first_car}}': cur('first-car'),
         '{{body}}': body,
         '{{scripts}}': scripts,
         '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),

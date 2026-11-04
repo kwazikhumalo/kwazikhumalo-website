@@ -7,7 +7,7 @@
 <meta name="description" content="Khumalo Automobiles makes hand-built cars in Cape Town, South Africa. Our first is in development.">
 <meta name="google-site-verification" content="F1681W27FCCR9fH-BcQjar99s64Ve0vXe_vczLGnv9k">
 <link rel="canonical" href="https://khumalo.co/">
-<meta name="theme-color" content="#101110">
+<meta name="theme-color" content="#000000">
 <script src="js/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khumalo Automobiles">
@@ -45,12 +45,16 @@
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="hdr" id="hdr">
+  <p class="hdr-bar"><a href="enquire.html#t-commission"><b>Our first car is in development.</b> <span>Register your interest</span></a></p>
   <div class="wrap hdr-in">
     <button class="app-back" id="appBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg><span>Back</span></button>
+    <nav class="hdr-nav hdr-left" aria-label="Primary">
+      <a href="marque.html">The Marque</a>
+      <a href="first-car.html">Our First Car</a>
+      <a href="journal.html">Journal</a>
+    </nav>
     <a class="brand" href="index.html" aria-label="Khumalo, home"><span class="wordmark" aria-hidden="true"></span></a>
-    <nav class="hdr-nav" aria-label="Primary">
-      <a class="hide-md" href="marque.html">The Marque</a>
-      <a class="hide-md" href="journal.html">Journal</a>
+    <nav class="hdr-nav hdr-right" aria-label="Enquiries and menu">
       <a class="hide-sm" href="enquire.html">Enquire</a>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
     </nav>
@@ -59,8 +63,8 @@
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
   <div class="wrap menu-top">
-    <a class="brand" href="index.html" aria-label="Khumalo, home" style="color:#F4F1EB"><span class="wordmark" aria-hidden="true"></span></a>
-    <button class="menu-btn" id="menuClose" type="button" style="color:#F4F1EB"><span>Close</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    <a class="brand" href="index.html" aria-label="Khumalo, home" style="color:#FFFFFF"><span class="wordmark" aria-hidden="true"></span></a>
+    <button class="menu-btn" id="menuClose" type="button" style="color:#FFFFFF"><span>Close</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.3"/></svg></button>
   </div>
   <div class="wrap menu-body">
     <nav aria-label="All pages">
@@ -85,14 +89,37 @@
 <main id="main">
 <section class="tone-dark home-hero" aria-labelledby="hero-h" data-ch="Welcome">
     <div class="wrap home-hero-in">
-      <p class="eyebrow">Cape Town</p>
       <h1 class="sr-only" id="hero-h">Khumalo Automobiles</h1>
       <span class="wordmark home-mark" aria-hidden="true"></span>
-      <p class="lede home-lede">Hand-built cars.</p>
+      <p class="home-lede">Hand-built cars. Cape Town.</p>
+      <a class="link-arrow" href="marque.html">Explore</a>
     </div>
-    <div class="focus brandwall" aria-hidden="true">
-      <img class="f-blur" src="assets/backgrounds/bg-wall-blur.webp" alt="" width="1920" height="1080">
-      <img class="f-sharp" src="assets/backgrounds/bg-wall.webp" alt="" width="1920" height="1080">
+  </section>
+
+  <section class="tone-ivory promise" aria-label="About Khumalo">
+    <ul class="wrap promise-list">
+      <li>Built by hand</li>
+      <li>Very small numbers</li>
+      <li>By appointment</li>
+      <li>Cape Town, South Africa</li>
+    </ul>
+  </section>
+
+  <section class="tone-ivory room-sm" aria-labelledby="pal-h" data-ch="Paint">
+    <div class="wrap">
+      <div class="row-head">
+        <h2 class="d-2" id="pal-h">The palette</h2>
+        <div class="row-ctl"><button class="row-btn" type="button" data-row="pal" data-dir="-1" aria-label="Previous colours">‹</button><button class="row-btn" type="button" data-row="pal" data-dir="1" aria-label="Next colours">›</button><a class="link-arrow" href="first-car.html">View all</a></div>
+      </div>
+      <ul class="tiles row" id="pal" aria-label="Paint colours for our first car">
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-studio.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-studio-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Studio Black</span><span class="tile-d">Deep gloss black</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-satin-white.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-satin-white-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Satin White</span><span class="tile-d">Warm, soft satin</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-verde-mara.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-verde-mara-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Verde Mara</span><span class="tile-d">Deep green, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-verde-pampa.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-verde-pampa-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Verde Pampa</span><span class="tile-d">Soft natural green, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-grigio-londra.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-grigio-londra-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Grigio Londra</span><span class="tile-d">Architectural grey, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-azzurro.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-azzurro-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Azzurro Sardegna</span><span class="tile-d">Light coastal blue, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-rose-gold.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-rose-gold-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Rose Gold</span><span class="tile-d">Special editions</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -103,14 +130,23 @@
     </div>
   </section>
 
-  <section class="tone-ivory room" aria-label="Explore Khumalo" data-ch="Explore">
+  <section class="tone-dark room" aria-labelledby="wl-h">
+    <div class="wrap waitlist">
+      <h2 class="d-1" id="wl-h">Our first car</h2>
+      <p class="copy">In development in Cape Town, and built by hand in very small numbers. Register your interest and we will tell you first.</p>
+      <a class="btn light" href="enquire.html#t-commission">Register your interest</a>
+    </div>
+  </section>
+
+  <section class="tone-ivory room" aria-labelledby="ex-h" data-ch="Explore">
     <div class="wrap">
-      <ol class="doors">
-        <li class="rv"><a href="marque.html"><span class="eyebrow">01</span><span class="door-t">The Marque</span><span class="door-s">Who we are</span></a></li>
-        <li class="rv rv-d1"><a href="journal.html"><span class="eyebrow">02</span><span class="door-t">The Journal</span><span class="door-s">Notes from the studio</span></a></li>
-        <li class="rv rv-d2"><a href="client-services.html"><span class="eyebrow">03</span><span class="door-t">Client Services</span><span class="door-s">Restoration and presentations</span></a></li>
-        <li class="rv rv-d3"><a href="enquire.html"><span class="eyebrow">04</span><span class="door-t">Private Enquiry</span><span class="door-s">Begin a conversation</span></a></li>
-      </ol>
+      <h2 class="d-2" id="ex-h">Explore</h2>
+      <ul class="explore">
+        <li><a href="marque.html"><span class="ex-t">The Marque</span><span class="ex-s">Who we are</span><span class="link-arrow">Explore</span></a></li>
+        <li><a href="journal.html"><span class="ex-t">The Journal</span><span class="ex-s">Notes from the studio</span><span class="link-arrow">Read</span></a></li>
+        <li><a href="client-services.html"><span class="ex-t">Client Services</span><span class="ex-s">Restoration and presentations</span><span class="link-arrow">Explore</span></a></li>
+        <li><a href="enquire.html"><span class="ex-t">Private Enquiry</span><span class="ex-s">Begin a conversation</span><span class="link-arrow">Enquire</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -130,7 +166,7 @@
   <div class="wrap foot-grid">
     <div>
       <span class="wordmark foot-mark" role="img" aria-label="Khumalo"></span>
-      <p style="color:#A29F97;max-width:34ch;font-size:.92rem">Hand-built cars, in development in Cape Town.</p>
+      <p style="color:#A6A6A6;max-width:34ch;font-size:.92rem">Hand-built cars, in development in Cape Town.</p>
     </div>
     <div>
       <h2>The marque</h2>
@@ -142,7 +178,7 @@
     </div>
     <div>
       <h2>Contact</h2>
-      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><span style="font-size:.92rem;color:#A29F97">Cape Town, South Africa</span></li></ul>
+      <ul><li><a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a></li><li><span style="font-size:.92rem;color:#A6A6A6">Cape Town, South Africa</span></li></ul>
     </div>
   </div>
   <div class="wrap foot-nl">
@@ -165,13 +201,10 @@
     <p><strong>Official channels.</strong> Khumalo speaks only through khumalo.co and the accounts linked on this site. Khumalo merchandise is sold only at our Cape Town headquarters and at Khumalo events. We never ask for deposits or payments by direct message, and event invitations come only from us. If you are unsure whether something is genuine, email <a href="mailto:khumaloautomobiles@outlook.com">khumaloautomobiles@outlook.com</a>.</p>
   </div>
   <div class="wrap fine"><span>© <span id="yr">2026</span> Khumalo · Khumalo Automobiles Pty Ltd. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="accessibility.html">Accessibility</a><a href="settings.html">Settings</a></nav><span>Khumalo's first car is in development.</span></div>
-  <div class="focus footrows" aria-hidden="true">
-    <img class="f-blur" src="assets/backgrounds/bg-rows-blur.webp" alt="" loading="lazy" width="1920" height="991">
-    <img class="f-sharp" src="assets/backgrounds/bg-rows.webp" alt="" loading="lazy" width="1920" height="991">
-  </div>
 </footer>
 
 <script src="js/khumalo.js" defer></script>
 <script src="js/newsletter.js" defer></script>
+<script src="js/rows.js" defer></script>
 </body>
 </html>

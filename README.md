@@ -158,3 +158,7 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - Group changes into one pull request where you can: one merge = one deploy. Deploy previews on pull requests are free and unlimited, so check there first.
 - If credits run out, Netlify skips deploys ("Skipped due to account credit usage exceeded") and, if bandwidth runs out too, pauses the site until the next cycle. After the reset, go to Deploys → Trigger deploy → Deploy project to publish the latest `main`. Upgrading (Personal, US$9/month, 1,000 credits) resumes immediately.
 
+
+## Look (November 2026)
+
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Gilda Display for headings (in capitals), menus and labels; EB Garamond for text. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.

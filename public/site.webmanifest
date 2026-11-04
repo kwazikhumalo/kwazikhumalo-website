@@ -13,8 +13,8 @@
   "minimal-ui"
  ],
  "orientation": "any",
- "background_color": "#101110",
- "theme_color": "#101110",
+ "background_color": "#0B0B0B",
+ "theme_color": "#0B0B0B",
  "categories": [
   "lifestyle",
   "business"
