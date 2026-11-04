@@ -813,3 +813,7 @@ button.tile-img:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .hdr.over:not(.past){background:transparent!important;border-bottom-color:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;--hdr-fg:#fff;--hdr-muted:rgba(255,255,255,.82);color:#fff}
 @media (prefers-reduced-motion:reduce){.cine-ph img{animation:none}.split-ph img,.explore.ex-ph img{transition:none}}
 .cine-quote .cine-ph::after{background:rgba(0,0,0,.42)}
+/* Opening film */
+.cine-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.cine-film.is-playing video{opacity:1}
+.cine-film img{animation:none}

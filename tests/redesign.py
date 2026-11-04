@@ -15,7 +15,7 @@ async def main():
             await ctx.route('**/vendor/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript'))
             pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto(BASE + 'index.html'); await pg.wait_for_timeout(2500)
-            check(f'{dev} home has no film, 3D or car renders; photographs are self-hosted places and craft', await pg.evaluate("!document.querySelector('video,canvas,model-viewer,img[src*=a28],img[src*=film],img[src*=sketch]') && [...document.querySelectorAll('main img')].every(i=>/assets\\/(place|materials)\\//.test(i.getAttribute('src')))"))
+            check(f'{dev} home: only the self-hosted landscape film, no 3D or car renders; photographs are places and craft', await pg.evaluate("[...document.querySelectorAll('video')].every(v=>/assets\\/opening\\//.test(v.dataset.lg||''))&&!document.querySelector('canvas,model-viewer,img[src*=a28],img[src*=sketch]') && [...document.querySelectorAll('main img')].every(i=>/assets\\/(place|materials)\\//.test(i.getAttribute('src')))"))
             check(f'{dev} wordmark is the only mark (no crest)', await pg.evaluate("!document.querySelector('img[src*=crest]') && !!document.querySelector('.hdr .wordmark') && !!document.querySelector('.cine-mark')"))
             check(f'{dev} home is a front door: four explore tiles, paint row, no long copy', await pg.evaluate("document.querySelectorAll('.explore a').length") == 4 and await pg.evaluate("document.querySelectorAll('#pal .tile').length") == 7 and not await pg.evaluate("/drawn by hand|revealed/i.test(document.querySelector('main').innerText)"))
             await pg.goto(BASE + 'marque.html'); await pg.wait_for_timeout(400)

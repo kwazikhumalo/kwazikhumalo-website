@@ -166,3 +166,7 @@ Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, b
 ## Photography (November 2026)
 
 Real photographs of Cape Town, the Western Cape and handwork, from Unsplash (Unsplash License: free for commercial use, credit not required but given on `credits.html`). They live in `public/assets/place/` as WebP at 1200 and 2000 px wide, self-hosted so visitors' browsers contact no other company. They show places and craft, never a car, and are not presented as Khumalo's own workshop. Full-bleed sections (`.cine`) drift very slowly; with reduced motion they stay still. To swap a photo, replace both sizes under the same name and update `credits.html`.
+
+## Opening film
+
+`assets/opening/opening-{1600,960}.{mp4,webm}`: a 45-second silent loop cut from six Pexels clips of the Cape Peninsula and a vineyard (credited on `credits.html`), slowed slightly, lightly graded and joined with crossfades (recipe: trim 7 s from each, `setpts=1.25*PTS`, 1.4 s `xfade`). `js/opening.js` picks the phone or desktop size, MP4 (H.264) or WebM for browsers without H.264, plays it only while the opening is on screen, and keeps the still frame (`assets/place/opening-poster*.webp`) for reduced motion and data-saver.
