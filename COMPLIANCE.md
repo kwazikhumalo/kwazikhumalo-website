@@ -20,7 +20,7 @@ No website can be guaranteed free of legal risk. What follows is what applies to
 | Law | Status |
 |---|---|
 | **ECTA s43** (South Africa) | Business details on the Terms page: registered name, registration number 2025/568081/07, director, email, Information Officer. **Still needed:** physical address and address for legal notices; phone number if you want one shown. |
-| **Consumer Protection Act** (South Africa) | No sales or payments on the site, no unsupported claims, no images or specifications of an unrevealed car, no fake reviews. Complaints route via MIOSA for sourcing and restoration. |
+| **Consumer Protection Act** (South Africa) | No sales or payments on the site, no unsupported claims, no images or specifications of the car in development, no fake reviews. Complaints route via MIOSA for sourcing and restoration. |
 | **EU/UK consumer law** (distance selling) | Not triggered: nothing is sold online. Terms keep foreign consumers' mandatory rights. |
 | **Advertising standards** (ARB in SA, FTC in the US) | Claims are marked "planned" or "concept"; no performance figures until measured. Keep it that way. |
 

@@ -35,7 +35,7 @@
   var hdr = $('.hdr');
   if (hdr) {
     var solidAt = function () { var hero = $('.film, .p-hero'); return hero ? Math.max(60, hero.offsetHeight - 140) : 10; };
-    var onScroll = function () { hdr.classList.toggle('solid', window.scrollY > solidAt()); };
+    var onScroll = function () { hdr.classList.toggle('solid', window.scrollY > solidAt()); hdr.classList.toggle('past', window.scrollY > 40); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 

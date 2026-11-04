@@ -56,7 +56,7 @@ async def main():
             # signed in
             await ctx.add_init_script("try{localStorage.setItem('kh.session','x')}catch(e){}; window.__sb={user:{id:'u-1',email:'client@example.com'},otp:[],inserted:[],deleted:[]};")
             await pg.goto(BASE + 'portal.html'); await pg.wait_for_timeout(600)
-            check(f'{dev} portal shows client', await pg.is_visible('#pIn') and (await pg.inner_text('#pName')) == 'Thandi M')
+            check(f'{dev} portal shows client', await pg.is_visible('#pIn') and (await pg.text_content('#pName')).strip() == 'Thandi M')
             check(f'{dev} portal has no saved-builds section', await pg.locator('#pBuilds').count() == 0)
             txt = await pg.inner_text('#pComms')
             check(f'{dev} portal shows commission and updates as text', 'bodywork' in txt.lower() and 'Monocoque <b>cured</b>.' in txt, txt[:120])

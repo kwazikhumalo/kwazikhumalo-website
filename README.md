@@ -157,3 +157,17 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - `netlify.toml` skips the deploy when a merge changes nothing the live site uses (tests, docs, GitHub settings, Dependabot updates of test tools).
 - Group changes into one pull request where you can: one merge = one deploy. Deploy previews on pull requests are free and unlimited, so check there first.
 - If credits run out, Netlify skips deploys ("Skipped due to account credit usage exceeded") and, if bandwidth runs out too, pauses the site until the next cycle. After the reset, go to Deploys → Trigger deploy → Deploy project to publish the latest `main`. Upgrading (Personal, US$9/month, 1,000 credits) resumes immediately.
+
+
+## Look (November 2026)
+
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+
+## Photography (November 2026)
+
+Real photographs of Cape Town, the Western Cape and handwork, from Unsplash (Unsplash License: free for commercial use, credit not required but given on `credits.html`). They live in `public/assets/place/` as WebP at 1200 and 2000 px wide, self-hosted so visitors' browsers contact no other company. They show places and craft, never a car, and are not presented as Khumalo's own workshop. Full-bleed sections (`.cine`) drift very slowly; with reduced motion they stay still. To swap a photo, replace both sizes under the same name and update `credits.html`.
+
+## Opening film
+
+`assets/opening/opening-{1600,960}.{mp4,webm}`: a 45-second silent loop cut from six Pexels clips of the Cape Peninsula and a vineyard (credited on `credits.html`), slowed slightly, lightly graded and joined with crossfades (recipe: trim 7 s from each, `setpts=1.25*PTS`, 1.4 s `xfade`). `js/opening.js` picks the phone or desktop size, MP4 (H.264) or WebM for browsers without H.264, plays it only while the opening is on screen, and keeps the still frame (`assets/place/opening-poster*.webp`) for data-saver. It plays for everyone (including people with reduced motion set, since Windows often sets it by default); the Pause button on the film stops it and is remembered (`kh.film`).
+

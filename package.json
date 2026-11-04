@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "khumalo.co \u2014 Khumalo Automobiles website and app",
+  "description": "khumalo.co — Khumalo Automobiles website and app",
   "scripts": {
     "build": "python3 build.py",
     "preview": "python3 build.py --preview",
@@ -14,5 +14,9 @@
   },
   "dependencies": {
     "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
   }
 }

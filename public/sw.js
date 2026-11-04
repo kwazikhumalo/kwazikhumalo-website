@@ -4,12 +4,11 @@
    then to the offline page. The app's tab pages are saved on install.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, and anything on another domain. */
-const VERSION = 'kh-v9';
+const VERSION = 'kh-v11';
 const PAGES = ['/index.html', '/marque.html', '/journal.html', '/enquire.html', '/settings.html'];
 const FRESH = 24 * 3600 * 1000;
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
-  '/fonts/bodoni-moda-latin-400-normal.woff2', '/fonts/bodoni-moda-latin-400-italic.woff2', '/fonts/montserrat-latin-400-normal.woff2', '/fonts/montserrat-latin-500-normal.woff2',
-  '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-192.png'];
+  '/fonts/syncopate-latin-400-normal.woff2', '/fonts/jost-latin-400-normal.woff2', '/fonts/jost-latin-300-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-192.png'];
 
 // A response that came through a redirect can't be replayed for a page load, so store a clean copy.
 const clean = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);

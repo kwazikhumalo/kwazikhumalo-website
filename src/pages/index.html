@@ -1,87 +1,91 @@
-<!--{"title":"Khumalo Automobiles — Hand-Built Cars, Cape Town","desc":"Khumalo Automobiles is a small car company in Cape Town, South Africa. Our first car is being drawn by hand and will be revealed in person. Restoration and private presentations by appointment.","path":"/","nav":"","scripts":[]}-->
-  <section class="tone-dark home-hero" aria-labelledby="hero-h" data-ch="Welcome">
-    <div class="wrap home-hero-in">
-      <p class="eyebrow">Khumalo Automobiles · Cape Town</p>
-      <h1 class="sr-only" id="hero-h">Khumalo Automobiles</h1>
-      <span class="wordmark home-mark" aria-hidden="true"></span>
-      <p class="lede home-lede">Hand-built cars, drawn by hand. Our first is in development, and it will be revealed in person.</p>
-      <div class="cta-row"><a class="btn" href="marque.html">The marque</a><a class="btn ghost" href="enquire.html">Private enquiry</a></div>
+<!--{"title":"Khumalo","desc":"Khumalo is a car company in Cape Town, South Africa. Our first car is in development.","path":"/","nav":"","scripts":["rows","opening"],"overHero":true}-->
+  <section class="cine cine-hero" aria-labelledby="hero-h" data-ch="Welcome">
+    <div class="cine-ph cine-film" id="openingFilm">
+      <img src="assets/place/opening-poster-960.webp" srcset="assets/place/opening-poster-960.webp 960w, assets/place/opening-poster.webp 1600w" sizes="100vw" alt="The Western Cape coastline in golden light" width="1600" height="900" fetchpriority="high" decoding="async">
+      <video muted autoplay playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-sm="assets/opening/opening-960.mp4" data-lg="assets/opening/opening-1600.mp4"></video>
     </div>
-    <div class="focus brandwall" aria-hidden="true">
-      <img class="f-blur" src="assets/backgrounds/bg-wall-blur.webp" alt="" width="1920" height="1080">
-      <img class="f-sharp" src="assets/backgrounds/bg-wall.webp" alt="" width="1920" height="1080">
+    <div class="cine-in wrap">
+      <h1 class="sr-only" id="hero-h">Khumalo</h1>
+      <span class="wordmark cine-mark" aria-hidden="true"></span>
+      <p class="cine-line">Hand-built cars. Cape Town.</p>
+      <a class="link-arrow cine-link" href="marque.html">Explore</a>
+    </div>
+    <button class="filmbtn" id="filmBtn" type="button" aria-pressed="false" aria-label="Pause the film" hidden><span class="fb-ic" aria-hidden="true"></span><span class="fb-l">Pause</span></button>
+  </section>
+
+  <section class="tone-ivory promise" aria-label="About Khumalo">
+    <ul class="wrap promise-list">
+      <li>Built by hand</li>
+      <li>Very small numbers</li>
+      <li>By appointment</li>
+      <li>Cape Town, South Africa</li>
+    </ul>
+  </section>
+
+  <section class="tone-ivory room" aria-labelledby="line-h">
+    <div class="wrap split">
+      <figure class="split-ph rv"><img src="assets/place/pencil-wood-1200.webp" srcset="assets/place/pencil-wood-1200.webp 1200w, assets/place/pencil-wood-2000.webp 2000w" sizes="(max-width: 800px) 100vw, 50vw" alt="A hand marking a line on a wooden board with a pencil" width="1200" height="800" loading="lazy" decoding="async"></figure>
+      <div class="split-tx">
+        <h2 class="d-1" id="line-h">It begins with a line</h2>
+        <p class="copy">Every Khumalo starts by hand, one line at a time, long before anything is built. Slowly, carefully, and without shortcuts.</p>
+        <a class="link-arrow" href="journal-drawn-by-hand.html">Read the story</a>
+      </div>
     </div>
   </section>
 
-  <section class="tone-ivory room-sm statement">
+  <section class="cine cine-band" aria-labelledby="home-h" data-ch="Home">
+    <div class="cine-ph"><img src="assets/place/table-mountain-1200.webp" srcset="assets/place/table-mountain-1200.webp 1200w, assets/place/table-mountain-2000.webp 2000w" sizes="100vw" alt="Table Mountain under a blanket of cloud, seen from Lion’s Head" width="1200" height="800" loading="lazy" decoding="async"></div>
+    <div class="cine-in wrap">
+      <h2 class="d-1" id="home-h">Made in the Western Cape</h2>
+      <p class="cine-copy">Between the mountain and two oceans. The light, the coastline and the craft of this place shape everything we make.</p>
+    </div>
+  </section>
+
+  <section class="tone-ivory room-sm" aria-labelledby="pal-h" data-ch="Paint">
     <div class="wrap">
-      <blockquote class="rv">We don't build cars. We build beauty, together.</blockquote>
-      <span class="label">The Khumalo ethos</span>
+      <div class="row-head">
+        <h2 class="d-2" id="pal-h">The palette</h2>
+        <div class="row-ctl"><button class="row-btn" type="button" data-row="pal" data-dir="-1" aria-label="Previous colours">‹</button><button class="row-btn" type="button" data-row="pal" data-dir="1" aria-label="Next colours">›</button><a class="link-arrow" href="first-car.html">View all</a></div>
+      </div>
+      <ul class="tiles row" id="pal" aria-label="Paint colours for our first car">
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-studio.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-studio-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Studio Black</span><span class="tile-d">Deep gloss black</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-satin-white.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-satin-white-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Satin White</span><span class="tile-d">Warm, soft satin</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-verde-mara.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-verde-mara-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Verde Mara</span><span class="tile-d">Deep green, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-verde-pampa.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-verde-pampa-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Verde Pampa</span><span class="tile-d">Soft natural green, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-grigio-londra.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-grigio-londra-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Grigio Londra</span><span class="tile-d">Architectural grey, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-azzurro.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-azzurro-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Azzurro Sardegna</span><span class="tile-d">Light coastal blue, metallic</span></a></li>
+          <li class="tile"><a href="first-car.html" class="tile-link"><span class="tile-img"><img src="assets/materials/paint-rose-gold.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img class="tile-b" src="assets/materials/paint-rose-gold-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="tile-n">Rose Gold</span><span class="tile-d">Special editions</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="tone-ivory room" aria-labelledby="phil-h" data-ch="The house">
+  <section class="tone-ivory room" aria-labelledby="wl-h">
+    <div class="wrap split split-rev">
+      <figure class="split-ph rv"><img src="assets/place/franschhoek-1200.webp" srcset="assets/place/franschhoek-1200.webp 1200w, assets/place/franschhoek-2000.webp 2000w" sizes="(max-width: 800px) 100vw, 50vw" alt="Vineyards in a green valley beneath a mountain" width="1200" height="800" loading="lazy" decoding="async"></figure>
+      <div class="split-tx">
+        <h2 class="d-1" id="wl-h">Our first car</h2>
+        <p class="copy">In development, and built by hand in very small numbers. Register your interest and we will tell you first.</p>
+        <a class="btn" href="enquire.html#t-commission">Register your interest</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cine cine-band cine-quote" aria-label="The Khumalo ethos">
+    <div class="cine-ph"><img src="assets/place/llandudno-1200.webp" srcset="assets/place/llandudno-1200.webp 1200w, assets/place/llandudno-2000.webp 2000w" sizes="100vw" alt="Sunset over Llandudno beach, seen through the fynbos" width="1200" height="800" loading="lazy" decoding="async"></div>
+    <div class="cine-in wrap">
+      <blockquote>We don't build cars. We build beauty, together.</blockquote>
+      <span class="cine-small">The Khumalo ethos</span>
+    </div>
+  </section>
+
+  <section class="tone-ivory room" aria-labelledby="ex-h" data-ch="Explore">
     <div class="wrap">
-      <div class="grid-2 align-end">
-        <div class="stack">
-          <p class="eyebrow">Philosophy</p>
-          <h2 class="d-1" id="phil-h">How will it become <em>when we do it?</em></h2>
-        </div>
-        <div class="copy">
-          <p>Khumalo Automobiles is a hypercar, beauty and craftsmanship company in Cape Town, South Africa, founded by Kwazi Khumalo in 2025. We design original cars inspired by nature, by mechanical beauty and purity, and by the cultures, heritages and traditions of the world.</p>
-          <p>We favour the old-school engine over the modern electric one, and we take on difficult challenges to bring back the old feeling of exclusivity and comfort.</p>
-        </div>
-      </div>
-      <div class="principles mt-l">
-        <article class="rv"><span class="eyebrow">01</span><h3>Pride</h3><p>Every car carries the signature of the hands that made it.</p></article>
-        <article class="rv rv-d1"><span class="eyebrow">02</span><h3>Heritage</h3><p>Craft and traditions from cultures around the world, in every surface, stitch and detail.</p></article>
-        <article class="rv rv-d2"><span class="eyebrow">03</span><h3>Warmth</h3><p>Natural leather and wood, and a welcome that feels like family.</p></article>
-        <article class="rv rv-d3"><span class="eyebrow">04</span><h3>Beauty</h3><p>A car should be beautiful and functional, and worthy of existing as art.</p></article>
-        <article class="rv rv-d3"><span class="eyebrow">05</span><h3>Resilience</h3><p>Built to last for decades, by people who don't give up.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="tone-dark room" aria-labelledby="mp-h">
-    <div class="wrap grid-2">
-      <div class="stack"><p class="eyebrow">Mechanical purity</p><h2 class="d-1" id="mp-h">Felt, <em>not filtered</em></h2></div>
-      <div class="copy">
-        <p>An engine you can hear. A gearbox you shift yourself. Materials you can touch. Technology is there to serve the driver, never to stand between the driver and the road.</p>
-        <p>Every Khumalo begins as pencil on paper. The drawings stay in the studio until the car is ready to be shown.</p>
-        <a class="link-arrow" style="width:max-content" href="journal-drawn-by-hand.html">Why we begin on paper</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="tone-dark" aria-labelledby="mq-h" data-ch="Founder">
-    <div class="wrap room">
-      <div class="founder no-mark rv">
-        <div class="stack">
-          <p class="eyebrow">Founder &amp; CEO</p>
-          <h2 class="d-2" id="mq-h" style="font-style:italic">Kwazi Khumalo</h2>
-          <p class="copy">Kwazi founded Khumalo to build cars the way the great independent makers do. He believes a car should be both beautiful and functional, whatever it takes, and a work of art that deserves to exist for its own sake.</p>
-          <a class="link-arrow" style="width:max-content" href="marque.html">The marque</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tone-ivory room journal-teaser" aria-labelledby="jr-h">
-    <div class="wrap grid-2">
-      <div class="stack-lg">
-        <div class="stack"><p class="eyebrow">The Journal</p><h2 class="d-1" id="jr-h">Letters from <em>the drawing office</em></h2>
-        <p class="copy">Notes from the studio as they happen. Read them here, or have them sent to you. New entries arrive rarely.</p></div>
-        <a class="link-arrow" style="width:max-content" href="journal.html">Read the Journal</a>
-      </div>
-      <div class="j-sub"><h3 class="d-3">The Khumalo Journal, by email</h3><p class="copy">Notes from the studio, sent rarely. Subscribers hear first when our first car is revealed.</p><a class="btn" href="#nlForm">Subscribe</a></div>
-    </div>
-  </section>
-
-  <section class="tone-ivory room" aria-labelledby="inv-h">
-    <div class="wrap center stack-lg" style="justify-items:center">
-      <p class="eyebrow">A private invitation</p>
-      <h2 class="d-1" id="inv-h" style="max-width:16ch">Begin a <em>conversation</em></h2>
-      <p class="copy" style="text-align:center">Our first car will be built by hand in very small numbers and revealed in person. Register your interest, arrange a private presentation, or ask about restoring your own car.</p>
-      <div class="cta-row" style="justify-content:center"><a class="btn" href="enquire.html#t-commission">Register interest</a><a class="btn ghost" href="enquire.html#t-viewing">Arrange a presentation</a></div>
+      <h2 class="d-2" id="ex-h">Explore</h2>
+      <ul class="explore ex-ph">
+        <li><a href="marque.html"><img src="assets/place/chapmans-road-1200.webp" srcset="assets/place/chapmans-road-1200.webp 1200w, assets/place/chapmans-road-2000.webp 2000w" sizes="(max-width: 900px) 50vw, 25vw" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="ex-t">The Marque</span><span class="ex-s">Who we are</span></a></li>
+        <li><a href="journal.html"><img src="assets/place/leather-1200.webp" srcset="assets/place/leather-1200.webp 1200w, assets/place/leather-2000.webp 2000w" sizes="(max-width: 900px) 50vw, 25vw" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="ex-t">The Journal</span><span class="ex-s">Notes from the studio</span></a></li>
+        <li><a href="client-services.html"><img src="assets/place/workshop-1200.webp" srcset="assets/place/workshop-1200.webp 1200w, assets/place/workshop-2000.webp 2000w" sizes="(max-width: 900px) 50vw, 25vw" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="ex-t">Client Services</span><span class="ex-s">Restoration and presentations</span></a></li>
+        <li><a href="enquire.html"><img src="assets/place/blouberg-1200.webp" srcset="assets/place/blouberg-1200.webp 1200w, assets/place/blouberg-2000.webp 2000w" sizes="(max-width: 900px) 50vw, 25vw" alt="" width="1200" height="722" loading="lazy" decoding="async"><span class="ex-t">Private Enquiry</span><span class="ex-s">Begin a conversation</span></a></li>
+      </ul>
     </div>
   </section>

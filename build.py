@@ -37,6 +37,7 @@ UPDATED = '3 November 2026'
 
 NAV = [  # key, label, caption, href
     ('marque', 'The Marque', 'Who we are', 'marque.html'),
+    ('first-car', 'Our First Car', 'Colours · specification', 'first-car.html'),
     ('journal', 'The Journal', 'Notes from the studio', 'journal.html'),
     ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html'),
@@ -45,7 +46,7 @@ NAV = [  # key, label, caption, href
 import datetime
 
 def explore_rows():
-    rows = [('index.html', 'Home', 'Khumalo Automobiles')] + [(h, l, c) for k, l, c, h in NAV]
+    rows = [('index.html', 'Home', 'Khumalo')] + [(h, l, c) for k, l, c, h in NAV]
     seen, out = set(), []
     for h, l, c in rows:
         if h in seen: continue
@@ -83,7 +84,7 @@ def jsonld(meta):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
-        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo Automobiles", "legalName": "Khumalo Automobiles Pty Ltd",
+        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobiles Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-512.png",
                     "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
@@ -118,9 +119,9 @@ def render(page):
         '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo.jpg'),
         '{{bodyclass}}': ' '.join(filter(None, [meta.get('bodyclass', ''), 'page-' + page.stem,
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
-        '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
+        '{{hdrclass}}': (' always' if meta.get('solidHeader') else '') + (' over' if meta.get('overHero') else ''),
         '{{menu_items}}': menu_items,
-        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'),
+        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_first_car}}': cur('first-car'),
         '{{body}}': body,
         '{{scripts}}': scripts,
         '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),
