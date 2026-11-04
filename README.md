@@ -161,7 +161,7 @@ build.py           assembles pages; --preview writes single-file pages to previe
 
 ## Look (November 2026)
 
-Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Gilda Display for headings (in capitals), menus and labels; EB Garamond for text. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
 
 ## Photography (November 2026)
 
