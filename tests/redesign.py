@@ -96,7 +96,7 @@ async def main():
         check('website has no app tab bar', await tb.evaluate("getComputedStyle(document.getElementById('tabbar')).display") == 'none')
         await tb.goto(BASE + 'marque.html?app=1'); await tb.wait_for_timeout(600)
         check('app shows the bottom tab bar', await tb.evaluate("getComputedStyle(document.getElementById('tabbar')).display") == 'grid' and await tb.evaluate("getComputedStyle(document.getElementById('menuOpen')).display") == 'none')
-        check('app tab bar marks the current page', await tb.evaluate("document.querySelector('.tabbar [aria-current]').getAttribute('aria-label')") == 'The Marque')
+        check('app tab bar marks the current page', await tb.evaluate("document.querySelector('.tabbar [aria-current]').textContent.trim()") == 'Marque')
         check('app tab bar has Journal and Settings', await tb.locator('.tabbar a[href="settings.html"]').count() == 1 and await tb.locator('.tabbar a[href="journal.html"]').count() == 1)
         check('app splits long pages into chapters', await tb.evaluate("document.querySelectorAll('.chbar button').length") == 3 and await tb.evaluate("document.querySelectorAll('main > .ch-off').length") > 0)
         await tb.click('.chbar button:nth-child(2)'); await tb.wait_for_timeout(500)
