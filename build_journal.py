@@ -20,7 +20,7 @@ POSTS=[
 ]
 cards=''
 for i,p in enumerate(POSTS):
-    meta=dict(title=p['title']+' — Khumalo Journal', desc=p['dek'], path='/'+p['slug'], nav='', scripts=[], solidHeader=True, crumbs=[['Journal','journal.html'],[p['title'],None]], article=True)
+    meta=dict(title=p['title']+' | Khumalo', desc=p['dek'], path='/'+p['slug'], nav='', scripts=[], solidHeader=True, crumbs=[['Journal','journal.html'],[p['title'],None]], article=True)
     words=len(p['body'].split()); mins=max(1,round(words/200))
     nxt=POSTS[(i+1)%len(POSTS)]
     page=f'''<!--{json.dumps(meta, ensure_ascii=False)}-->
@@ -46,7 +46,7 @@ for i,p in enumerate(POSTS):
           <a href="{p['slug']}.html"><span class="label"><time datetime="2026-10">{DATE}</time> · {p['kicker']}</span><h2 class="d-3">{html.escape(p['title'])}</h2><p class="copy">{html.escape(p['dek'])}</p><span class="link-arrow" style="width:max-content">Read</span></a>
         </article>
 '''
-idx=f'''<!--{json.dumps(dict(title='The Journal — News from Khumalo Automobiles, Cape Town', desc='Notes from the Khumalo studio in Cape Town: how our first car is being drawn by hand, and news from the company as it happens.', path='/journal', nav='journal', scripts=[], solidHeader=True, crumbs=[['Journal',None]]), ensure_ascii=False)}-->
+idx=f'''<!--{json.dumps(dict(title='The Journal | Khumalo', desc='Notes from the Khumalo studio in Cape Town: how our first car is being drawn by hand, and news from the company as it happens.', path='/journal', nav='journal', scripts=[], solidHeader=True, crumbs=[['Journal',None]]), ensure_ascii=False)}-->
   <section class="tone-paper journal-index">
     <div class="wrap">
       {{{{crumbs}}}}
