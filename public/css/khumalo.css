@@ -701,3 +701,13 @@ body.locked{overflow:hidden}
 .founder.no-mark{grid-template-columns:minmax(0,1fr)}
 /* Journal cards without pictures */
 .j-card a{padding-top:20px;border-top:1px solid var(--line)}
+/* Home: four doors into the site */
+.doors{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.doors a{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;align-items:baseline;gap:6px 20px;padding:clamp(22px,3.4vw,38px) 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;transition:padding var(--t-fast)}
+.doors .door-t{font:italic 400 clamp(1.9rem,4.4vw,3.4rem)/1.05 var(--display)}
+.doors .door-s{color:var(--muted);font:500 .72rem/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
+.doors .door-s::after{content:"→";font-family:var(--sans);letter-spacing:0;transition:transform var(--t-fast)}
+.doors a:hover .door-s::after,.doors a:focus-visible .door-s::after{transform:translateX(6px)}
+.doors a:hover{padding-left:10px}
+@media (max-width:640px){.doors a{grid-template-columns:2.4rem minmax(0,1fr)}.doors .door-s{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.doors a,.doors .door-s::after{transition:none}}
