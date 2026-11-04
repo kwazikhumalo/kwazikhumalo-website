@@ -131,9 +131,6 @@ def render(page):
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
         '{{explore_rows}}': explore_rows(),
-        # background piano: only when a licensed recording is in public/assets/audio/piano.mp3
-        '{{music_btn}}': ('      <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Music"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Music</span></button>' if (PUB / 'assets/audio/piano.mp3').exists() else ''),
-        '{{music_js}}': ('\n<script src="js/music.js" defer></script>' if (PUB / 'assets/audio/piano.mp3').exists() else ''),
         **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'marque', 'journal', 'enquire', 'settings')},
     }
     for k, v in rep.items():

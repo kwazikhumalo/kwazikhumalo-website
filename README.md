@@ -162,7 +162,3 @@ build.py           assembles pages; --preview writes single-file pages to previe
 ## Look (November 2026)
 
 Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Gilda Display for headings (in capitals), menus and labels; EB Garamond for text. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
-
-## Background piano
-
-`js/music.js` plays `assets/audio/piano.mp3` softly in the background. Browsers only allow sound after a tap, click or key press, so it fades in on the visitor's first one, carries on across pages, and the Music button in the header turns it off (remembered). **It is switched off until a licensed recording is added:** put the file at `public/assets/audio/piano.mp3` (MP3, about 3 to 4 minutes, 128 kbps is plenty) and run `python3 build.py`; the button and script then appear on every page. Use only a recording you hold a licence for (for example a paid Artlist plan) or one that is public domain or CC0.
