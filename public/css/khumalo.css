@@ -528,28 +528,24 @@ body.locked{overflow:hidden}
 .glance dd{margin:6px 0 0;font-size:.98rem}
 
 /* ---------- Welcome screen (installed app, once per launch) ----------
-   White like the app icon: the black wordmark is drawn in, a grey rule draws, "Welcome to Khumalo",
+   White like the app icon: "Welcome to" rises, then the KHUMALO wordmark pops up beneath it,
    then the whole screen lifts away to the opening film. Pure CSS, so it also clears itself if scripts fail. */
 .splash{display:none}
 .app-launch .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:1000;background:#FFFFFF;color:#000000;
-  padding:env(safe-area-inset-top,0px) 24px env(safe-area-inset-bottom,0px);animation:splash-out .9s cubic-bezier(.65,0,.35,1) 2.9s forwards}
+  padding:env(safe-area-inset-top,0px) 24px env(safe-area-inset-bottom,0px);animation:splash-out .9s cubic-bezier(.65,0,.35,1) 3s forwards}
 .app-launch body{overflow:hidden}
-.splash-in{display:grid;justify-items:center;gap:22px;text-align:center}
-
-.splash-mark{width:min(240px,62vw);color:#000000;clip-path:inset(0 100% 0 0);animation:splash-wipe 1.1s cubic-bezier(.65,0,.35,1) .7s forwards}
-.splash-rule{display:block;width:0;height:1px;background:#9A9A9A;animation:splash-rule .9s cubic-bezier(.22,.7,.12,1) 1.35s forwards}
-.splash-hello{margin:0;font:400 .72rem/1.4 var(--display);letter-spacing:.32em;text-transform:uppercase;color:#5C5C5C;opacity:0;transform:translateY(8px);animation:splash-rise .9s cubic-bezier(.22,.7,.12,1) 1.65s forwards}
-.splash-hello em{font-style:normal;color:inherit}
+.splash-in{display:grid;justify-items:center;gap:26px;text-align:center}
+.splash-hello{margin:0;font:400 .74rem/1.4 var(--display);letter-spacing:.34em;text-transform:uppercase;color:#5C5C5C;opacity:0;transform:translateY(10px);animation:splash-rise .9s cubic-bezier(.22,.7,.12,1) .35s forwards}
+.splash-mark{width:min(250px,64vw);color:#000000;opacity:0;transform:scale(.86);animation:splash-pop .9s cubic-bezier(.34,1.4,.64,1) 1.35s forwards}
 .splash.done{display:none}
 @keyframes splash-rise{to{opacity:1;transform:none}}
-@keyframes splash-wipe{to{clip-path:inset(0 0 0 0)}}
-@keyframes splash-rule{to{width:120px}}
+@keyframes splash-pop{0%{opacity:0;transform:scale(.86)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes splash-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){
   .app-launch .splash{animation:splash-out .4s ease 1.6s forwards}
-  .splash-mark,.splash-rule,.splash-hello{animation:none;opacity:1;transform:none;clip-path:none}
-  .splash-rule{width:120px}
+  .splash-hello,.splash-mark{animation:none;opacity:1;transform:none}
 }
+
 .notify-box{display:grid;gap:18px;align-content:start;border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
 .notify-box legend{font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 #pNotify,#pSend{margin-top:0}
@@ -839,3 +835,4 @@ body{font-weight:400}
 .cine-line{letter-spacing:.42em}
 .is-app .filmbtn{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media (max-width:480px){.cine-line{letter-spacing:.2em;font-size:.68rem}}
+@media (max-width:560px){.filmbtn{width:40px;padding:0;justify-content:center}.filmbtn .fb-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
