@@ -4,15 +4,10 @@
    for the people and the craft. Champagne bronze is inlay, used sparingly.
    ========================================================================== */
 
-@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/bodoni-moda-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/bodoni-moda-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/bodoni-moda-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/bodoni-moda-latin-500-italic.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/montserrat-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/montserrat-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/montserrat-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Gilda Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/gilda-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/eb-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/eb-garamond-latin-400-italic.woff2) format("woff2")}
 
 /* ---------- Tokens ---------- */
 :root{
@@ -35,14 +30,14 @@
   --surface:#171816;
 
   /* type */
-  --display:"Bodoni Moda","Didot","Bodoni 72","Times New Roman",serif;
-  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --t-hero:clamp(3.4rem,11vw,10.5rem);
-  --t-1:clamp(2.5rem,6vw,5.2rem);
+  --display:"Gilda Display","Didot","Times New Roman",serif;
+  --sans:"EB Garamond","Garamond","Times New Roman",serif;
+  --mono:"Gilda Display","Didot","Times New Roman",serif;
+  --t-hero:clamp(2.6rem,7.4vw,6.6rem);
+  --t-1:clamp(2rem,4.6vw,4rem);
   --t-2:clamp(2rem,4.2vw,3.6rem);
   --t-3:clamp(1.5rem,2.4vw,2.1rem);
-  --t-body:1rem;
+  --t-body:1.09rem;
   --t-small:.875rem;
   --t-label:.7rem;
 
@@ -109,11 +104,11 @@ p{margin:0}
 /* ---------- Type ---------- */
 .eyebrow{font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
 .label{font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.d-hero{font:400 var(--t-hero)/.86 var(--display);letter-spacing:-.02em}
-.d-1{font:400 var(--t-1)/.98 var(--display);letter-spacing:-.012em}
+.d-hero{font:400 var(--t-hero)/.98 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.d-1{font:400 var(--t-1)/1.06 var(--display);letter-spacing:.03em;text-transform:uppercase}
 .d-2{font:400 var(--t-2)/1.04 var(--display)}
 .d-3{font:400 var(--t-3)/1.14 var(--display)}
-.d-1 em,.d-2 em,.d-3 em,.d-hero em{font-style:italic;color:var(--accent)}
+.d-1 em,.d-2 em,.d-3 em,.d-hero em{font-style:normal;color:inherit}
 .lede{font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.65;color:var(--fg);opacity:.86;max-width:46ch}
 .copy{color:var(--muted);max-width:var(--measure)}
 .copy p+p{margin-top:1em}
@@ -202,7 +197,7 @@ body.locked{overflow:hidden}
 @media (max-width:700px){.p-hero{min-height:72svh}}
 
 /* ---------- Statement band ---------- */
-.statement blockquote{margin:0;font:italic 400 clamp(2rem,5vw,4.2rem)/1.1 var(--display);max-width:20ch;text-wrap:balance}
+.statement blockquote{margin:0;font:400 clamp(2rem,5vw,4.2rem)/1.1 var(--display);max-width:20ch;text-wrap:balance}
 .statement .label{display:block;margin-top:28px}
 
 /* ---------- Cards: collection ---------- */
@@ -211,7 +206,7 @@ body.locked{overflow:hidden}
 .principles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
 .principles article{padding:30px 22px 30px 0;display:grid;gap:12px;align-content:start;border-bottom:1px solid var(--line)}
 .principles article+article{padding-left:22px;border-left:1px solid var(--line)}
-.principles h3{font:italic 400 1.75rem/1.1 var(--display)}
+.principles h3{font:400 1.75rem/1.1 var(--display)}
 .principles p{color:var(--muted);font-size:.92rem}
 @media (max-width:1000px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}.principles article,.principles article+article{padding:24px 18px 24px 0;border-left:0}.principles article:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
 @media (max-width:520px){.principles{grid-template-columns:1fr}.principles article,.principles article:nth-child(even){padding:22px 0;border-left:0}}
@@ -253,7 +248,7 @@ body.locked{overflow:hidden}
 /* ---------- Founder ---------- */
 .founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border:1px solid var(--line);background:var(--surface)}
 .founder img{width:clamp(64px,9vw,112px)}
-.founder h3{font:italic 400 clamp(2rem,4vw,3rem)/1 var(--display)}
+.founder h3{font:400 clamp(2rem,4vw,3rem)/1 var(--display)}
 @media (max-width:560px){.founder{grid-template-columns:1fr}}
 
 /* ---------- Forms ---------- */
@@ -368,7 +363,7 @@ body.locked{overflow:hidden}
 .legal-head{display:grid;gap:14px;padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--line)}
 .prose{display:grid;gap:16px;font-size:1rem;color:var(--fg)}
 .prose h2{font:400 1.7rem/1.2 var(--display);margin-top:24px}
-.prose h3{font:600 .95rem/1.4 var(--sans);margin-top:8px}
+.prose h3{font:500 .95rem/1.4 var(--sans);margin-top:8px}
 .prose ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .prose a{color:var(--fg);text-decoration-color:var(--accent)}
 .prose .spec td{font-size:.95rem}
@@ -532,7 +527,7 @@ body.locked{overflow:hidden}
 .splash-mark{width:min(240px,62vw);color:#E9E4DA;clip-path:inset(0 100% 0 0);animation:splash-wipe 1.1s cubic-bezier(.65,0,.35,1) .7s forwards}
 .splash-rule{display:block;width:0;height:1px;background:#B9A78B;animation:splash-rule .9s cubic-bezier(.22,.7,.12,1) 1.35s forwards}
 .splash-hello{margin:0;font:400 clamp(1.3rem,5vw,1.7rem)/1.2 "Bodoni Moda",Didot,serif;letter-spacing:.01em;opacity:0;transform:translateY(8px);animation:splash-rise .9s cubic-bezier(.22,.7,.12,1) 1.65s forwards}
-.splash-hello em{font-style:italic;color:#B9A78B}
+.splash-hello em{font-style:normal;color:inherit}
 .splash.done{display:none}
 @keyframes splash-rise{to{opacity:1;transform:none}}
 @keyframes splash-wipe{to{clip-path:inset(0 0 0 0)}}
@@ -704,56 +699,31 @@ body.locked{overflow:hidden}
 /* Home: four doors into the site */
 .doors{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .doors a{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;align-items:baseline;gap:6px 20px;padding:clamp(22px,3.4vw,38px) 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;transition:padding var(--t-fast)}
-.doors .door-t{font:italic 400 clamp(1.9rem,4.4vw,3.4rem)/1.05 var(--display)}
+.doors .door-t{font:400 clamp(1.9rem,4.4vw,3.4rem)/1.05 var(--display)}
 .doors .door-s{color:var(--muted);font:500 .72rem/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
 .doors .door-s::after{content:"→";font-family:var(--sans);letter-spacing:0;transition:transform var(--t-fast)}
 .doors a:hover .door-s::after,.doors a:focus-visible .door-s::after{transform:translateX(6px)}
 .doors a:hover{padding-left:10px}
 @media (max-width:640px){.doors a{grid-template-columns:2.4rem minmax(0,1fr)}.doors .door-s{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.doors a,.doors .door-s::after{transition:none}}
-/* Our first car: colours and materials */
-.mat{position:relative;display:block;overflow:hidden;border-radius:50%;aspect-ratio:1;width:56px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
-.mat-paint,.mat-metal{background:var(--c,#111)}
-.mat-paint::after,.mat-metal::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.28),rgba(255,255,255,0) 38%,rgba(0,0,0,.35) 100%)}
-.mat-metal::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px)}
-.mat-leather{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.18),transparent 55%),var(--c,#b0784a)}
-.mat-leather::before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.2px);background-size:5px 5px}
-.mat-carbon{background-color:var(--c,#5a3e2b);background-image:linear-gradient(45deg,rgba(255,255,255,.12) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.12) 75%,transparent 75%),linear-gradient(-45deg,rgba(0,0,0,.25) 25%,transparent 25%,transparent 50%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.25) 75%,transparent 75%);background-size:12px 12px}
-.mat-carbon.forged{background-image:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.14),transparent 30%),radial-gradient(ellipse at 70% 60%,rgba(255,255,255,.08),transparent 25%),radial-gradient(ellipse at 40% 80%,rgba(0,0,0,.3),transparent 30%);background-size:auto}
-.pal-paint{display:grid;gap:clamp(28px,4vw,56px)}
-.pal-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-
-.pal-cap{display:grid;gap:14px;align-content:center}
-.pal-pair-l{margin-top:10px}
-.pal-pair{display:flex;flex-wrap:wrap;gap:14px 26px}
-.pal-pair>span{display:inline-flex;align-items:center;gap:12px}
-.pal-pair .mat{width:34px}
-.pal-pick{border:0;margin:0;padding:0;min-width:0}
-.pal-pick legend{margin-bottom:16px}
-.pal-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 12px}
-.pal-opt{display:grid;justify-items:center;gap:10px;text-align:center;cursor:pointer;font-size:.86rem}
-.pal-opt input{position:absolute;opacity:0;width:1px;height:1px}
-.pal-opt .mat{transition:transform var(--t-fast),box-shadow var(--t-fast)}
-.pal-opt:hover .mat{transform:scale(1.06)}
-.pal-opt input:checked+.mat{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--fg)}
-.pal-opt input:focus-visible+.mat{outline:2px solid var(--accent);outline-offset:5px}
-.pal-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;padding-top:28px;border-top:1px solid var(--line)}
-.pal-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 12px}
-.pal-grid li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:.86rem}
-.pal-grid small{color:var(--muted)}
-@media (max-width:760px){.pal-sample,.pal-group{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.mat.pal-big,.pal-opt .mat{transition:none}}
-/* 3D: the canvas fades in over its flat fallback */
-.kh3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
-.is-3d>.kh3d-canvas{opacity:1}
-.home-3d{position:relative;width:min(980px,94vw);aspect-ratio:1200/250;display:grid;place-items:center;margin-inline:-2vw}
-.home-3d .home-mark{width:88%;transition:opacity .6s ease}
-.home-3d.is-3d .home-mark{opacity:0}
-.pal-stage{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:center;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
-.pal-stage:active{cursor:grabbing}
-.pal-stage .pal-big{width:78%;transition:opacity .6s ease,background-color .5s ease}
-.pal-stage.is-3d .pal-big{opacity:0}
-.pal-stage::after{content:"";position:absolute;left:22%;right:22%;bottom:6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
-.pal-hint{position:absolute;bottom:-4px;margin:0;font-size:.78rem;color:var(--muted);opacity:0;transition:opacity .6s ease .8s}
-.pal-stage.is-3d .pal-hint{opacity:1}
-@media (max-width:760px){.pal-stage{max-width:300px}}
+/* Our first car: material samples as square tiles */
+.mat-head{display:grid;gap:10px;max-width:60ch}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,2.4vw,32px) clamp(10px,1.4vw,20px)}
+.tiles-p{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles-m{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{display:grid;align-content:start;gap:4px;min-width:0}
+.tile-img{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;margin:0 0 10px;border:0;background:#0d0d0d;overflow:hidden;cursor:default}
+button.tile-img{cursor:pointer}
+.tile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile-img .tile-b{opacity:0;transition:opacity .7s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){button.tile-img:hover .tile-b{opacity:1}}
+button.tile-img[aria-pressed="true"] .tile-b{opacity:1}
+button.tile-img:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.tile-n{margin:0;font:400 1.15rem/1.3 var(--display);letter-spacing:.02em}
+.tile-d,.tile-p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.45}
+.tile-p{font-style:italic}
+.mat-group{display:grid;gap:22px;padding-top:30px;border-top:1px solid var(--line)}
+@media (max-width:900px){.tiles-p{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles-m{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.tiles-p,.tiles-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.tile-img .tile-b{transition:none}}
+.tile-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(16,17,16,.1);pointer-events:none}

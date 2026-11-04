@@ -1,15 +1,10 @@
-/* KHUMALO — Our first car: show the chosen paint, large, with its suggested pairing. */
+/* KHUMALO — Our first car: tap a paint sample to swing the light across it (hover does the same with a mouse). */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  document.querySelectorAll('input[name="paint"]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      var d = r.dataset;
-      $('palBig').style.setProperty('--c', d.hex);
-      $('palName').textContent = d.name;
-      $('palSub').textContent = d.sub;
-      $('palL').style.setProperty('--c', d.lhex); $('palLn').textContent = d.leather + ' leather';
-      $('palM').style.setProperty('--c', d.mhex); $('palMn').textContent = d.metal + ' accents';
+  document.querySelectorAll('.tiles-p .tile-img').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
 })();

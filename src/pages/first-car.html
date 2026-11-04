@@ -1,4 +1,4 @@
-<!--{"title":"Our First Car — Colours and Specification | Khumalo","desc":"The standard colours, materials and specification of Khumalo's first hand-built car, in development in Cape Town.","path":"/first-car","nav":"first-car","scripts":["palette","kh3d-boot"],"solidHeader":true,"crumbs":[["The Marque","marque.html"],["Our first car",null]]}-->
+<!--{"title":"Our First Car — Colours and Specification | Khumalo","desc":"The standard colours, materials and specification of Khumalo's first hand-built car, in development in Cape Town.","path":"/first-car","nav":"first-car","scripts":["palette"],"solidHeader":true,"crumbs":[["The Marque","marque.html"],["Our first car",null]]}-->
   <section class="tone-paper p-hero short">
     <div class="wrap">
       {{crumbs}}
@@ -9,65 +9,106 @@
     </div>
   </section>
 
-  <section class="tone-dark room" aria-labelledby="pp-h" data-ch="Paint">
-    <div class="wrap pal-paint">
-      <div class="pal-sample rv" aria-live="polite">
-        <div class="pal-stage" id="paint3d" data-kh3d><div class="mat mat-paint pal-big" id="palBig" style="--c:#0E0F10"></div><p class="pal-hint" aria-hidden="true">Drag to turn</p></div>
-        <div class="pal-cap">
-          <p class="eyebrow">Exterior paint</p>
-          <h2 class="d-1" id="pp-h"><span id="palName">Studio Black</span></h2>
-          <p class="copy" id="palSub">Deep, glossy black</p>
-          <p class="label pal-pair-l">Our suggested pairing</p>
-          <div class="pal-pair">
-            <span><span class="mat mat-leather" id="palL" style="--c:#B0784A"></span><span id="palLn">Tan leather</span></span>
-            <span><span class="mat mat-metal" id="palM" style="--c:#C9A54A"></span><span id="palMn">Gold accents</span></span>
-          </div>
-        </div>
-      </div>
-      <fieldset class="pal-pick">
-        <legend class="label">Choose a paint</legend>
-        <div class="pal-opts">
-          <label class="pal-opt"><input type="radio" name="paint" value="studio" checked data-name="Studio Black" data-sub="Deep, glossy black" data-hex="#0E0F10" data-leather="Tan" data-lhex="#B0784A" data-metal="Gold" data-mhex="#C9A54A"><span class="mat mat-paint" style="--c:#0E0F10"></span><span class="pal-n">Studio Black</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="satin-white" data-name="Satin White" data-sub="Warm, soft satin" data-hex="#ECE6DA" data-leather="Tan" data-lhex="#B0784A" data-metal="Gold" data-mhex="#C9A54A"><span class="mat mat-paint" style="--c:#ECE6DA"></span><span class="pal-n">Satin White</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="verde-mara" data-name="Verde Mara" data-sub="Deep, rich green" data-hex="#1D4434" data-leather="Ivory" data-lhex="#E6DAC6" data-metal="Titanium" data-mhex="#9AA0A6"><span class="mat mat-paint" style="--c:#1D4434"></span><span class="pal-n">Verde Mara</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="verde-pampa" data-name="Verde Pampa" data-sub="Softer, natural green" data-hex="#6E8467" data-leather="Saddle brown" data-lhex="#7A4A2C" data-metal="Bronze" data-mhex="#A8774A"><span class="mat mat-paint" style="--c:#6E8467"></span><span class="pal-n">Verde Pampa</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="grigio-londra" data-name="Grigio Londra" data-sub="Architectural grey" data-hex="#4A4C4F" data-leather="Saddle brown" data-lhex="#7A4A2C" data-metal="Rose gold" data-mhex="#C99A85"><span class="mat mat-paint" style="--c:#4A4C4F"></span><span class="pal-n">Grigio Londra</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="azzurro" data-name="Azzurro Sardegna" data-sub="Light coastal blue" data-hex="#7AA3BF" data-leather="Cognac" data-lhex="#9A5A2E" data-metal="Silver" data-mhex="#D8DADC"><span class="mat mat-paint" style="--c:#7AA3BF"></span><span class="pal-n">Azzurro Sardegna</span></label>
-          <label class="pal-opt"><input type="radio" name="paint" value="rose-gold" data-name="Rose Gold" data-sub="Special editions" data-hex="#C4917C" data-leather="Forest green" data-lhex="#2F4A36" data-metal="Gold" data-mhex="#C9A54A"><span class="mat mat-paint" style="--c:#C4917C"></span><span class="pal-n">Rose Gold</span></label>
-        </div>
-      </fieldset>
+  <section class="tone-paper room" aria-labelledby="pp-h" data-ch="Paint">
+    <div class="wrap stack-lg">
+      <div class="mat-head"><h2 class="d-1" id="pp-h">Paint</h2><p class="copy">Seven standard colours, each under a deep clear coat. Hover or tap a sample to move the light across it.</p></div>
+      <ul class="tiles tiles-p">
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Studio Black: change the light">
+              <img src="assets/materials/paint-studio.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-studio-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Studio Black</p>
+            <p class="tile-d">Deep gloss black</p>
+            <p class="tile-p">With tan leather and gold accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Satin White: change the light">
+              <img src="assets/materials/paint-satin-white.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-satin-white-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Satin White</p>
+            <p class="tile-d">Warm, soft satin</p>
+            <p class="tile-p">With tan leather and gold accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Verde Mara: change the light">
+              <img src="assets/materials/paint-verde-mara.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-verde-mara-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Verde Mara</p>
+            <p class="tile-d">Deep green, metallic</p>
+            <p class="tile-p">With ivory leather and titanium accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Verde Pampa: change the light">
+              <img src="assets/materials/paint-verde-pampa.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-verde-pampa-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Verde Pampa</p>
+            <p class="tile-d">Soft natural green, metallic</p>
+            <p class="tile-p">With saddle brown leather and bronze accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Grigio Londra: change the light">
+              <img src="assets/materials/paint-grigio-londra.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-grigio-londra-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Grigio Londra</p>
+            <p class="tile-d">Architectural grey, metallic</p>
+            <p class="tile-p">With saddle brown leather and rose gold accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Azzurro Sardegna: change the light">
+              <img src="assets/materials/paint-azzurro.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-azzurro-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Azzurro Sardegna</p>
+            <p class="tile-d">Light coastal blue, metallic</p>
+            <p class="tile-p">With cognac leather and silver accents</p>
+          </li>
+          <li class="tile rv">
+            <button class="tile-img" type="button" aria-pressed="false" aria-label="Rose Gold: change the light">
+              <img src="assets/materials/paint-rose-gold.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+              <img class="tile-b" src="assets/materials/paint-rose-gold-b.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            </button>
+            <p class="tile-n">Rose Gold</p>
+            <p class="tile-d">Special editions</p>
+            <p class="tile-p">With forest green leather and gold accents</p>
+          </li>
+      </ul>
     </div>
   </section>
 
-  <section class="tone-ivory room" aria-label="Materials" data-ch="Materials">
+  <section class="tone-ivory room" aria-labelledby="mt-h" data-ch="Materials">
     <div class="wrap stack-lg">
-      <div class="stack"><p class="eyebrow">Materials</p><h2 class="d-1">Metal, leather <em>and carbon</em></h2></div>
-      <div class="pal-group rv">
-        <div class="stack"><h3 class="d-3">Accent metal</h3><p class="label">Pinstripes and wheels.</p></div>
-        <ul class="pal-grid">
-          <li><span class="mat mat-metal" style="--c:#C9A54A"></span><span class="pal-n">Gold</span></li>
-          <li><span class="mat mat-metal" style="--c:#A8774A"></span><span class="pal-n">Bronze</span></li>
-          <li><span class="mat mat-metal" style="--c:#9AA0A6"></span><span class="pal-n">Titanium</span></li>
-          <li><span class="mat mat-metal" style="--c:#C99A85"></span><span class="pal-n">Rose gold</span></li>
-          <li><span class="mat mat-metal" style="--c:#D8DADC"></span><span class="pal-n">Silver</span></li>
+      <h2 class="d-1" id="mt-h">Materials</h2>
+      <div class="mat-group">
+        <div class="mat-head"><h3 class="d-3">Accent metal</h3><p class="tile-d">Pinstripes and wheels, brushed by hand.</p></div>
+        <ul class="tiles tiles-m">
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/metal-gold.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Gold</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/metal-bronze.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Bronze</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/metal-titanium.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Titanium</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/metal-rose.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Rose gold</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/metal-silver.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Silver</p></li>
         </ul>
       </div>
-      <div class="pal-group rv">
-        <div class="stack"><h3 class="d-3">Leather</h3><p class="label">Seats and cabin.</p></div>
-        <ul class="pal-grid">
-          <li><span class="mat mat-leather" style="--c:#B0784A"></span><span class="pal-n">Tan</span></li>
-          <li><span class="mat mat-leather" style="--c:#7A4A2C"></span><span class="pal-n">Saddle brown</span></li>
-          <li><span class="mat mat-leather" style="--c:#9A5A2E"></span><span class="pal-n">Cognac</span></li>
-          <li><span class="mat mat-leather" style="--c:#E6DAC6"></span><span class="pal-n">Ivory</span></li>
-          <li><span class="mat mat-leather" style="--c:#2F4A36"></span><span class="pal-n">Forest green</span></li>
+      <div class="mat-group">
+        <div class="mat-head"><h3 class="d-3">Leather</h3><p class="tile-d">Seats and cabin.</p></div>
+        <ul class="tiles tiles-m">
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/leather-tan.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Tan</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/leather-saddle.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Saddle brown</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/leather-cognac.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Cognac</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/leather-ivory.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Ivory</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/leather-forest.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Forest green</p></li>
         </ul>
       </div>
-      <div class="pal-group rv">
-        <div class="stack"><h3 class="d-3">Carbon finish</h3><p class="label">Exposed structure and lower aero.</p></div>
-        <ul class="pal-grid">
-          <li><span class="mat mat-carbon" style="--c:#5A3E2B"></span><span class="pal-n">Brown carbon</span></li>
-          <li><span class="mat mat-carbon" style="--c:#2C3A4E"></span><span class="pal-n">Blue-tinted carbon</span></li>
-          <li><span class="mat mat-carbon forged" style="--c:#2A2A2A"></span><span class="pal-n">Matte forged carbon</span></li>
+      <div class="mat-group">
+        <div class="mat-head"><h3 class="d-3">Carbon</h3><p class="tile-d">Exposed structure and lower aero.</p></div>
+        <ul class="tiles tiles-m">
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/carbon-brown.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Brown carbon</p><p class="tile-d">Clear-coated twill</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/carbon-blue.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Blue-tinted carbon</p><p class="tile-d">Clear-coated twill</p></li>
+          <li class="tile rv"><div class="tile-img"><img src="assets/materials/carbon-forged.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div><p class="tile-n">Forged carbon</p><p class="tile-d">Matte</p></li>
         </ul>
       </div>
       <p class="copy">Stitching is hand-finished: tonal, contrast ivory, or matched to the accent metal. A walnut veneer accent on the console is optional.</p>

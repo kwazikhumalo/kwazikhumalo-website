@@ -7,8 +7,7 @@
   "scripts": {
     "build": "python3 build.py",
     "preview": "python3 build.py --preview",
-    "test": "node --test tests/*.test.mjs",
-    "build:3d": "esbuild src/3d/kh3d.js --bundle --minify --format=iife --target=es2020 --legal-comments=external --outfile=public/js/kh3d.js"
+    "test": "node --test tests/*.test.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -18,7 +17,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
-    "potrace": "^2.1.8",
     "three": "^0.170.0"
   }
 }
