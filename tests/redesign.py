@@ -19,6 +19,7 @@ async def main():
             check(f'{dev} wordmark is the only mark (no crest)', await pg.evaluate("!document.querySelector('img[src*=crest]') && !!document.querySelector('.hdr .wordmark') && !!document.querySelector('.home-mark')"))
             check(f'{dev} home is a front door: four doors, no long copy', await pg.evaluate("document.querySelectorAll('.doors a').length") == 4 and not await pg.evaluate("/drawn by hand|revealed/i.test(document.querySelector('main').innerText)"))
             await pg.goto(BASE + 'marque.html'); await pg.wait_for_timeout(400)
+            check(f'{dev} Marque links to colours and specification', await pg.locator('a[href="first-car.html"]').count() >= 1)
             check(f'{dev} values are global', await pg.evaluate("!/Africanism/.test(document.body.innerText) && /Heritage/.test(document.body.innerText)"))
             # newsletter (footer form, every page)
             await ctx.route('**/rest/v1/subscribers', lambda r: (pg.evaluate("1"), r.fulfill(status=201, body=''))[1] if False else r.fulfill(status=201, body=''))

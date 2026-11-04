@@ -37,6 +37,7 @@ UPDATED = '3 November 2026'
 
 NAV = [  # key, label, caption, href
     ('marque', 'The Marque', 'Who we are', 'marque.html'),
+    ('first-car', 'Our First Car', 'Colours · specification', 'first-car.html'),
     ('journal', 'The Journal', 'Notes from the studio', 'journal.html'),
     ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html'),
     ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html'),
