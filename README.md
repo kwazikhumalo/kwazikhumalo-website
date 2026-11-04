@@ -170,3 +170,7 @@ Real photographs of Cape Town, the Western Cape and handwork, from Unsplash (Uns
 ## Opening film
 
 `assets/opening/opening-{1600,960}.{mp4,webm}`: a 45-second silent loop cut from six Pexels clips of the Cape Peninsula and a vineyard (credited on `credits.html`), slowed slightly, lightly graded and joined with crossfades (recipe: trim 7 s from each, `setpts=1.25*PTS`, 1.4 s `xfade`). `js/opening.js` picks the phone or desktop size, MP4 (H.264) or WebM for browsers without H.264, plays it only while the opening is on screen, and keeps the still frame (`assets/place/opening-poster*.webp`) for reduced motion and data-saver.
+
+## Opening music
+
+`assets/opening/gymnopedie.mp3`: Satie's Gymnopédie No. 1 (public domain), rendered from the public-domain Mutopia score (`tools/opening-music/gymnopedie_1.ly`) with the Salamander Grand Piano samples (Yamaha C5, Alexander Holm, CC BY 3.0, credited on `credits.html`) by `tools/opening-music/render.py` (needs `pip install lilypond mido scipy` and `npm i @audio-samples/piano-mp3-velocity{4,6,8}`). It plays only with the opening on the home page: fades in on the first tap, click or key press while the opening is on screen, fades out when you scroll past, and the Sound button turns it off (remembered as `kh.music`). To use another licensed track, replace the file (keep the name) or change `data-src` on `#openingSound`.
