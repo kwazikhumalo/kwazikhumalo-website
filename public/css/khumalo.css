@@ -722,7 +722,7 @@ body.locked{overflow:hidden}
 .mat-carbon.forged{background-image:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.14),transparent 30%),radial-gradient(ellipse at 70% 60%,rgba(255,255,255,.08),transparent 25%),radial-gradient(ellipse at 40% 80%,rgba(0,0,0,.3),transparent 30%);background-size:auto}
 .pal-paint{display:grid;gap:clamp(28px,4vw,56px)}
 .pal-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.mat.pal-big{width:100%;max-width:440px;justify-self:center;transition:background-color .5s ease}
+
 .pal-cap{display:grid;gap:14px;align-content:center}
 .pal-pair-l{margin-top:10px}
 .pal-pair{display:flex;flex-wrap:wrap;gap:14px 26px}
@@ -741,5 +741,19 @@ body.locked{overflow:hidden}
 .pal-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 12px}
 .pal-grid li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:.86rem}
 .pal-grid small{color:var(--muted)}
-@media (max-width:760px){.pal-sample,.pal-group{grid-template-columns:1fr}.mat.pal-big{max-width:260px}}
+@media (max-width:760px){.pal-sample,.pal-group{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.mat.pal-big,.pal-opt .mat{transition:none}}
+/* 3D: the canvas fades in over its flat fallback */
+.kh3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
+.is-3d>.kh3d-canvas{opacity:1}
+.home-3d{position:relative;width:min(980px,94vw);aspect-ratio:1200/250;display:grid;place-items:center;margin-inline:-2vw}
+.home-3d .home-mark{width:88%;transition:opacity .6s ease}
+.home-3d.is-3d .home-mark{opacity:0}
+.pal-stage{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:center;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.pal-stage:active{cursor:grabbing}
+.pal-stage .pal-big{width:78%;transition:opacity .6s ease,background-color .5s ease}
+.pal-stage.is-3d .pal-big{opacity:0}
+.pal-stage::after{content:"";position:absolute;left:22%;right:22%;bottom:6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+.pal-hint{position:absolute;bottom:-4px;margin:0;font-size:.78rem;color:var(--muted);opacity:0;transition:opacity .6s ease .8s}
+.pal-stage.is-3d .pal-hint{opacity:1}
+@media (max-width:760px){.pal-stage{max-width:300px}}

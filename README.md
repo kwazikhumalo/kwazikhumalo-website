@@ -157,3 +157,14 @@ build.py           assembles pages; --preview writes single-file pages to previe
 - `netlify.toml` skips the deploy when a merge changes nothing the live site uses (tests, docs, GitHub settings, Dependabot updates of test tools).
 - Group changes into one pull request where you can: one merge = one deploy. Deploy previews on pull requests are free and unlimited, so check there first.
 - If credits run out, Netlify skips deploys ("Skipped due to account credit usage exceeded") and, if bandwidth runs out too, pauses the site until the next cycle. After the reset, go to Deploys → Trigger deploy → Deploy project to publish the latest `main`. Upgrading (Personal, US$9/month, 1,000 credits) resumes immediately.
+
+## The 3D (November 2026)
+
+Two 3D moments, built with three.js and no car imagery:
+
+- **Home:** the KHUMALO wordmark as brushed aluminium. It turns toward the mouse, can be turned by a sideways swipe on phones, sways gently on its own and tilts away as you scroll.
+- **Our first car:** the selected paint as a lacquered sample (clear coat, metallic flake) that you drag to turn.
+
+How it loads: `js/kh3d-boot.js` loads `js/kh3d.js` (about 145 KB compressed) only on pages with a `data-kh3d` element, only with WebGL 2, never in data-saver mode, and only after the page and the app's welcome screen have finished. The flat wordmark and swatch sit underneath, so nothing is lost without it. Rendering stops when off screen or when the tab is hidden; with reduced motion it renders still frames only.
+
+Editing: the source is `src/3d/kh3d.js`; rebuild with `npm run build:3d`. The wordmark outline (`assets/brand/khumalo-wordmark.svg`) is traced from the PNG by `tools/trace_wordmark.mjs`; when the new typography logo arrives, export it as SVG to that path and the 3D wordmark follows.
