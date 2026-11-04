@@ -17,7 +17,7 @@ async def run(p, phone):
     pg.on('pageerror', lambda e: errs.append(str(e)))
 
     # every page loads without script errors or sideways scroll
-    for page in ['index', 'marque', 'first-car', 'client-services', 'journal', 'journal-drawn-by-hand', 'journal-new-site', 'enquire', 'settings', 'app', 'privacy', 'cookies', 'terms', 'refunds', 'accessibility', '404']:
+    for page in ['index', 'marque', 'first-car', 'credits', 'client-services', 'journal', 'journal-drawn-by-hand', 'journal-new-site', 'enquire', 'settings', 'app', 'privacy', 'cookies', 'terms', 'refunds', 'accessibility', '404']:
         await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(500)
         ov = await pg.evaluate('document.documentElement.scrollWidth - innerWidth')
         broken = await pg.evaluate("[...document.images].filter(i=>i.complete && i.getAttribute('loading')!=='lazy' && i.naturalWidth===0 && !i.closest('[hidden]')).map(i=>i.src)")
@@ -33,7 +33,7 @@ async def run(p, phone):
     check(f'{tag} menu closes on Escape', not await pg.evaluate("document.getElementById('menu').classList.contains('open')"))
 
     # no car imagery and no crest anywhere (cleanup pass, Nov 2026)
-    for page in ['index', 'marque', 'first-car', 'client-services', 'journal', 'enquire']:
+    for page in ['index', 'marque', 'first-car', 'credits', 'client-services', 'journal', 'enquire']:
         await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(300)
         srcs = await pg.evaluate("[...document.images].map(i=>i.getAttribute('src'))+[...document.querySelectorAll('video')].map(v=>v.getAttribute('src')||'')")
         check(f'{tag} {page}: no car renders, film or crest', not [x for x in srcs if x and ('a28' in x or 'film' in x or 'crest' in x or 'esports' in x)], str(srcs))
@@ -80,7 +80,7 @@ async def run(p, phone):
 
     # legal links in footer
     links = await pg.evaluate("[...document.querySelectorAll('.foot-legal a')].map(a=>a.getAttribute('href'))")
-    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html','settings.html'], str(links))
+    check(f'{tag} legal links in footer', links == ['privacy.html','cookies.html','terms.html','refunds.html','accessibility.html','credits.html','settings.html'], str(links))
 
     check(f'{tag} no script errors', not errs, str(errs[:3]))
     await ctx.close()

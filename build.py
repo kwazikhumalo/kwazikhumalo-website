@@ -119,7 +119,7 @@ def render(page):
         '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo.jpg'),
         '{{bodyclass}}': ' '.join(filter(None, [meta.get('bodyclass', ''), 'page-' + page.stem,
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
-        '{{hdrclass}}': ' always' if meta.get('solidHeader') else '',
+        '{{hdrclass}}': (' always' if meta.get('solidHeader') else '') + (' over' if meta.get('overHero') else ''),
         '{{menu_items}}': menu_items,
         '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_first_car}}': cur('first-car'),
         '{{body}}': body,

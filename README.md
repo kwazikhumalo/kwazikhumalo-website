@@ -162,3 +162,7 @@ build.py           assembles pages; --preview writes single-file pages to previe
 ## Look (November 2026)
 
 Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Gilda Display for headings (in capitals), menus and labels; EB Garamond for text. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+
+## Photography (November 2026)
+
+Real photographs of Cape Town, the Western Cape and handwork, from Unsplash (Unsplash License: free for commercial use, credit not required but given on `credits.html`). They live in `public/assets/place/` as WebP at 1200 and 2000 px wide, self-hosted so visitors' browsers contact no other company. They show places and craft, never a car, and are not presented as Khumalo's own workshop. Full-bleed sections (`.cine`) drift very slowly; with reduced motion they stay still. To swap a photo, replace both sizes under the same name and update `credits.html`.
