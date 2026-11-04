@@ -4,11 +4,11 @@
    then to the offline page. The app's tab pages are saved on install.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, and anything on another domain. */
-const VERSION = 'kh-v11';
+const VERSION = 'kh-v12';
 const PAGES = ['/index.html', '/marque.html', '/journal.html', '/enquire.html', '/settings.html'];
 const FRESH = 24 * 3600 * 1000;
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
-  '/fonts/syncopate-latin-400-normal.woff2', '/fonts/jost-latin-400-normal.woff2', '/fonts/jost-latin-300-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-192.png'];
+  '/fonts/syncopate-latin-400-normal.woff2', '/fonts/jost-latin-400-normal.woff2', '/fonts/jost-latin-300-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-w-192.png'];
 
 // A response that came through a redirect can't be replayed for a page load, so store a clean copy.
 const clean = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
@@ -49,7 +49,7 @@ self.addEventListener('push', (e) => {
   const title = d.title || 'Khumalo';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || '', tag: d.tag || 'khumalo', renotify: false,
-    icon: '/assets/brand/icon-192.png', badge: '/assets/brand/badge-96.png',
+    icon: '/assets/brand/icon-w-192.png', badge: '/assets/brand/badge-96.png',
     data: { url: d.url || '/' }
   }));
 });

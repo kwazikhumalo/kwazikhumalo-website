@@ -64,7 +64,7 @@ async def main():
         icons = await pg.evaluate("[...document.querySelectorAll('link[rel*=icon],link[rel=manifest]')].map(l=>l.getAttribute('href'))")
         for i in icons:
             r = await pg.request.get(BASE + i); check(f'icon {i} served', r.ok)
-        for u in ['robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest', 'assets/brand/og-khumalo.jpg', 'sw.js', 'offline.html', 'app.html', '.well-known/security.txt', 'assets/brand/icon-wordmark-180.png', 'assets/brand/icon-512.png']:
+        for u in ['robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest', 'assets/brand/og-khumalo.jpg', 'sw.js', 'offline.html', 'app.html', '.well-known/security.txt', 'assets/brand/icon-wordmark-white-180.png', 'assets/brand/icon-w-512.png']:
             r = await pg.request.get(BASE + u); check(f'{u} served', r.ok)
         sp = await (await b.new_context(service_workers='block')).new_page()
         await sp.goto(BASE + 'index.html?splash=1'); await sp.wait_for_timeout(1800)
@@ -90,7 +90,7 @@ async def main():
         check('service worker handles push and taps', "'push'" in sw and "'notificationclick'" in sw)
         r = await pg.request.get(BASE + 'assets/brand/badge-96.png'); check('notification badge served', r.ok)
         r = await pg.request.get(BASE + 'events.html'); check('events calendar retired', r.status == 404)
-        r = await pg.request.get(BASE + 'assets/brand/icon-wordmark-180.png'); check('iPhone home-screen icon served', r.ok)
+        r = await pg.request.get(BASE + 'assets/brand/icon-wordmark-white-180.png'); check('iPhone home-screen icon served', r.ok)
         tb = await (await b.new_context(viewport={'width':390,'height':844}, service_workers='block')).new_page()
         await tb.goto(BASE + 'index.html'); await tb.wait_for_timeout(400)
         check('website has no app tab bar', await tb.evaluate("getComputedStyle(document.getElementById('tabbar')).display") == 'none')
