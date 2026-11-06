@@ -142,12 +142,25 @@ def render(page):
         if k.startswith('{{tab_'): out = out.replace(k, v)
     return out, meta
 
+_stamps = {}
+def stamp(out):
+    """Give every stylesheet and script a version code from its contents (khumalo.css?v=1a2b3c4d), so a
+    phone holding an older copy (or an older offline helper) always fetches the new file after a release."""
+    import hashlib
+    def v(m):
+        path = m.group(2)
+        if path not in _stamps:
+            f = PUB / path
+            _stamps[path] = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ''
+        return f'{m.group(1)}="{path}?v={_stamps[path]}"' if _stamps[path] else m.group(0)
+    return re.sub(r'(href|src)="((?:css|js)/[\w.-]+\.(?:css|js))"', v, out)
+
 def build():
     pages = sorted((SRC / 'pages').glob('*.html'))
     urls = []
     for p in pages:
         out, meta = render(p)
-        (PUB / p.name).write_text(out)
+        (PUB / p.name).write_text(stamp(out))
         if not meta.get('noindex'):
             urls.append(SITE + meta.get('path', '/'))
         print('built', p.name)

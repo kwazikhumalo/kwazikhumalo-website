@@ -4,9 +4,8 @@
    then to the offline page. The app's tab pages are saved on install.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, and anything on another domain. */
-const VERSION = 'kh-v12';
+const VERSION = 'kh-v13';
 const PAGES = ['/index.html', '/marque.html', '/journal.html', '/enquire.html', '/settings.html'];
-const FRESH = 24 * 3600 * 1000;
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
   '/fonts/syncopate-latin-400-normal.woff2', '/fonts/jost-latin-400-normal.woff2', '/fonts/jost-latin-300-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-w-192.png'];
 
@@ -29,10 +28,12 @@ self.addEventListener('fetch', (e) => {
     const key = url.pathname === '/' ? '/index.html' : (/\.[a-z0-9]+$/i.test(url.pathname) ? url.pathname : url.pathname + '.html');
     const save = (res) => { if (res.ok) { const copy = res.clone(); clean(copy).then((x) => caches.open(VERSION).then((c) => c.put(key, x))); } return res; };
     e.respondWith(caches.match(key).then((hit) => {
+      // pages: always fresh when online (so a new release shows at once); the saved copy only when offline
+      // or when the network takes longer than 4 seconds
       const net = fetch(req).then(save);
-      const age = hit ? Date.now() - new Date(hit.headers.get('date') || 0).getTime() : Infinity;
-      if (hit && age < FRESH) { e.waitUntil(net.catch(() => {})); return hit; }
-      return net.catch(() => hit || caches.match('/offline.html'));
+      if (!hit) return net.catch(() => caches.match('/offline.html'));
+      const slow = new Promise((r) => setTimeout(() => r(hit), 4000));
+      return Promise.race([net.catch(() => hit), slow]);
     }));
     return;
   }
