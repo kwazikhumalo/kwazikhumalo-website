@@ -85,7 +85,7 @@ def jsonld(meta):
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobiles Pty Ltd",
-                    "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-512.png",
+                    "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
                     "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
                     "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
@@ -97,7 +97,7 @@ def jsonld(meta):
     if meta.get('article'):
         out.append({"@context": "https://schema.org", "@type": "Article", "headline": meta['title'].split(' — ')[0], "description": meta['desc'],
                     "image": SITE + '/' + meta.get('og', ''), "datePublished": "2026-10-18", "author": {"@type": "Organization", "name": "Khumalo"},
-                    "publisher": {"@type": "Organization", "name": "Khumalo", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/icon-512.png"}}, "mainEntityOfPage": url, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".j-head h1", ".j-head .lede"]}})
+                    "publisher": {"@type": "Organization", "name": "Khumalo", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/icon-w-512.png"}}, "mainEntityOfPage": url, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".j-head h1", ".j-head .lede"]}})
     return ''.join(f'<script type="application/ld+json">{json.dumps(o, separators=(",", ":"))}</script>\n' for o in out)
 
 def render(page):
