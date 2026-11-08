@@ -29,7 +29,7 @@ BUSINESS = {
     'Physical address': '',               # street address in Cape Town
     'Address for legal notices': '',      # usually the registered address
     'Telephone': '',
-    'Email': 'khumaloautomobiles@outlook.com',
+    'Email': 'khumalo.co@outlook.com',
     'Website': 'https://khumalo.co',
     'Information Officer': 'Kwazi Khumalo, Founder and CEO',
 }

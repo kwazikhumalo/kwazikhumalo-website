@@ -66,7 +66,7 @@ export async function audience(env, { topics = [], clientId }, fetchImpl = fetch
 }
 
 export async function deliver(env, subs, payload, fetchImpl = fetch, sendImpl = (s, d, o) => webpush.sendNotification(s, d, o, { timeout: 8000 })) {
-  webpush.setVapidDetails(env.VAPID_SUBJECT || 'mailto:khumaloautomobiles@outlook.com', env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
+  webpush.setVapidDetails(env.VAPID_SUBJECT || 'mailto:khumalo.co@outlook.com', env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
   let sent = 0, removed = 0, failed = 0;
   const data = JSON.stringify(payload);
   const one = async (s) => {
