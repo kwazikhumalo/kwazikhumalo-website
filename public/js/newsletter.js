@@ -34,7 +34,7 @@
       if (r.ok || r.status === 409) { say('Thank you. You are on the list for the Khumalo Journal.'); form.reset(); }
       else throw new Error(r.status);
     }).catch(function () {
-      say('We couldn’t add you just now. Nothing was saved. Please try again later, or email khumaloautomobiles@outlook.com.', true);
+      say('We couldn’t add you just now. Nothing was saved. Please try again later, or email khumalo.co@outlook.com.', true);
     }).then(function () { btn.disabled = false; });
   });
 })();

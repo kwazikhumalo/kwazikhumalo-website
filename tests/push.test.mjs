@@ -90,7 +90,7 @@ test('database webhook notifies the client when an update is posted', async () =
 
 test('real encryption works with the app keys (no network)', async () => {
   const sub = webpush.generateVAPIDKeys(); // stand-in for a browser key pair is not valid ECDH; use web-push's own test of headers
-  const headers = webpush.getVapidHeaders('https://fcm.googleapis.com', 'mailto:khumaloautomobiles@outlook.com', keys.publicKey, keys.privateKey, 'aes128gcm');
+  const headers = webpush.getVapidHeaders('https://fcm.googleapis.com', 'mailto:khumalo.co@outlook.com', keys.publicKey, keys.privateKey, 'aes128gcm');
   assert.match(headers.Authorization, /^vapid t=/);
   assert.ok(sub.publicKey.length > 40);
 });

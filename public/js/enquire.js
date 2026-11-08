@@ -86,7 +86,7 @@
   function fail(d) {
     send.disabled = false; status.textContent = '';
     var text = asText(d); $('#resText').textContent = text;
-    $('#resMail').href = 'mailto:khumaloautomobiles@outlook.com?subject=' + encodeURIComponent('Khumalo enquiry: ' + (TYPES[d.type] || 'General')) + '&body=' + encodeURIComponent(text);
+    $('#resMail').href = 'mailto:khumalo.co@outlook.com?subject=' + encodeURIComponent('Khumalo enquiry: ' + (TYPES[d.type] || 'General')) + '&body=' + encodeURIComponent(text);
     form.hidden = true; var f = $('#resFail'); f.hidden = false; f.focus();
   }
   $('#resCopy').addEventListener('click', function (e) { KH.copy($('#resText').textContent, e.currentTarget, $('#resText')); });
