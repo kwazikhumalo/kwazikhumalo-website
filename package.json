@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "khumalo.co — Khumalo Automobiles website and app",
+  "description": "khumalo.co — Khumalo Automobili website and app",
   "scripts": {
     "build": "python3 build.py",
     "preview": "python3 build.py --preview",

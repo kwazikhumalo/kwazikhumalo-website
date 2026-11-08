@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The website of Khumalo Automobiles, Cape Town: the marque, the Journal, client services, private enquiries and the client portal. A minimal, text-led prototype while the new brand and the first car are designed: no car images are published until the new designs are ready.
+The website of Khumalo Automobili, Cape Town: the marque, the Journal, client services, private enquiries and the client portal. A minimal, text-led prototype while the new brand and the first car are designed: no car images are published until the new designs are ready.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -58,10 +58,10 @@ khumalo.co installs as an app from the browser (a progressive web app): `site.we
 
 The site is technically ready. These off-site steps matter most for ranking and for AI search:
 1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /marque, /journal.
-2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobiles is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
+2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobili is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
 3. **Bing Webmaster Tools** (bing.com/webmasters): import from Google Search Console. Bing feeds ChatGPT search and Copilot.
 4. **LinkedIn company page** and **YouTube channel**: same name, wordmark and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
-5. **Wikidata** (wikidata.org): create an item "Khumalo Automobiles": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
+5. **Wikidata** (wikidata.org): create an item "Khumalo Automobili": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
 6. **Press**: when the first car is ready to be shown, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
 7. **Keep writing**: one Journal entry a month on things people search for.
 

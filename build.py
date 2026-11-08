@@ -21,7 +21,7 @@ SITE = 'https://khumalo.co'
 # Leave a value empty ('') until it is confirmed; empty rows are not published.
 BUSINESS = {
     'Trading name': 'Khumalo',
-    'Registered name': 'Khumalo Automobiles Pty Ltd',
+    'Registered name': 'Khumalo Automobili Pty Ltd',
     'Legal status': 'Private company, South Africa',
     'Registration number': '2025/568081/07',
     'VAT number': '',                     # only if VAT-registered
@@ -84,7 +84,7 @@ def jsonld(meta):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
-        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobiles Pty Ltd",
+        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobili Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
                     "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
