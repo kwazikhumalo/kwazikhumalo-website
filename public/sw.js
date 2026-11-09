@@ -4,7 +4,7 @@
    then to the offline page. The app's tab pages are saved on install.
    Images, fonts, styles and scripts: served from the saved copy and refreshed in the background.
    Never cached: the enquiry and sign-in services, and anything on another domain. */
-const VERSION = 'kh-v14';
+const VERSION = 'kh-v15';
 const PAGES = ['/index.html', '/marque.html', '/journal.html', '/enquire.html', '/settings.html'];
 const SHELL = ['/', '/offline.html', '/css/khumalo.css', '/js/theme.js', '/js/khumalo.js', '/js/newsletter.js', '/js/data.js',
   '/fonts/syncopate-latin-400-normal.woff2', '/fonts/jost-latin-400-normal.woff2', '/fonts/jost-latin-300-normal.woff2', '/assets/brand/khumalo-wordmark.png', '/assets/brand/icon-w-192.png'];
