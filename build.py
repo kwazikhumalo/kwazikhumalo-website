@@ -85,7 +85,7 @@ def jsonld(meta):
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobili Pty Ltd",
-                    "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
+                    "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
                     "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
                     "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
@@ -116,7 +116,7 @@ def render(page):
         '{{title}}': html.escape(meta['title']),
         '{{desc}}': html.escape(meta['desc']),
         '{{canonical}}': SITE + path,
-        '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo.jpg'),
+        '{{ogimage}}': SITE + '/' + meta.get('og', 'assets/brand/og-khumalo-v2.jpg'),
         '{{bodyclass}}': ' '.join(filter(None, [meta.get('bodyclass', ''), 'page-' + page.stem,
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': (' always' if meta.get('solidHeader') else '') + (' over' if meta.get('overHero') else ''),
