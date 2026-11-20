@@ -1,4 +1,4 @@
-Contact: mailto:khumalo.co@outlook.com
+Contact: mailto:info@khumalo.co
 Expires: 2027-10-18T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://khumalo.co/.well-known/security.txt
