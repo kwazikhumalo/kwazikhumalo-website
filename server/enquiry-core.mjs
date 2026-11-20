@@ -3,7 +3,7 @@
 // Environment variables:
 //   RESEND_API_KEY  required to send. Without it the endpoint answers 503 and the site
 //                   tells the visitor plainly that nothing was sent.
-//   ENQUIRY_TO      inbox that receives enquiries (default khumalo.co@outlook.com)
+//   ENQUIRY_TO      inbox that receives enquiries (default info@khumalo.co)
 //   ENQUIRY_FROM    verified sender, e.g. "Khumalo Website <enquiries@khumalo.co>"
 //   ENQUIRY_DAILY_CAP  most enquiry emails sent per day (default 50): a hard cost ceiling
 //   POW_SECRET      optional secret for the invisible CAPTCHA (derived from RESEND_API_KEY if unset)
@@ -72,7 +72,7 @@ export async function handleEnquiry(input, { env = process.env, ip = 'unknown', 
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': 'enq-' + idem },
       body: JSON.stringify({
         from: env.ENQUIRY_FROM || 'Khumalo Website <onboarding@resend.dev>',
-        to: [env.ENQUIRY_TO || 'khumalo.co@outlook.com'],
+        to: [env.ENQUIRY_TO || 'info@khumalo.co'],
         reply_to: v.data.email, subject: mail.subject, text: mail.text, html: mail.html
       })
     });
