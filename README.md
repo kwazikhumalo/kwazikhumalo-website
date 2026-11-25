@@ -24,7 +24,7 @@ Enquiries are emailed through [Resend](https://resend.com), which has a free pla
 | Variable | Value |
 |---|---|
 | `RESEND_API_KEY` | your Resend API key |
-| `ENQUIRY_FROM` | `Khumalo Website <enquiries@khumalo.co>` (an address on the verified domain) |
+| `ENQUIRY_FROM` | `Khumalo Website <info@khumalo.co>` (an address on the verified domain) |
 | `ENQUIRY_TO` | `info@khumalo.co` (default if unset) |
 
 3. Redeploy. The visitor's address is set as *reply-to*, so you can answer straight from your inbox.
