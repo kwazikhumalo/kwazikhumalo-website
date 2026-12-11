@@ -17,7 +17,7 @@ async def run(p, phone):
     pg.on('pageerror', lambda e: errs.append(str(e)))
 
     # every page loads without script errors or sideways scroll
-    for page in ['index', 'marque', 'first-car', 'credits', 'client-services', 'journal', 'journal-drawn-by-hand', 'journal-new-site', 'enquire', 'settings', 'app', 'privacy', 'cookies', 'terms', 'refunds', 'accessibility', '404']:
+    for page in ['index', 'marque', 'esports', 'credits', 'journal', 'journal-back-to-racing', 'enquire', 'settings', 'app', 'privacy', 'cookies', 'terms', 'refunds', 'accessibility', '404']:
         await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(500)
         ov = await pg.evaluate('document.documentElement.scrollWidth - innerWidth')
         broken = await pg.evaluate("[...document.images].filter(i=>i.complete && i.getAttribute('loading')!=='lazy' && i.naturalWidth===0 && !i.closest('[hidden]')).map(i=>i.src)")
@@ -33,24 +33,24 @@ async def run(p, phone):
     check(f'{tag} menu closes on Escape', not await pg.evaluate("document.getElementById('menu').classList.contains('open')"))
 
     # no car imagery and no crest anywhere (cleanup pass, Nov 2026)
-    for page in ['index', 'marque', 'first-car', 'credits', 'client-services', 'journal', 'enquire']:
+    for page in ['index', 'marque', 'esports', 'credits', 'journal', 'enquire']:
         await pg.goto(BASE + page + '.html'); await pg.wait_for_timeout(300)
         srcs = await pg.evaluate("[...document.images].map(i=>i.getAttribute('src'))+[...document.querySelectorAll('video')].map(v=>v.getAttribute('src')||'')")
         check(f'{tag} {page}: no car renders, film or crest', not [x for x in srcs if x and ('a28' in x or 'film' in x or 'crest' in x or 'esports' in x)], str(srcs))
     check(f'{tag} no concierge', await pg.locator('#conciergeBtn').count() == 0)
 
     # enquiry, backend unavailable -> honest failure
-    await pg.goto(BASE + 'enquire.html#t-restoration'); await pg.wait_for_timeout(500)
-    check(f'{tag} enquiry type from link', await pg.is_checked('input[name=type][value=restoration]'))
+    await pg.goto(BASE + 'enquire.html#t-partnership'); await pg.wait_for_timeout(500)
+    check(f'{tag} enquiry type from link', await pg.is_checked('input[name=type][value=partnership]'))
     types = await pg.evaluate("[...document.querySelectorAll('input[name=type]')].map(i=>i.value)")
-    check(f'{tag} enquiry types (no sourcing or atelier build)', types == ['commission', 'viewing', 'restoration', 'general'], str(types))
+    check(f'{tag} enquiry types (esports team, partnership, general)', types == ['team', 'partnership', 'general'], str(types))
     await pg.click('#fSend'); await pg.wait_for_timeout(200)
     check(f'{tag} validation blocks empty form', await pg.is_visible('#eName'))
     await pg.fill('#fName', 'Test Client'); await pg.fill('#fEmail', 'client@example.com'); await pg.check('#fConsent')
     await pg.wait_for_timeout(2100)
     await pg.click('#fSend'); await pg.wait_for_timeout(1500)
     check(f'{tag} no backend: says not sent', await pg.is_visible('#resFail'))
-    check(f'{tag} message ready to copy', 'Restoration' in (await pg.inner_text('#resText')))
+    check(f'{tag} message ready to copy', 'Sponsorship or partnership' in (await pg.inner_text('#resText')))
     await pg.screenshot(path=SHOTS + f'e2e-{tag}-enq-fail.png')
 
     # backend delivers -> success with reference
@@ -62,7 +62,7 @@ async def run(p, phone):
 
     # an old sourcing link still opens a working form
     await pg.goto(BASE + 'enquire.html#t-sourcing'); await pg.wait_for_timeout(400)
-    check(f'{tag} old sourcing link falls back to the default type', await pg.is_checked('input[name=type][value=commission]'))
+    check(f'{tag} old sourcing link falls back to the default type', await pg.is_checked('input[name=type][value=team]'))
 
     # keyboard-only enquiry: tab through, fill, tick consent with Space, submit with Enter
     await pg.goto('about:blank'); await pg.goto(BASE + 'enquire.html#t-general'); await pg.wait_for_timeout(500)

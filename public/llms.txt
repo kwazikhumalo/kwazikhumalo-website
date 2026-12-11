@@ -1,12 +1,12 @@
-# Khumalo
+# Khumalo Motorsport
 
-> Khumalo (Khumalo Automobili Pty Ltd, registration 2025/568081/07) is a South African car company in Cape Town, founded by Kwazi Khumalo. Its first hand-built hypercar is in development, drawn by hand; no images or specifications of it are published yet. Khumalo also restores clients' cars and gives private presentations by appointment. Nothing is sold or paid for on the website.
+> Khumalo Motorsport (trading name of Khumalo Automobili Pty Ltd, registration 2025/568081/07) is a motorsport company in Cape Town, South Africa, founded by Kwazi Khumalo. It runs an esports racing team and is building toward real-world racing. Khumalo does not sell cars. Nothing is sold or paid for on the website.
 
 ## Main pages
-- [The Marque](https://khumalo.co/marque): the company, its values and founder
-- [The Journal](https://khumalo.co/journal): news from the studio
-- [Client Services](https://khumalo.co/client-services): private presentations, commissions, restoration
-- [Enquire and FAQ](https://khumalo.co/enquire): contact form and common questions
+- [About](https://khumalo.co/marque): the company, its principles and founder
+- [Esports](https://khumalo.co/esports): the esports racing team
+- [The Journal](https://khumalo.co/journal): news from the team
+- [Contact and FAQ](https://khumalo.co/enquire): contact form and common questions
 
 ## Legal
 - [Privacy Policy](https://khumalo.co/privacy)

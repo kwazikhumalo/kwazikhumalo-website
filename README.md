@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The website of Khumalo Automobili, Cape Town: the marque, the Journal, client services, private enquiries and the client portal. A minimal, text-led prototype while the new brand and the first car are designed: no car images are published until the new designs are ready.
+The website of Khumalo Motorsport (legal name Khumalo Automobili Pty Ltd until a CIPC name change is approved), Cape Town: the About page, the esports team, the Journal and the contact form. The client portal pages still exist but are not linked. No car images are published.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -50,6 +50,16 @@ A partial, minimalist rebrand while the new logo and designs are made:
 - **Kept:** Home (text-led), The Marque, the Journal (two entries), Client Services (presentations, commissions, restoration), Enquire, the client portal, Settings, the installable app and notifications, and all legal pages.
 - **Colours** are unchanged for now; the black, white and grey restyle follows the new typography logo.
 
+## Motorsport refocus (December 2026)
+
+Khumalo now trades as **Khumalo Motorsport**, running an esports team and building toward real-world racing. Road cars are no longer part of the plan.
+
+- **New:** `esports.html` (the team and how it started; results and series are marked "being added" until supplied), a rewritten home and About page, one new Journal entry ("Back to racing").
+- **Archived** in `archive/` and redirected (`netlify.toml`, `vercel.json`): Our First Car (colours and specification), Client Services, and the two October Journal entries. The paint-swatch images remain in `public/assets/materials/` unused.
+- **Enquiry types** are now `team`, `partnership` and `general` (`server/enquiry-core.mjs`, `public/js/enquire.js`). Old links and the retired types (`commission`, `viewing`, `restoration`) fall back to `general`.
+- **Kept on purpose:** the registered company name "Khumalo Automobili Pty Ltd" in the Terms, Privacy Policy, footer and structured data, because the legal name only changes once CIPC approves it. Update `BUSINESS` in `build.py`, the footer in `src/partials/layout.html` and the legal pages when it does.
+- **Client portal** (`/portal`, `/signin`) still works for anyone invited, but it is unlinked, set to noindex and its wording still mentions commissions.
+
 ## Installable app (iPhone and Android)
 
 khumalo.co installs as an app from the browser (a progressive web app): `site.webmanifest`, `sw.js` (offline support) and `/app` with install steps. On Android and desktop Chrome/Edge the install button appears on /app; on iPhone it is Share → Add to Home Screen. To publish a change to the cached files, bump `VERSION` in `public/sw.js`.
@@ -58,20 +68,20 @@ khumalo.co installs as an app from the browser (a progressive web app): `site.we
 
 The site is technically ready. These off-site steps matter most for ranking and for AI search:
 1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /marque, /journal.
-2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobili is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
+2. **Google Business Profile** (business.google.com): category "Sports club" or "Esports team" (whichever Google offers), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Motorsport is a motorsport company in Cape Town. We run an esports racing team and are building toward real-world racing.*
 3. **Bing Webmaster Tools** (bing.com/webmasters): import from Google Search Console. Bing feeds ChatGPT search and Copilot.
 4. **LinkedIn company page** and **YouTube channel**: same name, wordmark and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
-5. **Wikidata** (wikidata.org): create an item "Khumalo Automobili": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
-6. **Press**: when the first car is ready to be shown, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
+5. **Wikidata** (wikidata.org): create an item "Khumalo Motorsport": instance of *sports organization*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
+6. **Press**: when there are results worth reporting, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
 7. **Keep writing**: one Journal entry a month on things people search for.
 
 ## What works today
 
-- **Home, The Marque, Client Services**: the philosophy, principles and founder, in text; no car imagery.
-- **The Journal**: two entries and the email sign-up.
-- **Enquiry**: one form for our first car, presentations, restoration or anything else, with validation, consent, invisible CAPTCHA and rate limits.
+- **Home, About, Esports**: the company, its principles, founder and the esports team; no car imagery.
+- **The Journal**: one entry ("Back to racing") and the email sign-up.
+- **Enquiry**: one form for the esports team, sponsorship and partnerships, or anything else, with validation, consent, invisible CAPTCHA and rate limits.
 - **Client portal**: invitation-only accounts with emailed sign-in links, commission progress and updates, and commission notifications.
-- **App**: installable on iPhone and Android, welcome screen, bottom tab bar (Home, The Marque, Journal, Enquire, Settings), chapters on long pages, offline pages, notifications.
+- **App**: installable on iPhone and Android, welcome screen, bottom tab bar (Home, About, Journal, Contact, Settings), chapters on long pages, offline pages, notifications.
 - **Legal**: Privacy, Cookies, Terms (with business details), Refunds, Accessibility.
 
 ## Business details still needed
@@ -134,6 +144,7 @@ python3 tests/audit.py 8781 # accessibility (axe, WCAG 2.1 AA), tracking, cookie
 ```
 public/            the site as deployed (pages, css, js, fonts, assets, vendor)
 src/pages/         page sources       src/partials/  shared head, header, menu, footer
+archive/           retired pages (first car, client services, two old Journal entries); not built
 api/enquiry.js     Vercel function    netlify/functions/enquiry.mjs  Netlify function
 server/            shared enquiry logic (validation, spam checks, email)
 tests/             backend unit tests and browser tests

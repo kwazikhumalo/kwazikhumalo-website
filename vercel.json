@@ -89,6 +89,46 @@
       "source": "/acquisition.html",
       "destination": "/sourcing",
       "permanent": true
+    },
+    {
+      "source": "/first-car",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/first-car.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/client-services",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/client-services.html",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/journal-drawn-by-hand",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/journal-drawn-by-hand.html",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/journal-new-site",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/journal-new-site.html",
+      "destination": "/journal",
+      "permanent": true
     }
   ]
 }

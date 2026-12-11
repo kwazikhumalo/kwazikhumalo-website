@@ -6,9 +6,9 @@
   var KH = window.KH, $ = KH.$, $$ = KH.$$;
   var form = $('#enqForm'); if (!form) return;
   var started = Date.now(), p = KH.params();
-  var TYPES = { commission: 'Our first car', viewing: 'Private presentation', restoration: 'Restoration', general: 'General' };
+  var TYPES = { team: 'The esports team', partnership: 'Sponsorship or partnership', general: 'General' };
 
-  /* preselect the type from the link (#t-viewing, ?type=restoration) */
+  /* preselect the type from the link (#t-partnership, ?type=team) */
   if (p.type && TYPES[p.type]) { var r = $('input[name="type"][value="' + p.type + '"]'); if (r) r.checked = true; }
 
   function type() { return $('input[name="type"]:checked').value; }

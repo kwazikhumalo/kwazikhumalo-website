@@ -58,7 +58,8 @@
   to = "/"
   status = 301
 
-# Pages retired in the Nov 2026 cleanup (no car imagery until the new designs; sourcing and eSports removed).
+# Pages retired in the Nov 2026 cleanup (no car imagery until the new designs; sourcing removed).
+# The esports page returned in Dec 2026 with the Khumalo Motorsport refocus.
 
 [[redirects]]
   from = "/a28"
@@ -101,16 +102,6 @@
   status = 301
 
 [[redirects]]
-  from = "/esports"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/esports.html"
-  to = "/"
-  status = 301
-
-[[redirects]]
   from = "/journal-a28"
   to = "/journal"
   status = 301
@@ -138,4 +129,45 @@
 [[redirects]]
   from = "/assets/models/*"
   to = "/"
+  status = 301
+
+# Car pages retired in the Dec 2026 refocus on Khumalo Motorsport (kept in archive/).
+[[redirects]]
+  from = "/first-car"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/first-car.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/client-services"
+  to = "/enquire"
+  status = 301
+
+[[redirects]]
+  from = "/client-services.html"
+  to = "/enquire"
+  status = 301
+
+[[redirects]]
+  from = "/journal-drawn-by-hand"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/journal-drawn-by-hand.html"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/journal-new-site"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/journal-new-site.html"
+  to = "/journal"
   status = 301

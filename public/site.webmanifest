@@ -1,8 +1,8 @@
 {
  "id": "/",
- "name": "Khumalo",
+ "name": "Khumalo Motorsport",
  "short_name": "Khumalo",
- "description": "The Marque, the Journal and the client portal from Khumalo Automobili, Cape Town.",
+ "description": "Khumalo Motorsport, Cape Town: the esports team, the Journal and how to get in touch.",
  "lang": "en-ZA",
  "dir": "ltr",
  "start_url": "/?source=app",
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "name": "Enquire",
+   "name": "Contact",
    "url": "/enquire",
    "icons": [
     {
