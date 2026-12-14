@@ -55,7 +55,7 @@ A partial, minimalist rebrand while the new logo and designs are made:
 Khumalo now trades as **Khumalo Motorsport**, running an esports team and building toward real-world racing. Road cars are no longer part of the plan.
 
 - **New:** `esports.html` (the team and how it started; results and series are marked "being added" until supplied), a rewritten home and About page, one new Journal entry ("Back to racing").
-- **Archived** in `archive/` and redirected (`netlify.toml`, `vercel.json`): Our First Car (colours and specification), Client Services, and the two October Journal entries. The paint-swatch images remain in `public/assets/materials/` unused.
+- **Archived** in `archive/` and redirected (`netlify.toml`, `vercel.json`): Our First Car (colours and specification), Client Services, and the two October Journal entries. The paint-swatch images and their renderer were removed in the Motorsport cleanup; they remain in git history if an archived page is ever restored.
 - **Enquiry types** are now `team`, `partnership` and `general` (`server/enquiry-core.mjs`, `public/js/enquire.js`). Old links and the retired types (`commission`, `viewing`, `restoration`) fall back to `general`.
 - **Kept on purpose:** the registered company name "Khumalo Automobili Pty Ltd" in the Terms, Privacy Policy, footer and structured data, because the legal name only changes once CIPC approves it. Update `BUSINESS` in `build.py`, the footer in `src/partials/layout.html` and the legal pages when it does.
 - **Client portal** (`/portal`, `/signin`) still works for anyone invited, but it is unlinked, set to noindex and its wording still mentions commissions.
@@ -172,7 +172,7 @@ build.py           assembles pages; --preview writes single-file pages to previe
 
 ## Look (November 2026)
 
-Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). Colour comes only from the photography: the Cape Town landscapes and the esports photos. Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
 
 ## Photography (November 2026)
 
