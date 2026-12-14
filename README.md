@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The website of Khumalo Motorsport (legal name Khumalo Automobili Pty Ltd until a CIPC name change is approved), Cape Town: the About page, the esports team, the Journal and the contact form. The client portal pages still exist but are not linked. No car images are published.
+The website of Khumalo Motorsport (Khumalo Motorsport Pty Ltd), Cape Town: the About page, the esports team, the Journal and the contact form. The client portal and sign-in were retired in December 2026 (pages kept in `archive/`). No car images are published.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -57,7 +57,7 @@ Khumalo now trades as **Khumalo Motorsport**, running an esports team and buildi
 - **New:** `esports.html` (the team and how it started; results and series are marked "being added" until supplied), a rewritten home and About page, one new Journal entry ("Back to racing").
 - **Archived** in `archive/` and redirected (`netlify.toml`, `vercel.json`): Our First Car (colours and specification), Client Services, and the two October Journal entries. The paint-swatch images and their renderer were removed in the Motorsport cleanup; they remain in git history if an archived page is ever restored.
 - **Enquiry types** are now `team`, `partnership` and `general` (`server/enquiry-core.mjs`, `public/js/enquire.js`). Old links and the retired types (`commission`, `viewing`, `restoration`) fall back to `general`.
-- **Kept on purpose:** the registered company name "Khumalo Automobili Pty Ltd" in the Terms, Privacy Policy, footer and structured data, because the legal name only changes once CIPC approves it. Update `BUSINESS` in `build.py`, the footer in `src/partials/layout.html` and the legal pages when it does.
+- **Company name:** the site names the company as "Khumalo Motorsport Pty Ltd" (Terms, Privacy Policy, footer, structured data, `BUSINESS` in `build.py`). This must match the name on the CIPC certificate once the name change is approved.
 - **Client portal** (`/portal`, `/signin`) still works for anyone invited, but it is unlinked, set to noindex and its wording still mentions commissions.
 
 ## Installable app (iPhone and Android)

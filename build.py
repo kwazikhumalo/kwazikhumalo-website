@@ -21,7 +21,7 @@ SITE = 'https://khumalo.co'
 # Leave a value empty ('') until it is confirmed; empty rows are not published.
 BUSINESS = {
     'Trading name': 'Khumalo Motorsport',
-    'Registered name': 'Khumalo Automobili Pty Ltd',
+    'Registered name': 'Khumalo Motorsport Pty Ltd',
     'Legal status': 'Private company, South Africa',
     'Registration number': '2025/568081/07',
     'VAT number': '',                     # only if VAT-registered
@@ -83,7 +83,7 @@ def jsonld(meta):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
-        out.append({"@context": "https://schema.org", "@type": "SportsOrganization", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobili Pty Ltd",
+        out.append({"@context": "https://schema.org", "@type": "SportsOrganization", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Motorsport Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
                     "description": "Khumalo Motorsport is a Cape Town motorsport company. It runs an esports racing team and is building toward real-world racing.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
