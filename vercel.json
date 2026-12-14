@@ -91,6 +91,26 @@
       "permanent": true
     },
     {
+      "source": "/portal",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/portal.html",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/signin",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
+      "source": "/signin.html",
+      "destination": "/enquire",
+      "permanent": true
+    },
+    {
       "source": "/first-car",
       "destination": "/",
       "permanent": true

@@ -131,7 +131,6 @@ Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's c
 
 ```
 npm test                    # enquiry backend (9 tests)
-python3 tests/accounts.py   # client sign-in and portal (30 checks, uses a stand-in for Supabase)
 python3 tests/redesign.py   # redesign features (45 checks)
 cd public && python3 -m http.server 8780 &
 python3 tests/e2e.py        # 110 browser checks, desktop and iPhone (needs Playwright)

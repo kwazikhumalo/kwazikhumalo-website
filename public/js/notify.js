@@ -92,7 +92,7 @@
     if (card) {
       card.hidden = false;
       var btn = document.getElementById('pNotifyBtn'), m = document.getElementById('pNotifyMsg');
-      if (!supported) { btn.hidden = true; m.textContent = ios && !standalone ? 'Install the Khumalo app and sign in there to get a notification when we post an update.' : 'This browser can’t show notifications.'; }
+      if (!supported) { btn.hidden = true; m.textContent = ios && !standalone ? 'Install the Khumalo app to get a notification when we post an update.' : 'This browser can’t show notifications.'; }
       else {
         current().then(function (sub) { var s = store.get(); if (sub && s && s.topics && s.topics.indexOf('commission') >= 0) { btn.textContent = 'Notifications are on'; btn.disabled = true; } });
         btn.addEventListener('click', function () {
