@@ -865,3 +865,18 @@ body{font-weight:400}
 .ch-next-btn{border-radius:0;padding:18px 20px}
 .ch-next-btn strong{font-size:.95rem!important;letter-spacing:.1em}
 .ch-next-btn svg{stroke-width:1.2;stroke:var(--fg)}
+
+/* Esports gallery */
+.es-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin:0;padding:0;list-style:none}
+.es-gallery figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.es-gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--surface)}
+.es-gallery figcaption{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.es-gallery figcaption strong{display:block;color:var(--fg);font-weight:400;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem;margin-bottom:2px}
+.es-gallery .wide{grid-column:1/-1}
+.es-gallery .wide img{aspect-ratio:21/9}
+.es-gallery.studio img{aspect-ratio:3/2;object-fit:contain;background:#fff}
+.es-note{margin-top:clamp(18px,3vw,32px);font-size:.82rem;line-height:1.6;color:var(--muted);max-width:68ch}
+.es-gallery.studio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-hero.es-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.3) 65%,rgba(0,0,0,.12)),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%,rgba(0,0,0,.92))}
+@media (max-width:900px){.es-gallery.studio{grid-template-columns:1fr}}
+@media (max-width:640px){.es-gallery{grid-template-columns:1fr}.es-gallery .wide img{aspect-ratio:16/10}}

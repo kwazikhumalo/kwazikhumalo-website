@@ -20,8 +20,8 @@ SITE = 'https://khumalo.co'
 # Business details shown on the Terms page and in the footer.
 # Leave a value empty ('') until it is confirmed; empty rows are not published.
 BUSINESS = {
-    'Trading name': 'Khumalo',
-    'Registered name': 'Khumalo Automobili Pty Ltd',
+    'Trading name': 'Khumalo Motorsport',
+    'Registered name': 'Khumalo Motorsport Pty Ltd',
     'Legal status': 'Private company, South Africa',
     'Registration number': '2025/568081/07',
     'VAT number': '',                     # only if VAT-registered
@@ -33,14 +33,13 @@ BUSINESS = {
     'Website': 'https://khumalo.co',
     'Information Officer': 'Kwazi Khumalo, Founder and CEO',
 }
-UPDATED = '3 November 2026'
+UPDATED = '10 December 2026'
 
 NAV = [  # key, label, caption, href
-    ('marque', 'The Marque', 'Who we are', 'marque.html'),
-    ('first-car', 'Our First Car', 'Colours · specification', 'first-car.html'),
-    ('journal', 'The Journal', 'Notes from the studio', 'journal.html'),
-    ('client-services', 'Client Services', 'Presentations · restoration', 'client-services.html'),
-    ('enquire', 'Private Enquiry', 'Begin a conversation', 'enquire.html'),
+    ('marque', 'About', 'Who we are', 'marque.html'),
+    ('esports', 'Esports', 'Racing and results', 'esports.html'),
+    ('journal', 'The Journal', 'Notes from the team', 'journal.html'),
+    ('enquire', 'Contact', 'Begin a conversation', 'enquire.html'),
 ]
 
 import datetime
@@ -84,9 +83,9 @@ def jsonld(meta):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in meta['faq']]})
     url = SITE + meta.get('path', '/')
     if meta.get('path', '/') == '/':
-        out.append({"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Automobili Pty Ltd",
+        out.append({"@context": "https://schema.org", "@type": "SportsOrganization", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Motorsport Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
-                    "description": "Khumalo designs hand-built South African hypercars in Cape Town and restores clients' cars.",
+                    "description": "Khumalo Motorsport is a Cape Town motorsport company. It runs an esports racing team and is building toward real-world racing.",
                     "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
                     "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
     if meta.get('crumbs'):
@@ -121,7 +120,7 @@ def render(page):
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': (' always' if meta.get('solidHeader') else '') + (' over' if meta.get('overHero') else ''),
         '{{menu_items}}': menu_items,
-        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_first_car}}': cur('first-car'),
+        '{{nav_marque}}': cur('marque'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_esports}}': cur('esports'),
         '{{body}}': body,
         '{{scripts}}': scripts,
         '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),

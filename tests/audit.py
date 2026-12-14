@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else '8781'
 BASE = f'http://localhost:{PORT}/'
 AXE = open('/home/claude/vendor/node_modules/axe-core/axe.min.js').read()
-PAGES = ['index', 'marque', 'first-car', 'credits', 'client-services', 'enquire', 'privacy', 'cookies', 'terms', 'refunds', 'signin', 'portal', 'journal', 'settings', 'journal-drawn-by-hand', 'journal-new-site', 'accessibility', 'thanks', 'app', 'offline', '404']
+PAGES = ['index', 'marque', 'esports', 'credits', 'enquire', 'privacy', 'cookies', 'terms', 'refunds', 'signin', 'portal', 'journal', 'settings', 'journal-back-to-racing', 'accessibility', 'thanks', 'app', 'offline', '404']
 
 async def main():
     report = {'axe': {}, 'third_party': set(), 'cookies': [], 'embeds': {}, 'imgs_no_alt': {}}

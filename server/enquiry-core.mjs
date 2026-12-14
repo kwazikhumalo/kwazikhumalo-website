@@ -12,7 +12,7 @@ import { resilient } from './http.mjs';
 import { createHash } from 'node:crypto';
 
 const TYPES = {
-  commission: 'Our first car', viewing: 'Private presentation', restoration: 'Restoration', general: 'General'
+  team: 'The esports team', partnership: 'Sponsorship or partnership', general: 'General'
 };
 const LIMITS = { name: 120, email: 200, phone: 40, country: 80, message: 4000, page: 80 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

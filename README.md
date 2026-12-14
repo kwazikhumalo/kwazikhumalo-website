@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The website of Khumalo Automobili, Cape Town: the marque, the Journal, client services, private enquiries and the client portal. A minimal, text-led prototype while the new brand and the first car are designed: no car images are published until the new designs are ready.
+The website of Khumalo Motorsport (Khumalo Motorsport Pty Ltd), Cape Town: the About page, the esports team, the Journal and the contact form. The client portal and sign-in were retired in December 2026 (pages kept in `archive/`). No car images are published.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -50,6 +50,16 @@ A partial, minimalist rebrand while the new logo and designs are made:
 - **Kept:** Home (text-led), The Marque, the Journal (two entries), Client Services (presentations, commissions, restoration), Enquire, the client portal, Settings, the installable app and notifications, and all legal pages.
 - **Colours** are unchanged for now; the black, white and grey restyle follows the new typography logo.
 
+## Motorsport refocus (December 2026)
+
+Khumalo now trades as **Khumalo Motorsport**, running an esports team and building toward real-world racing. Road cars are no longer part of the plan.
+
+- **New:** `esports.html` (the team and how it started; results and series are marked "being added" until supplied), a rewritten home and About page, one new Journal entry ("Back to racing").
+- **Archived** in `archive/` and redirected (`netlify.toml`, `vercel.json`): Our First Car (colours and specification), Client Services, and the two October Journal entries. The paint-swatch images and their renderer were removed in the Motorsport cleanup; they remain in git history if an archived page is ever restored.
+- **Enquiry types** are now `team`, `partnership` and `general` (`server/enquiry-core.mjs`, `public/js/enquire.js`). Old links and the retired types (`commission`, `viewing`, `restoration`) fall back to `general`.
+- **Company name:** the site names the company as "Khumalo Motorsport Pty Ltd" (Terms, Privacy Policy, footer, structured data, `BUSINESS` in `build.py`). This must match the name on the CIPC certificate once the name change is approved.
+- **Client portal** (`/portal`, `/signin`) still works for anyone invited, but it is unlinked, set to noindex and its wording still mentions commissions.
+
 ## Installable app (iPhone and Android)
 
 khumalo.co installs as an app from the browser (a progressive web app): `site.webmanifest`, `sw.js` (offline support) and `/app` with install steps. On Android and desktop Chrome/Edge the install button appears on /app; on iPhone it is Share → Add to Home Screen. To publish a change to the cached files, bump `VERSION` in `public/sw.js`.
@@ -58,20 +68,20 @@ khumalo.co installs as an app from the browser (a progressive web app): `site.we
 
 The site is technically ready. These off-site steps matter most for ranking and for AI search:
 1. **Google Search Console**: Sitemaps → submit `https://khumalo.co/sitemap.xml`; URL inspection → request indexing for /, /marque, /journal.
-2. **Google Business Profile** (business.google.com): category "Car manufacturer" (add "Auto restoration service"), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Automobili is a car company in Cape Town developing Project A28, a hand-built hypercar concept. We also find cars for clients in South Africa and abroad, restore clients' cars, and run the Khumalo eSports sim-racing team.*
+2. **Google Business Profile** (business.google.com): category "Sports club" or "Esports team" (whichever Google offers), service area Cape Town / South Africa, hide the street address if you like, website https://khumalo.co. Description: *Khumalo Motorsport is a motorsport company in Cape Town. We run an esports racing team and are building toward real-world racing.*
 3. **Bing Webmaster Tools** (bing.com/webmasters): import from Google Search Console. Bing feeds ChatGPT search and Copilot.
 4. **LinkedIn company page** and **YouTube channel**: same name, wordmark and description, linking to khumalo.co. Then add their URLs to `sameAs` in `src/partials/layout.html`.
-5. **Wikidata** (wikidata.org): create an item "Khumalo Automobili": instance of *automobile manufacturer*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
-6. **Press**: when the first car is ready to be shown, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
+5. **Wikidata** (wikidata.org): create an item "Khumalo Motorsport": instance of *sports organization*, country *South Africa*, headquarters *Cape Town*, founded *2025*, founder *Kwazi Khumalo*, official website *https://khumalo.co*.
+6. **Press**: when there are results worth reporting, pitch the story to South African motoring media (TopAuto, Cars.co.za, CAR magazine, Driven) and Cape Town business press.
 7. **Keep writing**: one Journal entry a month on things people search for.
 
 ## What works today
 
-- **Home, The Marque, Client Services**: the philosophy, principles and founder, in text; no car imagery.
-- **The Journal**: two entries and the email sign-up.
-- **Enquiry**: one form for our first car, presentations, restoration or anything else, with validation, consent, invisible CAPTCHA and rate limits.
+- **Home, About, Esports**: the company, its principles, founder and the esports team; no car imagery.
+- **The Journal**: one entry ("Back to racing") and the email sign-up.
+- **Enquiry**: one form for the esports team, sponsorship and partnerships, or anything else, with validation, consent, invisible CAPTCHA and rate limits.
 - **Client portal**: invitation-only accounts with emailed sign-in links, commission progress and updates, and commission notifications.
-- **App**: installable on iPhone and Android, welcome screen, bottom tab bar (Home, The Marque, Journal, Enquire, Settings), chapters on long pages, offline pages, notifications.
+- **App**: installable on iPhone and Android, welcome screen, bottom tab bar (Home, About, Journal, Contact, Settings), chapters on long pages, offline pages, notifications.
 - **Legal**: Privacy, Cookies, Terms (with business details), Refunds, Accessibility.
 
 ## Business details still needed
@@ -121,7 +131,6 @@ Pages: `/signin` (emailed sign-in link, no passwords), `/portal` (the client's c
 
 ```
 npm test                    # enquiry backend (9 tests)
-python3 tests/accounts.py   # client sign-in and portal (30 checks, uses a stand-in for Supabase)
 python3 tests/redesign.py   # redesign features (45 checks)
 cd public && python3 -m http.server 8780 &
 python3 tests/e2e.py        # 110 browser checks, desktop and iPhone (needs Playwright)
@@ -134,6 +143,7 @@ python3 tests/audit.py 8781 # accessibility (axe, WCAG 2.1 AA), tracking, cookie
 ```
 public/            the site as deployed (pages, css, js, fonts, assets, vendor)
 src/pages/         page sources       src/partials/  shared head, header, menu, footer
+archive/           retired pages (first car, client services, two old Journal entries); not built
 api/enquiry.js     Vercel function    netlify/functions/enquiry.mjs  Netlify function
 server/            shared enquiry logic (validation, spam checks, email)
 tests/             backend unit tests and browser tests
@@ -161,7 +171,7 @@ build.py           assembles pages; --preview writes single-file pages to previe
 
 ## Look (November 2026)
 
-Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). The only colour on the site is the car's paints and materials (`assets/materials`, rendered by `tools/swatches`). Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). Colour comes only from the photography: the Cape Town landscapes and the esports photos. Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
 
 ## Photography (November 2026)
 
