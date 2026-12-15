@@ -26,7 +26,7 @@ BUSINESS = {
     'Registration number': '2025/568081/07',
     'VAT number': '',                     # only if VAT-registered
     'Directors': 'Sthembumusa Kwazi Khumalo',
-    'Physical address': '',               # street address in Cape Town
+    'Physical address': '',               # street address, if one is ever published
     'Address for legal notices': '',      # usually the registered address
     'Telephone': '',
     'Email': 'info@khumalo.co',
@@ -85,9 +85,8 @@ def jsonld(meta):
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "SportsOrganization", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Motorsport Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
-                    "description": "Khumalo Motorsport is a Cape Town motorsport company. It runs an esports racing team and is building toward real-world racing.",
-                    "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA"},
-                    "areaServed": "ZA", "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
+                    "description": "Khumalo Motorsport is a racing team. It runs an esports racing team and is building toward real-world racing.",
+                    "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
     if meta.get('crumbs'):
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
         for i, (label, href) in enumerate(meta['crumbs']):
