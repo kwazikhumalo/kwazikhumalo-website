@@ -1,6 +1,6 @@
 # Khumalo.co
 
-The website of Khumalo Motorsport (Khumalo Motorsport Pty Ltd), Cape Town: the About page, the esports team, the Journal and the contact form. The client portal and sign-in were retired in December 2026 (pages kept in `archive/`). No car images are published.
+The website of Khumalo Motorsport (Khumalo Motorsport Pty Ltd): the About page, the esports team, the Journal and the contact form. The client portal and sign-in were retired in December 2026 (pages kept in `archive/`). No car images are published.
 
 Plain HTML, CSS and JavaScript with no framework and no runtime dependencies. A small Python script assembles the pages, and one serverless function sends enquiries. It deploys to **Vercel** or **Netlify** as-is.
 
@@ -171,13 +171,10 @@ build.py           assembles pages; --preview writes single-file pages to previe
 
 ## Look (November 2026)
 
-Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). Colour comes only from the photography: the Cape Town landscapes and the esports photos. Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
+Monochrome, like the wordmark: white pages, black type (#111), grey hairlines, black for the big moments (home opening, waitlist, footer). Colour comes only from the photography: the esports photos. Type: Syncopate (wide capitals, chosen to match the KHUMALO wordmark) for headings, menus and labels; Jost for text. Both SIL Open Font License, self-hosted. Layout ideas from fine-jewellery sites: a slim announcement bar, the wordmark centred in the header, swipeable rows of square tiles with Previous / Next, a short line strip, a waitlist block and Explore tiles.
 
-## Photography (November 2026)
+## Photography (December 2026)
 
-Real photographs of Cape Town, the Western Cape and handwork, from Unsplash (Unsplash License: free for commercial use, credit not required but given on `credits.html`). They live in `public/assets/place/` as WebP at 1200 and 2000 px wide, self-hosted so visitors' browsers contact no other company. They show places and craft, never a car, and are not presented as Khumalo's own workshop. Full-bleed sections (`.cine`) drift very slowly; with reduced motion they stay still. To swap a photo, replace both sizes under the same name and update `credits.html`.
+The site uses the esports team's own simulator screenshots, in `public/assets/esports/` (WebP). They are credited on `credits.html` with the simulator disclaimer. The earlier Cape Town landscape photos and the opening film were removed in December 2026 when the site became purely a racing team. No image on the site is AI-generated.
 
-## Opening film
-
-`assets/opening/opening-{1600,960}.{mp4,webm}`: a 45-second silent loop cut from six Pexels clips of the Cape Peninsula and a vineyard (credited on `credits.html`), slowed slightly, lightly graded and joined with crossfades (recipe: trim 7 s from each, `setpts=1.25*PTS`, 1.4 s `xfade`). `js/opening.js` picks the phone or desktop size, MP4 (H.264) or WebM for browsers without H.264, plays it only while the opening is on screen, and keeps the still frame (`assets/place/opening-poster*.webp`) for data-saver. It plays for everyone (including people with reduced motion set, since Windows often sets it by default); the Pause button on the film stops it and is remembered (`kh.film`).
-
+Still wanted: real photographs of a racetrack, a paddock, mechanics at work, racing karts, a bare carbon F3 or F4 chassis without sponsorship, and simulator rigs. Replace the esports screenshots in `src/pages/index.html` (hero, split sections, bands and the Explore tiles) with these when they exist, and list them on `credits.html`.
