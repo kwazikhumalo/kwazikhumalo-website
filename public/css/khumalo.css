@@ -880,3 +880,5 @@ body{font-weight:400}
 .p-hero.es-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.3) 65%,rgba(0,0,0,.12)),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%,rgba(0,0,0,.92))}
 @media (max-width:900px){.es-gallery.studio{grid-template-columns:1fr}}
 @media (max-width:640px){.es-gallery{grid-template-columns:1fr}.es-gallery .wide img{aspect-ratio:16/10}}
+
+.es-gallery.liv img{aspect-ratio:16/9}
