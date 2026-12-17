@@ -33,6 +33,7 @@ UPDATED = '17 December 2026'
 
 NAV = [  # key, label, caption, href
     ('esports', 'Racing', 'Results, onboards, liveries', 'esports.html'),
+    ('gallery', 'Gallery', 'Helmets, liveries, photos', 'gallery.html'),
     ('marque', 'About', 'My story', 'marque.html'),
     ('partners', 'Partners', 'Who backs my racing', 'partners.html'),
     ('journal', 'The Journal', 'Notes and news', 'journal.html'),
@@ -50,7 +51,7 @@ def explore_rows():
         out.append(f'        <li><a href="{h}"><span class="set-txt"><strong>{html.escape(l)}</strong><small>{html.escape(c)}</small></span></a></li>')
     return '\n'.join(out)
 
-TAB_ROOTS = ('home', 'esports', 'marque', 'partners', 'enquire', 'settings')  # pages with their own tab in the app (no Back button)
+TAB_ROOTS = ('home', 'esports', 'gallery', 'marque', 'partners', 'enquire', 'settings')  # pages with their own tab in the app (no Back button)
 
 def partial(name):
     return (SRC / 'partials' / name).read_text()
@@ -116,7 +117,7 @@ def render(page):
                                                  'tab-root' if (nav or ('home' if path == '/' else '')) in TAB_ROOTS else ''])),
         '{{hdrclass}}': (' always' if meta.get('solidHeader') else '') + (' over' if meta.get('overHero') else ''),
         '{{menu_items}}': menu_items,
-        '{{nav_marque}}': cur('marque'), '{{nav_partners}}': cur('partners'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_esports}}': cur('esports'),
+        '{{nav_marque}}': cur('marque'), '{{nav_partners}}': cur('partners'), '{{nav_gallery}}': cur('gallery'), '{{nav_journal}}': cur('journal'), '{{nav_enquire}}': cur('enquire'), '{{nav_esports}}': cur('esports'),
         '{{body}}': body,
         '{{scripts}}': scripts,
         '{{preload}}': meta.get('preload', '') + ('<meta name="robots" content="noindex">\n' if meta.get('noindex') else ''),
@@ -126,7 +127,7 @@ def render(page):
         '{{faq}}': faq_html(meta),
         '{{jsonld}}': jsonld(meta),
         '{{explore_rows}}': explore_rows(),
-        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'esports', 'marque', 'partners', 'enquire', 'settings')},
+        **{'{{tab_' + k + '}}': (' aria-current="page"' if k == (nav or ('home' if path == '/' else '')) else '') for k in ('home', 'esports', 'gallery', 'marque', 'partners', 'enquire', 'settings')},
     }
     for k, v in rep.items():
         out = out.replace(k, v)
