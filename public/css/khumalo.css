@@ -897,3 +897,8 @@ body{font-weight:400}
 .pt-tiles span{padding:10px 14px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#bbb}
 .pt-tiles .on-white span{color:#555}
 @media (max-width:600px){.pt-tiles{grid-template-columns:1fr}}
+
+.ob-list{display:grid;gap:clamp(14px,2vw,22px);margin:0;padding:0;list-style:none}
+.ob-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.ob-list strong{display:block;font-weight:500}
+.ob-list span{display:block;color:var(--muted);margin-top:4px}
