@@ -37,8 +37,8 @@ UPDATED = '10 December 2026'
 
 NAV = [  # key, label, caption, href
     ('marque', 'About', 'Who we are', 'marque.html'),
-    ('esports', 'Esports', 'Racing and results', 'esports.html'),
-    ('journal', 'The Journal', 'Notes from the team', 'journal.html'),
+    ('esports', 'Racing', 'Cars, liveries, onboards', 'esports.html'),
+    ('journal', 'The Journal', 'Notes and news', 'journal.html'),
     ('enquire', 'Contact', 'Begin a conversation', 'enquire.html'),
 ]
 
@@ -85,7 +85,7 @@ def jsonld(meta):
     if meta.get('path', '/') == '/':
         out.append({"@context": "https://schema.org", "@type": "SportsOrganization", "@id": SITE + "/#business", "name": "Khumalo", "legalName": "Khumalo Motorsport Pty Ltd",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
-                    "description": "Khumalo Motorsport is a racing team. It runs an esports racing team and is building toward real-world racing.",
+                    "description": "Kwazi Khumalo Racing is the personal racing website of Kwazi Khumalo, who races online and is aiming for real-world racing.",
                     "foundingDate": "2025", "founder": {"@type": "Person", "name": "Kwazi Khumalo"}, "sameAs": ["https://www.instagram.com/khumalo.co/"]})
     if meta.get('crumbs'):
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
