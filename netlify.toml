@@ -191,3 +191,13 @@
   from = "/journal-new-site.html"
   to = "/journal"
   status = 301
+
+[[redirects]]
+  from = "/app"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/app.html"
+  to = "/"
+  status = 301

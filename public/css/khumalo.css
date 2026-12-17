@@ -157,7 +157,9 @@ p{margin:0}
 .hdr.past .hdr-bar,.is-app .hdr-bar{max-height:0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .brand img{width:26px;height:auto}
-.wordmark{display:block;width:clamp(124px,13vw,168px);aspect-ratio:1200/91;background:currentColor;-webkit-mask:url(../assets/brand/khumalo-wordmark.png) center/contain no-repeat;mask:url(../assets/brand/khumalo-wordmark.png) center/contain no-repeat}
+.wordmark{display:flex;align-items:center;white-space:nowrap;font:400 clamp(.66rem,1.05vw,.9rem)/1 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.wordmark::before{content:"Kwazi Khumalo"}
+.wordmark::after{content:"28";margin-left:.9em;padding-left:.9em;border-left:1px solid currentColor;letter-spacing:.1em}
 .hdr-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
 .hdr-nav a{font:500 .68rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--hdr-muted);transition:color var(--t-fast)}
 .hdr-nav a:hover,.hdr-nav a[aria-current="page"]{color:var(--hdr-fg)}
@@ -301,7 +303,7 @@ body.locked{overflow:hidden}
 .foot a{color:var(--ivory);text-decoration:none;font-size:.92rem;opacity:.86}
 .foot a:hover{opacity:1;color:var(--bronze)}
 .foot .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px 28px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#8C8C8C}
-.foot-mark{width:clamp(130px,14vw,170px);color:#FFFFFF;margin-bottom:16px}
+.foot-mark{font-size:clamp(.75rem,1.2vw,.95rem);color:#FFFFFF;margin-bottom:16px}
 .footrows{aspect-ratio:1920/520;width:100%}
 .footrows img{object-position:50% 88%}
 .footrows::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--obsidian) 0%,rgba(0,0,0,0) 45%)}
@@ -536,7 +538,7 @@ body.locked{overflow:hidden}
 .app-launch body{overflow:hidden}
 .splash-in{display:grid;justify-items:center;gap:26px;text-align:center}
 .splash-hello{margin:0;font:400 .74rem/1.4 var(--display);letter-spacing:.34em;text-transform:uppercase;color:#5C5C5C;opacity:0;transform:translateY(10px);animation:splash-rise .9s cubic-bezier(.22,.7,.12,1) .35s forwards}
-.splash-mark{width:min(250px,64vw);color:#000000;opacity:0;transform:scale(.86);animation:splash-pop .9s cubic-bezier(.34,1.4,.64,1) 1.35s forwards}
+.splash-mark{font-size:clamp(.8rem,3.4vw,1.4rem);color:#000000;opacity:0;transform:scale(.86);animation:splash-pop .9s cubic-bezier(.34,1.4,.64,1) 1.35s forwards}
 .splash.done{display:none}
 @keyframes splash-rise{to{opacity:1;transform:none}}
 @keyframes splash-pop{0%{opacity:0;transform:scale(.86)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
@@ -781,7 +783,7 @@ button.tile-img:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .cine-in{position:relative;display:grid;gap:18px}
 .cine-hero{min-height:100svh;display:grid;align-items:end}
 .cine-hero .cine-in{justify-items:center;text-align:center;padding-block:0 clamp(64px,12vh,120px)}
-.cine-mark{width:min(620px,76vw);color:#fff}
+.cine-mark{font-size:clamp(1rem,4vw,3rem);color:#fff}
 .cine-line{margin:0;font:400 .8rem/1.4 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.86)}
 .cine .link-arrow{color:#fff;border-color:rgba(255,255,255,.5)}
 .cine-band{min-height:clamp(440px,82svh,820px);display:grid;align-items:end}
@@ -902,3 +904,13 @@ body{font-weight:400}
 .ob-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
 .ob-list strong{display:block;font-weight:500}
 .ob-list span{display:block;color:var(--muted);margin-top:4px}
+
+.cine-goal{margin:10px 0 0;font:400 clamp(.78rem,1.4vw,1rem)/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.pt-five{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt-five li{background:#000}
+.pt-five li.on-white{background:#fff}
+@media (max-width:900px){.pt-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pt-five{grid-template-columns:1fr}}
+.wg-list{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:14px}
+.wg-list strong{font-weight:500}
+.pt-tiles img{box-sizing:border-box;padding:clamp(18px,2.6vw,36px)}
