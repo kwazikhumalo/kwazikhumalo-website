@@ -1,11 +1,11 @@
-# Khumalo Motorsport
+# Kwazi Khumalo Racing
 
-> Khumalo Motorsport (Khumalo Motorsport Pty Ltd, registration 2025/568081/07) is a racing team, founded by Kwazi Khumalo. It runs an esports racing team and is building toward real-world racing. Khumalo does not sell cars. Nothing is sold or paid for on the website.
+> Kwazi Khumalo Racing is the personal racing website of Kwazi Khumalo, who races online and is aiming for real-world racing. The company behind it is Khumalo Motorsport Pty Ltd, registration 2025/568081/07. Khumalo does not sell cars. Nothing is sold or paid for on the website.
 
 ## Main pages
-- [About](https://khumalo.co/marque): the company, its principles and founder
-- [Esports](https://khumalo.co/esports): the esports racing team
-- [The Journal](https://khumalo.co/journal): news from the team
+- [About](https://khumalo.co/marque): about Kwazi Khumalo
+- [Racing](https://khumalo.co/esports): cars, liveries, helmets and onboards
+- [The Journal](https://khumalo.co/journal): news and notes
 - [Contact and FAQ](https://khumalo.co/enquire): contact form and common questions
 
 ## Legal
