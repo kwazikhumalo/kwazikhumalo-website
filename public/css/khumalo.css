@@ -18,8 +18,8 @@
   --graphite:#1C1C1C;
   --ivory:#F5F5F5;
   --paper:#FFFFFF;
-  --bronze:#00D2BE;      /* Petronas teal */
-  --bronze-deep:#00796B;      /* teal on light rooms */
+  --bronze:#EBFF00;      /* neon yellow */
+  --bronze-deep:#6B7300;      /* neon yellow on light rooms */
   --stone:#A6A6A6;
   --ink:#111111;
 
@@ -929,5 +929,8 @@ body{font-weight:400}
 .drv-tx{position:relative}
 .drv-hero .cine-line{color:var(--bronze)}
 .drv-helmet{margin:0;position:relative;justify-self:end;width:min(100%,420px)}
-.drv-helmet img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--bronze);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.drv-helmet img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.65))}
 @media (max-width:800px){.drv-hero .cine-in{grid-template-columns:1fr}.drv-helmet{justify-self:start;width:min(70%,300px)}}
+
+.es-gallery.hel figure{background:radial-gradient(circle at 50% 45%,#2a2a2a,#0b0b0b)}.es-gallery.hel img{object-fit:contain;padding:6%}
+.drv-hero.cine-hero{min-height:min(100svh,calc(100vw*.5));max-height:760px}.drv-no{opacity:.8}
