@@ -939,3 +939,6 @@ body{font-weight:400}
 .explore.ex-ic .ex-ico{width:44px;height:44px;color:var(--bronze);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .explore.ex-ic .ex-s{color:rgba(255,255,255,.7)}
 .explore.ex-ic a>span{display:grid;gap:6px}.explore.ex-ic a{align-content:space-between}
+.drv-hero.cine-hero{min-height:max(540px,min(100svh,calc(100vw*.5)))}
+.explore.ex-ic a>span{display:grid;gap:6px}.explore.ex-ic a{align-content:space-between}
+.explore.ex-ic .ex-t{display:block;line-height:1.2}.explore.ex-ic .ex-s{display:block;margin-top:4px;line-height:1.4}
