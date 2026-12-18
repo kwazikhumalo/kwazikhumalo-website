@@ -108,13 +108,13 @@
     window.scrollTo({ top: 0, behavior: KH.reduce ? 'auto' : 'smooth' });
     var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
   });
-  var btn = document.getElementById('themeBtn');
-  if (btn && window.KHTheme) {
-    var labels = { light: 'Theme: light. Switch to dark', dark: 'Theme: dark. Switch to system', system: 'Theme: system. Switch to light' };
-    var sync = function () { btn.setAttribute('aria-label', labels[KHTheme.get()]); btn.title = labels[KHTheme.get()]; };
+  var btn = document.getElementById('themeBtn'), root = document.documentElement;
+  if (btn) {
+    var sync = function () { var dark = root.getAttribute('data-theme') === 'dark'; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); btn.setAttribute('aria-label', dark ? 'Dark mode on' : 'Dark mode'); };
     btn.addEventListener('click', function () {
-      var next = { light: 'dark', dark: 'system', system: 'light' }[KHTheme.get()];
-      KHTheme.set(next); sync();
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next); try { localStorage.setItem('kh.theme', next); } catch (e) {}
+      sync();
     });
     sync();
   }
