@@ -942,3 +942,14 @@ body{font-weight:400}
 .drv-hero.cine-hero{min-height:max(540px,min(100svh,calc(100vw*.5)))}
 .explore.ex-ic a>span{display:grid;gap:6px}.explore.ex-ic a{align-content:space-between}
 .explore.ex-ic .ex-t{display:block;line-height:1.2}.explore.ex-ic .ex-s{display:block;margin-top:4px;line-height:1.4}
+/* phone layout: header, hero and number no longer collide */
+@media (max-width:620px){
+  .hdr-in{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .hdr-in>.brand{grid-column:1;justify-self:start}
+  .hdr-in>.hdr-right{grid-column:2}
+  .wordmark{font-size:.6rem;letter-spacing:.14em}
+  .wordmark::after{margin-left:.7em;padding-left:.7em}
+  .drv-no{top:104px;font-size:6.5rem;opacity:.6}
+  .drv-tx .d-hero{margin-bottom:14px}
+  .drv-hero .cine-line{margin-top:4px}
+}
