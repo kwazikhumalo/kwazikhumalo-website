@@ -84,7 +84,7 @@ def jsonld(meta):
         out.append({"@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#business", "name": "Kwazi Khumalo", "jobTitle": "Racing driver",
                     "url": SITE, "email": BUSINESS['Email'], "image": SITE + "/assets/brand/og-khumalo-v2.jpg", "logo": SITE + "/assets/brand/icon-w-512.png",
                     "description": "Kwazi Khumalo Racing is the personal racing website of Kwazi Khumalo, who races online and is aiming for real-world racing.",
-                    "sameAs": ["https://www.instagram.com/khumalo.co/"]})
+                    "sameAs": ["https://www.instagram.com/kwazikhumalo_/"]})
     if meta.get('crumbs'):
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
         for i, (label, href) in enumerate(meta['crumbs']):
