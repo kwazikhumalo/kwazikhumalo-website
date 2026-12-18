@@ -932,5 +932,10 @@ body{font-weight:400}
 .drv-helmet img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.65))}
 @media (max-width:800px){.drv-hero .cine-in{grid-template-columns:1fr}.drv-helmet{justify-self:start;width:min(70%,300px)}}
 
-.es-gallery.hel figure{background:radial-gradient(circle at 50% 45%,#2a2a2a,#0b0b0b)}.es-gallery.hel img{object-fit:contain;padding:6%}
 .drv-hero.cine-hero{min-height:min(100svh,calc(100vw*.5));max-height:760px}.drv-no{opacity:.8}
+
+.explore.ex-ic a{background:#161616;color:#fff;min-height:clamp(180px,18vw,240px);border:1px solid rgba(255,255,255,.08);transition:border-color .3s,background .3s}
+.explore.ex-ic a:hover{background:#1c1c1c;border-color:var(--bronze)}
+.explore.ex-ic .ex-ico{width:44px;height:44px;color:var(--bronze);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.explore.ex-ic .ex-s{color:rgba(255,255,255,.7)}
+.explore.ex-ic a>span{display:grid;gap:6px}.explore.ex-ic a{align-content:space-between}
