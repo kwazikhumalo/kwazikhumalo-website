@@ -17,6 +17,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "three": "^0.170.0"
+    "three": "^0.188.0"
   }
 }
